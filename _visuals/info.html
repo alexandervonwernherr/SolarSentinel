@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SolarSentinel Info</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14; --panel: #151922; --line: #2a2f3a; --text: #e9e6e2; --muted: #a39d97;
+    --beige: #d8c7bb; --red: #c8382c; --hl: #5a2a24;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) { --bg: #f7f4f1; --panel: #ffffff; --line: #e3ddd7; --text: #1c1d21; --muted: #6b645e; --beige: #8a6d5a; --red: #b02e23; --hl: #f6d9d3; }
+  }
+  :root[data-theme="light"] { --bg: #f7f4f1; --panel: #ffffff; --line: #e3ddd7; --text: #1c1d21; --muted: #6b645e; --beige: #8a6d5a; --red: #b02e23; --hl: #f6d9d3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 "Fira Sans", system-ui, sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 16px 80px; }
+  .brand { font-family: Poppins, sans-serif; font-weight: 300; letter-spacing: .45em; color: var(--beige); font-size: 13px; }
+  h1 { font-size: clamp(30px, 5vw, 46px); margin: 8px 0 4px; }
+  h1 + .bar { width: 64px; height: 3px; background: var(--red); margin: 10px 0 24px; }
+  h2 { font-size: 22px; margin: 40px 0 12px; }
+  .lead { color: var(--muted); max-width: 70ch; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 24px 0; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .card b { color: var(--beige); display: block; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
+  .search { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 12px 0; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .search input { flex: 1 1 260px; font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px; }
+  .search input:focus { outline: 2px solid var(--red); outline-offset: 1px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { font: 13px "Fira Sans", sans-serif; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; cursor: pointer; }
+  .chip[aria-pressed="true"] { color: var(--text); border-color: var(--red); background: var(--panel); }
+  .count { color: var(--muted); font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  th { color: var(--beige); font-weight: 600; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+  td:first-child { width: 28%; font-weight: 600; }
+  td.unit { width: 9%; color: var(--muted); white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  code { font: 13px ui-monospace, Consolas, monospace; background: rgba(127,127,127,.15); padding: 1px 5px; border-radius: 4px; }
+  mark { background: var(--hl); color: inherit; border-radius: 3px; }
+  .note { color: var(--muted); font-size: 14px; margin: 8px 2px 0; }
+  .links td:first-child { width: 34%; }
+  a { color: var(--beige); }
+  .doc { margin: 8px 0 16px; }
+  .doc h3 { font-size: 18px; margin: 22px 0 8px; color: var(--beige); }
+  .doc table { margin: 8px 0; } .doc td:first-child { width: auto; }
+  .doc ul, .doc ol { padding-left: 22px; } .doc li.todo, .doc li.done { list-style: none; margin-left: -18px; }
+  details.doc { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; }
+  details.doc summary { cursor: pointer; font-weight: 600; color: var(--beige); }
+  blockquote { margin: 8px 0; padding: 6px 14px; border-left: 3px solid var(--red); color: var(--muted); }
+  pre { overflow-x: auto; background: rgba(127,127,127,.12); padding: 10px 12px; border-radius: 8px; }
+  .theme { position: fixed; right: 16px; bottom: 16px; font: 13px "Fira Sans"; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  @media (max-width: 640px) { td:first-child { width: 38%; } td.unit { display: none; } th:nth-child(3) { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">SOLARSENTINEL</div>
+  <h1>Information &amp; glossary</h1>
+  <div class="bar"></div>
+  <p class="lead">Everything you need to read the project: what we forecast, where the files are, and every technical term in simple words. Search finds terms and explanations.</p>
+
+  <div class="cards">
+    <div class="card"><b>Question</b>Can we forecast the Kp index of the next 3-hour block better than "same as the last block"?</div>
+    <div class="card"><b>Data</b>NASA OMNI solar wind, 1 minute, measured at L1 and shifted to Earth.</div>
+    <div class="card"><b>Storm</b>Kp ≥ 5 (NOAA G1–G5). Metrics: RMSE for all models, recall and F2 for storms.</div>
+    <div class="card"><b>Warning window</b>L1 sees the solar wind about 30–60 min before it reaches Earth.</div>
+  </div>
+
+  <h2>Where to find what</h2>
+  <table class="links">
+    <tr><th>What</th><th>Where</th></tr>
+    <tr><td>Start here</td><td><code>00_starter_notebook.ipynb</code> in the repo root: live data and real storms</td></tr>
+    <tr><td>Team decisions (ADR)</td><td><a href="../ADR.md"><code>ADR.md</code></a> in the repo root: short version first, evidence below</td></tr>
+    <tr><td>Columns and feature set v1</td><td><code>_data/features.md</code>, list in code: <code>_models/features_v1.py</code></td></tr>
+    <tr><td>Model notebooks and results</td><td><code>_models/</code> · results table <code>_models/results.csv</code> · overview <a href="#models">below</a></td></tr>
+    <tr><td>Data pipeline (raw → clean)</td><td><code>_data/clean_omni.py</code>, <code>_data/omni_year_to_parquet.py</code>, test <code>_data/test_clean_omni.py</code></td></tr>
+    <tr><td>Dashboard</td><td><code>uv run streamlit run dashboard.py</code> · explained in <a href="dashboard_explained.ipynb">dashboard_explained.ipynb</a></td></tr>
+    <tr><td>Presentation and images</td><td><a href="presentation.html">presentation.html</a> · animation <a href="animation/storm_impact.gif">storm_impact.gif</a> · all images: <code>_visuals/make_visuals.py</code></td></tr>
+    <tr><td>Glossary as text</td><td><a href="glossary.md">glossary.md</a> (same terms as below)</td></tr>
+    <tr><td>Proposals and setup</td><td><a href="#proposals">Hp30 roadmaps</a> · <a href="#uv">uv cheat sheet</a></td></tr>
+  </table>
+
+
+  <h2 id="models">Models</h2>
+  <div class="doc"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>In one sentence</strong></td>
+<td>Every model the team tries, in one table: who, what it needs, what speaks for and against it, and where it stands.</td>
+</tr>
+<tr>
+<td><strong>Why it matters</strong></td>
+<td>Decided KW 48 (Thu 26.11.): one notebook per model, untuned baseline first, same feature set, RMSE as metric (ADR-010, ADR-003, ADR-008). This table is the basis for choosing which model gets tuned.</td>
+</tr>
+<tr>
+<td><strong>Who</strong></td>
+<td>Karl writes it, Nooshin reviews it (agreed Thu 26.11.).</td>
+</tr>
+</tbody>
+</table>
+<p>State: KW 48 (Fri 27.11.). Status comes from GitHub issues, the notebooks on <code>main</code> and <code>_models/00_newell_model.ipynb</code>. Pros and cons are general knowledge about the model types, not measured in this project yet.</p>
+<h3>Common rules for every model</h3>
+<ul>
+<li>Target and horizon: <strong>not decided yet</strong> (ADR-001, ADR-005, missing issue A). Until then every model uses the same provisional target.</li>
+<li>Same split (ADR-002), same feature set v1 (<code>features.md</code> section 6), same gap rule (ADR-007, decision Mon 30.11.).</li>
+<li>Early stopping and tuning only on validation (ADR-004 rule 1). GFZ forecast never as input (rule 8).</li>
+<li>Result row goes into the shared results table (#11) next to persistence. Comparison metric: RMSE.</li>
+<li>Trained models go to <code>_models/</code>.</li>
+</ul>
+<h3>Overview</h3>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Issue</th>
+<th>Owner</th>
+<th>Type</th>
+<th>Input</th>
+<th>Compute</th>
+<th>Status KW 48</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Persistence</td>
+<td>#11</td>
+<td>Karl</td>
+<td>reference: last completed Kp</td>
+<td>last Kp block</td>
+<td>none</td>
+<td>runs: <code>_models/00_persistence_model.ipynb</code>, row in <code>results.csv</code></td>
+</tr>
+<tr>
+<td>Newell 2008 (physics)</td>
+<td>#1</td>
+<td>Nooshin, Karl</td>
+<td>formula: solar wind → Kp</td>
+<td>V, B, Bz (coupling function)</td>
+<td>none</td>
+<td>first look done (Karl, Wed 25.11.): beats persistence on 2022 test, RMSE 0.73 vs 0.91. Only 4 years, open questions in NOTES</td>
+</tr>
+<tr>
+<td>LightGBM</td>
+<td>– (missing issue H)</td>
+<td>open</td>
+<td>gradient boosting on tabular features</td>
+<td>window features (30 min + 3 h)</td>
+<td>low, CPU</td>
+<td><code>SolarSentinel.ipynb</code> (copy: <code>_models/create_lgbm_model.ipynb</code>) trains on AE, not Kp, with leakage (ADR-004). Must be rebuilt on the Kp target</td>
+</tr>
+<tr>
+<td>PatchTST</td>
+<td>#5</td>
+<td>Alex</td>
+<td>transformer on time-series patches</td>
+<td>raw window, multivariate</td>
+<td>medium, GPU helps</td>
+<td>notebook <code>SolarSentinel_patchTsT.ipynb</code>: data cells only, no model yet. "First shot" planned (Thu 26.11.)</td>
+</tr>
+<tr>
+<td>TFT</td>
+<td>#6</td>
+<td>open</td>
+<td>transformer with known/unknown inputs</td>
+<td>raw window + static / calendar inputs</td>
+<td>high</td>
+<td>not started</td>
+</tr>
+<tr>
+<td>Chronos-2</td>
+<td>#14</td>
+<td>Nooshin</td>
+<td>pretrained foundation model, zero-shot</td>
+<td>raw series</td>
+<td>medium; install on Python 3.14 unclear</td>
+<td>notebook <code>SolarSentinel_cronos.ipynb</code>: data cells only</td>
+</tr>
+<tr>
+<td>TCN / GRU</td>
+<td>#15</td>
+<td>Nooshin</td>
+<td>convolution / recurrent sequence models (two-stage pipeline discussed)</td>
+<td>raw window</td>
+<td>medium</td>
+<td>not started on <code>main</code>. Nooshin: model check takes about 5 days (Thu 26.11.)</td>
+</tr>
+</tbody>
+</table>
+<h3>Pros and cons</h3>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Pros</th>
+<th>Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Persistence</td>
+<td>Free, honest, hard to beat for slow Kp changes. Defines "is the model useful at all"</td>
+<td>Never warns early. Misses every storm onset</td>
+</tr>
+<tr>
+<td>Newell 2008</td>
+<td>Physically explainable, no training, works on live NOAA data, already beats persistence</td>
+<td>Fixed formula, no memory of the magnetosphere. Storm peaks often fall into data gaps</td>
+</tr>
+<tr>
+<td>LightGBM</td>
+<td>Fast, small, strong on tabular data, shows feature importance, runs on a normal PC</td>
+<td>Needs hand-made window features. Sees no long sequence unless features describe it</td>
+</tr>
+<tr>
+<td>PatchTST</td>
+<td>Learns patterns from the raw sequence, good on long windows</td>
+<td>Needs much data and GPU time. Harder to explain. Sensitive to gaps</td>
+</tr>
+<tr>
+<td>TFT</td>
+<td>Multiple horizons at once, attention shows which input mattered</td>
+<td>Heavy, slow to train, many settings. Overkill for a first round</td>
+</tr>
+<tr>
+<td>Chronos-2</td>
+<td>Zero-shot: no training needed, quick first number</td>
+<td>Not trained on space weather. Univariate by default. Install risk on 3.14</td>
+</tr>
+<tr>
+<td>TCN / GRU</td>
+<td>Sequence memory, lighter than transformers</td>
+<td>Gaps break sequences. Tuning takes time. Hard to explain</td>
+</tr>
+</tbody>
+</table>
+<h3>Lightweight argument (Thu 26.11.)</h3>
+<p>The team wants a model that is much lighter than the large forecast models and runs on a normal PC. Newell, LightGBM and GRU fit this. TFT does not.</p>
+<h3>Open for the team</h3>
+<ol>
+<li>Target and horizon (ADR-001, ADR-005), blocks every row above.</li>
+<li>Who owns LightGBM and TFT?</li>
+<li>Which model gets tuned after the baseline round? Proposal: the best RMSE in #11, tie → the lighter one.</li>
+</ol>
+<h3>Review</h3>
+<ul>
+<li class="todo">☐ Nooshin has read this table and commented.</li>
+</ul></div>
+
+  <h2 id="proposals">Proposals: Hp30 instead of Kp</h2>
+  <p class="note">Karl's proposal from KW 48, not decided yet (ADR-001, open question 1). To be cleaned up with the team.</p>
+  <details class="doc"><summary>Mini roadmap: Hp30 forecast, next 60 min</summary><p>Goal: predict 2 × Hp30 (t+30, t+60 min) from L1 solar wind. Beat persistence and GFZ.
+Details: <a href="#roadmap-hp30">roadmap_hp30.md</a> · Issues: <a href="#proposals">issues/README.md</a></p>
+<h3>0. Team setup</h3>
+<ul>
+<li class="todo">☐ 0.1 Team call: Kp or Hp30 (ADR-001), splits, baseline, leakage, threshold (<a href="../ADR.md">ADR.md</a>, issue #9)</li>
+<li class="todo">☐ 0.2 Milestones + board + issue template (issue #10)</li>
+<li class="todo">☐ 0.3 Packages: <code>uv add netCDF4</code>, decide the local <code>torch</code> line, close #8 (ADR-009)</li>
+<li class="todo">☐ 0.4 One shared loading module instead of 3 copies (ADR-008)</li>
+</ul>
+<h3>1. Input</h3>
+<ul>
+<li class="todo">☐ 1.1 Datasets: GFZ Hp30 archive (definitive), OMNI solar wind (1/5 min)</li>
+<li class="todo">☐ 1.2 Cleaning: 30-min grid, gaps, NaN rules (ADR-007)</li>
+<li class="todo">☐ 1.3 EDA: coverage per year, storm count (Hp30 ≥ 5), lag solar wind → Hp30</li>
+<li class="todo">☐ 1.4 Split: by time, 6 h gaps, test holds May 2024 (ADR-002)</li>
+<li class="todo">☐ 1.5 Features: solar wind windows (30 min, 3 h), Newell term, last Hp30 values</li>
+<li class="todo">☐ 1.6 Leakage check: no future columns in X (allow-list), no test data for early stopping (ADR-004)</li>
+</ul>
+<h3>2. Calculate</h3>
+<ul>
+<li class="todo">☐ 2.1 Baseline persistence (issue #11)</li>
+<li class="todo">☐ 2.2 Baseline Newell (issue #1, refit on Hp30)</li>
+<li class="todo">☐ 2.3 Baseline GFZ forecast (only as opponent, never as input)</li>
+<li class="todo">☐ 2.4 Chronos-2 zero-shot with covariates (install first, check Python 3.14)</li>
+<li class="todo">☐ 2.5 PatchTST trained</li>
+<li class="todo">☐ 2.6 Tuning of the best model on validation set only</li>
+</ul>
+<h3>3. Output</h3>
+<ul>
+<li class="todo">☐ 3.1 Scores per step (t+30, t+60): MAE, RMSE – all data and storms only</li>
+<li class="todo">☐ 3.2 Storm alert: hit rate, false alarms</li>
+<li class="todo">☐ 3.3 Results table: all models side by side (<code>_models/results.csv</code>, issue #11)</li>
+<li class="todo">☐ 3.4 Live run: DSCOVR in → 2 × Hp30 out → compare with GFZ nowcast</li>
+<li class="todo">☐ 3.5 Storm case studies 1989, 2003, 2022, 2024 (issue #12)</li>
+</ul>
+<h3>4. Presentation</h3>
+<ul>
+<li class="todo">☐ 4.1 Story: Sun → L1 → Earth, why 60 min (animation #7, <code>issues/07_animation/storm_impact.gif</code>)</li>
+<li class="todo">☐ 4.2 Plots: forecast vs. truth for May 2024 storm</li>
+<li class="todo">☐ 4.3 Dashboard / demo (extend <code>tools/kp_dashboard.py</code> to Hp30)</li>
+<li class="todo">☐ 4.4 Limits: no CME, 60 min max, preliminary live data, data gaps in big storms</li>
+<li class="todo">☐ 4.5 Slides + README (issue #13)</li>
+</ul></details>
+  <details class="doc" id="roadmap-hp30"><summary>Full roadmap Hp30</summary><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>In one sentence</strong></td>
+<td>Predict the next two Hp30 values (the next 60 minutes) from L1 solar wind, with Chronos-2 and PatchTST.</td>
+</tr>
+<tr>
+<td><strong>Why it matters for SolarSentinel</strong></td>
+<td>GFZ already publishes a multi-day Hp30 forecast (spaceweather.gfz.de). Our question: can a 1-hour model from live L1 data beat it for the next hour?</td>
+</tr>
+<tr>
+<td><strong>What Karl must decide / do</strong></td>
+<td>Bring this to the team call. It changes the target in ADR-001 (Kp → Hp30). Nothing is decided yet.</td>
+</tr>
+</tbody>
+</table>
+<p>State: 2026-11-25, proposal only. Terms: <a href="#glossary">glossary</a>.</p>
+<h3>Facts this plan rests on</h3>
+<table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hp30 = same 13 stations as Kp, 30-min window, open-ended (can go above 9). Made by GFZ Potsdam.</td>
+<td>Same physics as Kp, 6× finer in time.</td>
+</tr>
+<tr>
+<td>GFZ publishes Hp30 almost live. One check on 2026-11-25: the newest value was ~15–20 min old.</td>
+<td>Live demo is possible. Update rhythm not yet checked.</td>
+</tr>
+<tr>
+<td>GFZ publishes an Hp30 <strong>forecast</strong> for ~2–3 days (spaceweather.gfz.de, seen 2026-11-25). NOAA: Kp only, 3-day, 3-hour blocks.</td>
+<td>GFZ forecast = the baseline to beat, not a gap we fill.</td>
+</tr>
+<tr>
+<td>L1 (DSCOVR) is ~1.5 million km away. Solar wind needs <strong>~30–60 min</strong> from L1 to Earth (fast wind ~30, slow ~60).</td>
+<td>Real warning time is about one hour. The 1–3 days are Sun → Earth (CME), not L1 → Earth.</td>
+</tr>
+<tr>
+<td>Kp cannot be built from two Hp30 values. Kp is defined on fixed 3-hour blocks.</td>
+<td>We stay with Hp30. No "Kp" from our model.</td>
+</tr>
+</tbody>
+</table>
+<h3>Target</h3>
+<p>At issue time <code>t</code> (on a 30-min boundary) predict:</p>
+<ul>
+<li><strong>Step 1:</strong> Hp30 of <code>[t, t+30 min)</code></li>
+<li><strong>Step 2:</strong> Hp30 of <code>[t+30, t+60 min)</code></li>
+<li><strong>Storm alert (derived):</strong> any step ≥ 5. Threshold to align with decision #14.</li>
+</ul>
+<p>Step 2 is only partly covered by L1 lead time when the wind is fast. Score both steps separately.</p>
+<h3>Data</h3>
+<table>
+<thead>
+<tr>
+<th>Use</th>
+<th>Source</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Target (training)</td>
+<td>GFZ Hp30 archive, definitive values, from 1985</td>
+<td>Not the nowcast file, its values are preliminary.</td>
+</tr>
+<tr>
+<td>Input (training)</td>
+<td>NASA OMNI, 1-min or 5-min solar wind</td>
+<td>Already time-shifted to Earth's bow shock.</td>
+</tr>
+<tr>
+<td>Input (live)</td>
+<td>NOAA DSCOVR real-time solar wind</td>
+<td><strong>Not</strong> time-shifted. We must shift it ourselves, like OMNI does.</td>
+</tr>
+<tr>
+<td>Target (live check)</td>
+<td>GFZ <code>Hp30_ap30_nowcast.txt</code></td>
+<td>CC BY 4.0, cite GFZ.</td>
+</tr>
+</tbody>
+</table>
+<h3>What we already have (checked 2026-11-25)</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>State</th>
+<th>Consequence for Hp30</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_data/&lt;year&gt;/omni_&lt;year&gt;.parquet</code> (1989, 2003, 2022, 2024)</td>
+<td>Minute OMNI + hourly OMNI2 (<code>kp</code>, <code>dst</code>, <code>ap</code>), float32. Script: <code>tools/omni_year_to_parquet.py</code>.</td>
+<td>Hp30 is <strong>not</strong> in OMNI. Needs its own loader + join on the 30-min grid.</td>
+</tr>
+<tr>
+<td>Solar wind coverage per year (speed)</td>
+<td>1989: 19 % · 2003: 88 % · 2022: 77 % · 2024: 69 %</td>
+<td>Peaks of March 1989 and 29–31 Oct 2003 fall into gaps. Do not use 1989 for scores.</td>
+</tr>
+<tr>
+<td>NOAA live solar wind</td>
+<td>Old <code>products/solar-wind/*-1-day.json</code> → <strong>404</strong>. New: <code>services.swpc.noaa.gov/json/rtsw/rtsw_mag_1m.json</code> + <code>rtsw_wind_1m.json</code>. 1-min, last 24 h, ~2–4 min old.</td>
+<td>Rows for 3 spacecraft (SOLAR1, ACE, IMAP): keep only <code>active = true</code>. Values at L1, not shifted.</td>
+</tr>
+<tr>
+<td>Newell 2008 baseline (<a href="../_models/00_newell_model.ipynb">issues/01_kp_model</a>)</td>
+<td>On Kp, 4 years: MAE 0.55–0.59 vs. persistence 0.66–0.71. A nowcast.</td>
+<td>Coefficients are fitted to Kp. Refit on Hp30, and shift the target to make it a real forecast.</td>
+</tr>
+<tr>
+<td>Packages</td>
+<td>No Chronos, PatchTST or torch package in <code>main</code>. A local, uncommitted <code>torch&gt;=2.15.0</code> exists.</td>
+<td><code>uv add --group ml ...</code> after a Python 3.14 check (ADR-009).</td>
+</tr>
+</tbody>
+</table>
+<h3>Steps</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Step</th>
+<th>Done when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Load Hp30 archive + OMNI, put both on a 30-min grid. Check gaps.</td>
+<td>Table of coverage per year.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Split by time (align with ADR-002 years, 6 h gaps). Test set holds May 2024 (Gannon storm).</td>
+<td>Split fixed in ADR.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Persistence baseline:</strong> next Hp30 = last known Hp30 (respect the GFZ publication delay).</td>
+<td>Error per step, all data and storms only.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Newell physics baseline</strong> from issue #1, refit on Hp30.</td>
+<td>Same table as step 3.</td>
+</tr>
+<tr>
+<td>4b</td>
+<td><strong>GFZ Hp30 forecast</strong> as baseline. Find out if past forecasts are archived. If not, collect them live from now on.</td>
+<td>GFZ error per step on the same hours.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Chronos-2 zero-shot</strong> with solar wind as covariates. Check our installed version supports covariates.</td>
+<td>Beats persistence or not.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>PatchTST</strong> trained on the same split.</td>
+<td>Beats Chronos-2 or not.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Scores: MAE/RMSE per step, all data vs. Hp30 ≥ 5 only. Alert: hit rate and false alarms.</td>
+<td>One results table.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Live demo: DSCOVR in → two Hp30 values out → compare with GFZ nowcast 30/60 min later.</td>
+<td>Runs for one day without error.</td>
+</tr>
+</tbody>
+</table>
+<h3>Traps</h3>
+<ul>
+<li><strong>Storms are rare.</strong> A model that always says "quiet" has a good average error. Always show storm-only scores.</li>
+<li><strong>Leakage.</strong> Split by time, never at random. Only use data that was public at <code>t</code> (ADR-004).</li>
+<li><strong>Train/live mismatch.</strong> OMNI is shifted to Earth, DSCOVR live is not.</li>
+<li><strong>Preliminary vs. definitive Hp30.</strong> Train on definitive, accept that live checks use preliminary values.</li>
+<li><strong>Seen before in our own code</strong> (<code>SolarSentinel.ipynb</code>, cell 7–8): test set used for early stopping, future target column (<code>ae_future_mean</code>) left in X, <code>log1p</code> applied twice. Build X from an allow-list, check it once per model.</li>
+<li><strong>Gaps in the big storms.</strong> The hours that matter most have the least solar wind data. Report coverage next to every storm score.</li>
+<li><strong>Warning time wording.</strong> Project says 30–90 min, NOAA NESDIS says 15–60 min for DSCOVR. Use one number in slides and README.</li>
+</ul>
+<h3>Open questions for the team</h3>
+<ol>
+<li>Switch the target from Kp (ADR-001) to Hp30? Or run Hp30 as a second track?</li>
+<li>Storm threshold for Hp30: 5, or 4.67 like the physics notebook?</li>
+<li>How is the GFZ forecast made (inputs, model, update rhythm)? What do the red marks in its plot mean? Are old forecasts archived?</li>
+<li>How often does GFZ update the nowcast file, and do values change later?</li>
+<li>Split years: the plan PDF names none. Which years for train / validation / test, and does Hp30 (from 1985) change them?</li>
+<li>Who builds the Hp30 loader and the shared module (ADR-008) – Alex?</li>
+</ol>
+<h3>Link to the GitHub issues</h3>
+<table>
+<thead>
+<tr>
+<th>Step here</th>
+<th>Issue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Team decisions (target, split, threshold)</td>
+<td>#9 ADR</td>
+</tr>
+<tr>
+<td>Plan, milestones, owners</td>
+<td>#10</td>
+</tr>
+<tr>
+<td>Steps 3, 4b, 7 (baselines + results table)</td>
+<td>#11</td>
+</tr>
+<tr>
+<td>Step 4 (Newell)</td>
+<td>#1</td>
+</tr>
+<tr>
+<td>Storm plots (May 2024 and older storms)</td>
+<td>#12</td>
+</tr>
+<tr>
+<td>Story, animation, slides</td>
+<td>#7, #13</td>
+</tr>
+</tbody>
+</table></details>
+
+  <h2 id="uv">Setup with uv (cheat sheet)</h2>
+  <details class="doc"><summary>All uv commands you need</summary><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>In one sentence</strong></td>
+<td>The commands you need to install, run and change the project with <a href="#glossary">uv</a>.</td>
+</tr>
+<tr>
+<td><strong>Why it matters for SolarSentinel</strong></td>
+<td>Everyone must use the same environment. Using <code>pip</code> or the wrong Python breaks it.</td>
+</tr>
+<tr>
+<td><strong>What Karl must decide / do</strong></td>
+<td>Nothing. Check the table when a new team member asks how to start.</td>
+</tr>
+</tbody>
+</table>
+<h3>Commands</h3>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Install uv (Windows)</td>
+<td><code>winget install --id=astral-sh.uv -e</code> (or <code>powershell -c "irm https://astral.sh/uv/install.ps1 \| iex"</code>)</td>
+</tr>
+<tr>
+<td>Clone</td>
+<td><code>git clone https://github.com/alexandervonwernherr/SolarSentinel.git</code> then <code>cd SolarSentinel</code></td>
+</tr>
+<tr>
+<td>Install everything (Python + packages)</td>
+<td><code>uv sync</code></td>
+</tr>
+<tr>
+<td>Run a script</td>
+<td><code>uv run python update_data.py</code></td>
+</tr>
+<tr>
+<td>Start JupyterLab</td>
+<td><code>uv run jupyter lab</code></td>
+</tr>
+<tr>
+<td>Start the dashboard</td>
+<td><code>uv run streamlit run dashboard.py</code></td>
+</tr>
+<tr>
+<td>Add a package</td>
+<td><code>uv add &lt;name&gt;</code></td>
+</tr>
+<tr>
+<td>Add to a group (dev tools)</td>
+<td><code>uv add --group dev &lt;name&gt;</code></td>
+</tr>
+<tr>
+<td>Remove a package</td>
+<td><code>uv remove &lt;name&gt;</code> (<code>--group dev</code> for a group)</td>
+</tr>
+<tr>
+<td>After <code>git pull</code></td>
+<td><code>uv sync</code></td>
+</tr>
+<tr>
+<td>Show installed packages</td>
+<td><code>uv pip list</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Notebook kernel</h3>
+<ul>
+<li><strong>VS Code:</strong> Select Kernel → Python Environments → <code>.venv</code> in the repo folder.</li>
+<li><strong>JupyterLab:</strong> start it with <code>uv run jupyter lab</code>. It then uses <code>.venv</code>.</li>
+</ul>
+<h3>Rules</h3>
+<ul>
+<li>Never use <code>pip install</code>. Use <code>uv add</code>.</li>
+<li>After <code>uv add</code>, commit both <code>pyproject.toml</code> and <code>uv.lock</code>.</li>
+<li>Never commit <code>.venv/</code>.</li>
+<li>Pull first, then <code>uv add</code>. This avoids <code>uv.lock</code> merge conflicts. If it conflicts: take the other side, then run <code>uv lock</code>.</li>
+</ul>
+<h3>Common errors</h3>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wrong packages, or the home <code>.venv</code> changes</td>
+<td>uv searches upward for <code>pyproject.toml</code> (your home folder may have one)</td>
+<td><code>cd</code> into the repo, or add <code>--project &lt;repo path&gt;</code></td>
+</tr>
+<tr>
+<td><code>ImportError</code> for a stdlib module, odd errors</td>
+<td>Your file shadows the standard library (<code>random.py</code>, <code>json.py</code>, <code>parser.py</code>)</td>
+<td>Rename the file, delete its <code>__pycache__</code></td>
+</tr>
+<tr>
+<td><code>ModuleNotFoundError</code> in notebook</td>
+<td>Wrong kernel</td>
+<td>Select the <code>.venv</code> kernel, or run <code>uv sync</code></td>
+</tr>
+<tr>
+<td>Python 3.14 not found</td>
+<td>uv downloads it</td>
+<td>Run <code>uv sync</code> once with internet</td>
+</tr>
+<tr>
+<td>Package has no 3.14 wheel</td>
+<td>Too new Python</td>
+<td>Tell the team, do not change <code>.python-version</code> alone</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>Next steps</h3>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Who</th>
+<th>Done when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Check that the commands still match the setup section in the README.</td>
+<td>Karl</td>
+<td>no mismatch</td>
+</tr>
+<tr>
+<td>Add a row to "Common errors" when a new problem shows up in the team.</td>
+<td>whoever hits it</td>
+<td>row added</td>
+</tr>
+<tr>
+<td>Re-check the Windows install command when uv is updated.</td>
+<td>Karl</td>
+<td>command still works</td>
+</tr>
+</tbody>
+</table></details>
+
+  <h2 id="glossary">Glossary</h2>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search, e.g. Bz, leakage, Kp …" aria-label="Search the glossary">
+    <span class="count" id="count"></span>
+    <div class="chips" id="chips" role="group" aria-label="Filter by group"></div>
+  </div>
+  <div id="glossary-body"></div>
+</div>
+<button class="theme" id="theme" type="button">Light / dark</button>
+
+<script>
+const GLOSSARY = [{"title": "Sun and space", "note": "", "rows": [["<b>Solar wind</b>", "Constant stream of charged particles from the Sun. Normally 300–500 km/s, during storms 800+ km/s.", ""], ["<b>Plasma</b>", "Gas so hot that its atoms break into charged particles. The solar wind is made of it.", ""], ["<b>Flare</b>", "Bright flash of light on the Sun. The light (incl. X-rays) reaches Earth after ~8 minutes. Classes A, B, C, M, X (X = strongest).", ""], ["<b>CME</b> (Coronal Mass Ejection)", "A huge plasma cloud thrown out by the Sun. Takes 1–3 days to Earth. Main cause of big storms.", ""], ["<b>Coronal hole</b>", "Dark area on the Sun that releases fast solar wind. Causes mostly moderate, recurring storms (every ~27 days = one solar rotation).", ""], ["<b>Solar cycle</b>", "The Sun gets more active and calmer again every ~11 years. Near the maximum there are more storms.", ""], ["<b>Sunspots</b> (<code>sunspot</code>)", "Dark spots on the Sun. Their number shows how active the Sun currently is.", ""], ["<b>F10.7</b> (<code>f107</code>)", "Radio emission of the Sun at 10.7 cm wavelength. A second measure of solar activity.", ""], ["<b>IMF</b> (Interplanetary Magnetic Field)", "The magnetic field carried along by the solar wind.", ""], ["<b>L1</b> (Lagrange point 1)", "Point ~1.5 million km in front of Earth towards the Sun. Gravity of Sun and Earth balance so a satellite can travel along. It sees the solar wind 30–90 minutes before it arrives.", ""], ["<b>DSCOVR, ACE, IMAP</b>", "Satellites at L1 that measure the solar wind.", ""]]}, {"title": "Earth", "note": "", "rows": [["<b>Magnetosphere</b>", "Earth&#x27;s &quot;magnetic bubble&quot; that protects us from the solar wind.", ""], ["<b>Geomagnetic storm</b>", "The magnetosphere gets shaken hard because a lot of solar wind energy gets in. This is what Kp measures.", ""], ["<b>Magnetometer</b>", "Instrument that measures strength and direction of a magnetic field. On the ground and on satellites.", ""], ["<b>Aurora</b>", "Light in the sky when particles hit the atmosphere. The stronger the storm, the further south it is visible.", ""], ["<b>GIC</b> (Geomagnetically Induced Currents)", "Currents a storm creates in long conductors (power grid, pipelines). Can overheat transformers.", ""]]}, {"title": "Measurements (data columns)", "note": "<b>Units:</b> <b>nT</b> = nanotesla (magnetic field; Earth&#x27;s field is ~50,000 nT). <b>GSM</b> = coordinate system aligned with Earth&#x27;s magnetic field, hence <code>_gsm</code>.", "rows": [["<code>bx_gsm</code>, <code>by_gsm</code>, <code>bz_gsm</code>", "The three directions of the solar wind magnetic field. <b>Bz &lt; 0</b> (pointing south) = the door to Earth opens → storm risk.", "nT"], ["<code>b_mag</code> / <code>b_sum</code>", "Total strength of the magnetic field. <code>b_sum</code> is computed from the vector: √(Bx² + By² + Bz²).", "nT"], ["<code>speed</code>", "Speed of the solar wind", "km/s"], ["<code>density</code>", "Number of particles per cubic centimetre", "n/cm³"], ["<code>proton_temp</code>", "Temperature of the plasma", "Kelvin"], ["<code>pressure</code>", "How hard the solar wind pushes on the magnetosphere", "nPa"], ["<code>e_field</code>", "Electric field (≈ speed × Bz). A good single hint for storm strength.", "mV/m"], ["<code>timeshift_s</code>", "How long the solar wind took from L1 to Earth. OMNI has already shifted the data by this.", "seconds"], ["<code>sym_h</code>", "One-minute version of Dst (see below)", "nT"], ["<code>asy_h</code>", "How uneven the disturbance is around Earth", "nT"], ["<code>ae</code>, <code>al</code>, <code>au</code>", "Disturbance near the poles (aurora zone)", "nT"], ["<code>pc_n</code>", "Polar cap index north", "–"]]}, {"title": "Indices (storm numbers)", "note": "", "rows": [["<b>K</b>", "Disturbance at <b>one</b> station, 0–9, per 3 hours", ""], ["<b>Kp</b> (<code>kp</code>)", "Average of many stations = <b>planetary</b> K. 0–9 in thirds (5-, 5o, 5+). <b>Our target.</b> Published by GFZ Potsdam.", ""], ["<b>ap</b> (<code>ap</code>)", "Kp converted to a linear scale (0–400). Good for calculating and averaging.", ""], ["<b>Hp30 / Hp60</b>", "Like Kp, but every 30 or 60 minutes and open-ended (no cap at 9).", ""], ["<b>Dst</b> (<code>dst</code>)", "How much the magnetic field at the equator <b>drops</b>. The more negative, the stronger the storm (−100 nT = strong, −400 nT = extreme). Hourly.", ""], ["<b>G-scale</b>", "NOAA storm classes G1–G5. Kp 5 = G1 … Kp 9 = G5.", ""], ["<b>R-scale / S-scale</b>", "NOAA classes for radio blackouts from flares (R) and radiation storms (S). Not what our Kp measures.", ""]]}, {"title": "Data", "note": "", "rows": [["<b>OMNI</b>", "NASA dataset that merges measurements of several L1 satellites into one time series, shifted to Earth.", ""], ["<b>OMNI2 / high-res</b>", "OMNI2 = hourly since 1963 (incl. Kp, Dst). High-res = every minute since 1981 (solar wind).", ""], ["<b>Fill value</b>", "Placeholder for &quot;no measurement&quot;, e.g. <code>9999.99</code>. Becomes <code>NaN</code> when loading.", ""], ["<b>NaN</b>", "&quot;Not a Number&quot; = missing value", ""], ["<b>DOY</b> (<code>doy</code>)", "Day of year: day 1–366", ""], ["<b>CSV</b>", "Text file with comma-separated columns. Simple, but large and slow.", ""], ["<b>Parquet</b>", "Column-based file format. Much smaller and faster than CSV (<code>omni_1995.parquet</code>).", ""], ["<b>Chunk</b>", "A piece of a big file. Alex reads <code>omni_all.csv</code> in chunks of 2 million rows so the RAM is enough.", ""]]}, {"title": "Model", "note": "", "rows": [["<b>Feature</b>", "Input column for the model (e.g. <code>bz_gsm</code>, <code>speed</code>)", ""], ["<b>Target</b>", "What we want to predict (for us: <code>kp</code>)", ""], ["<b>Feature engineering</b>", "Building new, more useful columns, e.g. <code>b_sum</code> or slopes", ""], ["<b>Slope</b>", "How fast a value is changing right now", ""], ["<b>Regression</b>", "Predicting a number (Kp = 6.3). Opposite: <b>classification</b> = predicting a class (storm yes/no).", ""], ["<b>Baseline</b>", "Simplest comparison model. The real model has to beat it, otherwise it is useless.", ""], ["<b>DummyRegressor</b>", "Baseline that always predicts the average", ""], ["<b>LightGBM</b>", "Fast model made of many small decision trees that improve each other (gradient boosting)", ""], ["<b>Chronos / PatchTST</b>", "Deep models for time series: PatchTST is a transformer trained on our data, Chronos-2 is pretrained and works zero-shot", ""], ["<b>Train / validation / test</b>", "Data to learn from / to tune / for the final check. The model never sees the test data while learning.", ""], ["<b>R²</b>", "How much of the variation the model explains. 1 = perfect, 0 = as good as the average, &lt; 0 = worse.", ""], ["<b>MAE</b>", "Mean absolute error: on average this many Kp points off", ""], ["<b>RMSE</b>", "Like MAE, but punishes big errors more", ""], ["<b>Imbalanced data</b>", "90 %+ of the time Kp &lt; 5. Without countermeasures the model mostly learns &quot;calm&quot;.", ""], ["<b>Forecast horizon / lead time</b>", "How far into the future we predict. For us limited by L1 → Earth (30–90 min).", ""], ["<b>MLflow</b>", "Tool that stores every model run with its settings and results so you can compare them", ""], ["Persistence", "Baseline: the next block gets the Kp of the last completed block. Every model must beat it (ADR-003).", ""], ["Newell coupling (dΦ/dt)", "How much solar wind energy gets into the magnetosphere: v^(4/3) · Bt^(2/3) · sin^(8/3)(θ/2). Best single predictor of Kp in our data.", ""], ["Issue time", "The moment the forecast is made. Our features use only data up to this minute.", ""], ["Window feature", "A summary of the last 30 min or 3 h before the issue time, e.g. the minimum of Bz. Feature set v1 has 39 of them.", ""], ["Coverage", "Share of minutes with real data in a window. Below 50 % the forecast is skipped (ADR-007).", ""], ["Leakage", "The model sees information it would not have at forecast time. Makes scores look better than they are (ADR-004).", ""], ["Recall (storms)", "Share of real storms we warned about. A missed storm is the expensive error.", ""], ["Precision (storms)", "Share of our warnings that were real storms.", ""], ["F2 score", "Combines recall and precision, recall counts twice. Our storm metric.", ""], ["ADR", "Architecture Decision Record: one file with all team decisions, each with date (KW) and reason.", ""]]}, {"title": "Tools and repo", "note": "", "rows": [["<b>uv</b>", "Tool that installs Python and packages. Replaces <code>pip</code> + <code>venv</code>.", ""], ["<b>venv / <code>.venv</code></b>", "Separate Python environment for the project. Everyone builds it with <code>uv sync</code>.", ""], ["<b><code>pyproject.toml</code></b>", "Recipe: which packages the project needs", ""], ["<b><code>uv.lock</code></b>", "Shopping list: exact version of every package, so everyone has the same", ""], ["<b><code>.python-version</code></b>", "Which Python version (for us 3.14)", ""], ["<b>dev packages</b>", "Only needed for development (Jupyter, plots), not for the finished dashboard", ""], ["<b>Kernel</b>", "The Python a notebook runs with. Choose <code>.venv</code>.", ""], ["<b><code>.gitignore</code></b>", "List of what Git should <b>not</b> upload (data, <code>.venv</code>, models)", ""], ["<b><code>.gitkeep</code></b>", "Empty file so Git keeps an empty folder (<code>_data/</code>, <code>_models/</code>)", ""], ["<b>nbdime</b>", "Shows differences in notebooks readably and helps with merge conflicts", ""], ["<b>Merge conflict</b>", "Two people changed the same spot. Git doesn&#x27;t know which version is right.", ""], ["<b>Streamlit</b>", "Python package for simple web dashboards. Our dashboard: <code>dashboard.py</code>", ""], ["<b>API / JSON</b>", "Interface on the web that delivers data, usually in the text format JSON (e.g. NOAA live data)", ""]]}];
+const body = document.getElementById("glossary-body"), q = document.getElementById("q");
+const chips = document.getElementById("chips"), count = document.getElementById("count");
+let group = "All";
+
+function strip(h) { const d = document.createElement("div"); d.innerHTML = h; return d.textContent.toLowerCase(); }
+function mark(h, w) {
+  if (!w) return h;
+  const re = new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+  return h.split(/(<[^>]+>)/).map(p => p.startsWith("<") ? p : p.replace(re, "<mark>$1</mark>")).join("");
+}
+function render() {
+  const w = q.value.trim(); let n = 0;
+  body.innerHTML = GLOSSARY.filter(s => group === "All" || s.title === group).map(s => {
+    const rows = s.rows.filter(r => !w || strip(r.join(" ")).includes(w.toLowerCase()));
+    n += rows.length;
+    if (!rows.length) return "";
+    const unit = s.rows.some(r => r[2]);
+    return `<h2>${s.title}</h2><table><tr><th>Term</th><th>Simply explained</th>${unit ? "<th>Unit</th>" : ""}</tr>` +
+      rows.map(r => `<tr><td>${mark(r[0], w)}</td><td>${mark(r[1], w)}</td>${unit ? `<td class="unit">${r[2]}</td>` : ""}</tr>`).join("") +
+      `</table>${s.note && !w ? `<p class="note">${s.note}</p>` : ""}`;
+  }).join("") || `<p class="note">Nothing found for “${w}”.</p>`;
+  count.textContent = `${n} terms`;
+}
+["All", ...GLOSSARY.map(s => s.title)].forEach(t => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.type = "button"; b.textContent = t; b.setAttribute("aria-pressed", t === group);
+  b.onclick = () => { group = t; chips.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b)); render(); };
+  chips.appendChild(b);
+});
+q.addEventListener("input", render);
+document.getElementById("theme").onclick = () => {
+  const r = document.documentElement, dark = getComputedStyle(r).getPropertyValue("--bg").trim() === "#0d0f14";
+  r.dataset.theme = dark ? "light" : "dark";
+};
+render();
+// the glossary is drawn by script, so jump to #anchor again once it is there
+if (location.hash) addEventListener("load", () => document.querySelector(location.hash)?.scrollIntoView());
+</script>
+</body>
+</html>

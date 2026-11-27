@@ -10,7 +10,7 @@
 
 - Animation: `storm_impact.gif` (1280×720, ~29 s, ~3 MB)
 - Key frames: `keyframes/scene_1.png` … `scene_6.png`
-- Re-make it: `uv run python Karl/issues/07_animation/tools/make_storm_animation.py`
+- Re-make it: `uv run python _visuals/make_visuals.py animation`
 
 ## The short story
 
@@ -19,7 +19,7 @@ They travel at different speeds, and each one hits a different system.
 Only the slowest one (the CME) can be seen coming.
 SolarSentinel works in the last hour before it hits.
 
-**Extra terms in this story** (other terms: [glossary](../../glossary.md)):
+**Extra terms in this story** (other terms: [glossary](../info.html#glossary)):
 
 | Term | Simply explained |
 |---|---|
@@ -68,7 +68,7 @@ SolarSentinel works in the last hour before it hits.
 - NOAA NESDIS, DSCOVR (15–60 min warning from L1): https://www.nesdis.noaa.gov/our-satellites/currently-flying/dscovr-deep-space-climate-observatory
 - Québec blackout 1989 (6 million people, 9 h): https://www.space.com/12584-worst-solar-storms-sun-flares-history.html
 - Starlink loss Feb 2022 (38 of 49 satellites, atmospheric drag): https://www.arrl.org/news/geomagnetic-storm-leads-to-loss-of-up-to-40-starlink-satellites
-- Project sketch for colors and the 30–90 min window: `Karl/project_sketch.png`
+- Project sketch for colors and the 30–90 min window: `_visuals/project_sketch.png`
 
 ---
 

@@ -114,5 +114,5 @@ with tab_about:
 - **Kp ≥ 5** is a storm (G1–G5): risk for power grids, satellites and GPS, and a chance to see the aurora.
 - Every model must beat **persistence** ("same as the last block"). Comparison metric: **RMSE**, storm metrics: recall and F2.
 
-Team: Alex · Nooshin · Karl. Material: `_visuals/`. Decisions: `Karl/issues/09_adr/ADR.md`.
+Team: Alex · Nooshin · Karl. Material: `_visuals/`. Decisions: `ADR.md`.
 """)

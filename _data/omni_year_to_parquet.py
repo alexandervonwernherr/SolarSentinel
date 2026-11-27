@@ -3,7 +3,7 @@
 Same columns and cleaning as update_data.py, same Parquet format as Alex
 in SolarSentinel.ipynb (index = time, float32, zstd, empty future rows cut off).
 
-Run from the repo root:  uv run python Karl/tools/omni_year_to_parquet.py 1989 2003 2022 2024
+Run from the repo root:  uv run python _data/omni_year_to_parquet.py 1989 2003 2022 2024
 Result:                  _data/<year>/omni_<year>.parquet
 """
 import sys
@@ -54,7 +54,7 @@ def read(path, cols, fills):
 def convert(year):
     folder = DATA / str(year)
     h = read(folder / f"omni2_{year}.dat", HCOLS, HFILLS)
-    h["kp"] = h["kp10"] / 10.0  # stored as Kp*10 (27 = 2+)
+    h["kp"] = h["kp10"] / 10.0  # stored as Kp*10: 23 = 2+, 27 = 3-, so /10 is within 0.04 of the true third
     h = h[["time", "kp", "sunspot", "dst", "ap", "f107"]]
 
     m = read(folder / f"omni_min{year}.asc", MCOLS, MFILLS)

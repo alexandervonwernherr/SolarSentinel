@@ -1,9 +1,7 @@
 # SolarSentinel Glossary
 
-Every technical term in the project, explained simply. As of 2026-11-20.
-The big picture: [project_sketch.png](project_sketch.png) · Full explanation: [00_project_explained.ipynb](00_project_explained.ipynb)
-
----
+Every technical term in the project, explained simply. Searchable version: [info.html](info.html#glossary).
+Both files have the same content. If you add a term, add it in both.
 
 ## 1. Sun and space
 
@@ -31,15 +29,15 @@ The big picture: [project_sketch.png](project_sketch.png) · Full explanation: [
 | **Aurora** | Light in the sky when particles hit the atmosphere. The stronger the storm, the further south it is visible. |
 | **GIC** (Geomagnetically Induced Currents) | Currents a storm creates in long conductors (power grid, pipelines). Can overheat transformers. |
 
-## 3. Measurements = columns in `omni_all.csv` / the Parquet files
+## 3. Measurements (data columns)
 
-| Column | Meaning | Unit |
+| Term | Simply explained | Unit |
 |---|---|---|
 | `bx_gsm`, `by_gsm`, `bz_gsm` | The three directions of the solar wind magnetic field. **Bz < 0** (pointing south) = the door to Earth opens → storm risk. | nT |
-| `b_mag` / `b_sum` | Total strength of the magnetic field. Alex computes `b_sum` himself: √(Bx² + By² + Bz²). | nT |
+| `b_mag` / `b_sum` | Total strength of the magnetic field. `b_sum` is computed from the vector: √(Bx² + By² + Bz²). | nT |
 | `speed` | Speed of the solar wind | km/s |
 | `density` | Number of particles per cubic centimetre | n/cm³ |
-| `temp` | Temperature of the plasma | Kelvin |
+| `proton_temp` | Temperature of the plasma | Kelvin |
 | `pressure` | How hard the solar wind pushes on the magnetosphere | nPa |
 | `e_field` | Electric field (≈ speed × Bz). A good single hint for storm strength. | mV/m |
 | `timeshift_s` | How long the solar wind took from L1 to Earth. OMNI has already shifted the data by this. | seconds |
@@ -52,7 +50,7 @@ The big picture: [project_sketch.png](project_sketch.png) · Full explanation: [
 
 ## 4. Indices (storm numbers)
 
-| Index | Simply explained |
+| Term | Simply explained |
 |---|---|
 | **K** | Disturbance at **one** station, 0–9, per 3 hours |
 | **Kp** (`kp`) | Average of many stations = **planetary** K. 0–9 in thirds (5-, 5o, 5+). **Our target.** Published by GFZ Potsdam. |
@@ -87,7 +85,7 @@ The big picture: [project_sketch.png](project_sketch.png) · Full explanation: [
 | **Baseline** | Simplest comparison model. The real model has to beat it, otherwise it is useless. |
 | **DummyRegressor** | Baseline that always predicts the average |
 | **LightGBM** | Fast model made of many small decision trees that improve each other (gradient boosting) |
-| **Chronos / PatchTST** | Pretrained models for time series (Alex' new notebooks) |
+| **Chronos / PatchTST** | Deep models for time series: PatchTST is a transformer trained on our data, Chronos-2 is pretrained and works zero-shot |
 | **Train / validation / test** | Data to learn from / to tune / for the final check. The model never sees the test data while learning. |
 | **R²** | How much of the variation the model explains. 1 = perfect, 0 = as good as the average, < 0 = worse. |
 | **MAE** | Mean absolute error: on average this many Kp points off |
@@ -95,6 +93,16 @@ The big picture: [project_sketch.png](project_sketch.png) · Full explanation: [
 | **Imbalanced data** | 90 %+ of the time Kp < 5. Without countermeasures the model mostly learns "calm". |
 | **Forecast horizon / lead time** | How far into the future we predict. For us limited by L1 → Earth (30–90 min). |
 | **MLflow** | Tool that stores every model run with its settings and results so you can compare them |
+| Persistence | Baseline: the next block gets the Kp of the last completed block. Every model must beat it (ADR-003). |
+| Newell coupling (dΦ/dt) | How much solar wind energy gets into the magnetosphere: v^(4/3) · Bt^(2/3) · sin^(8/3)(θ/2). Best single predictor of Kp in our data. |
+| Issue time | The moment the forecast is made. Our features use only data up to this minute. |
+| Window feature | A summary of the last 30 min or 3 h before the issue time, e.g. the minimum of Bz. Feature set v1 has 39 of them. |
+| Coverage | Share of minutes with real data in a window. Below 50 % the forecast is skipped (ADR-007). |
+| Leakage | The model sees information it would not have at forecast time. Makes scores look better than they are (ADR-004). |
+| Recall (storms) | Share of real storms we warned about. A missed storm is the expensive error. |
+| Precision (storms) | Share of our warnings that were real storms. |
+| F2 score | Combines recall and precision, recall counts twice. Our storm metric. |
+| ADR | Architecture Decision Record: one file with all team decisions, each with date (KW) and reason. |
 
 ## 7. Tools and repo
 
@@ -111,5 +119,5 @@ The big picture: [project_sketch.png](project_sketch.png) · Full explanation: [
 | **`.gitkeep`** | Empty file so Git keeps an empty folder (`_data/`, `_models/`) |
 | **nbdime** | Shows differences in notebooks readably and helps with merge conflicts |
 | **Merge conflict** | Two people changed the same spot. Git doesn't know which version is right. |
-| **Streamlit** | Python package for simple web dashboards (`Karl/tools/kp_dashboard.py`) |
+| **Streamlit** | Python package for simple web dashboards. Our dashboard: `dashboard.py` |
 | **API / JSON** | Interface on the web that delivers data, usually in the text format JSON (e.g. NOAA live data) |

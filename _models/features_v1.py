@@ -3,9 +3,9 @@
     from features_v1 import RAW_INPUTS, NEVER_INPUT, WINDOWS, WINDOW_STATS, KP_INPUT
 
 Only the lists live here. Building the window features is missing issue F (shared feature module).
-Details and reasons: Karl/features.md, section 6.
+Details and reasons: _data/features.md, section 6.
 
-    python features_v1.py     self-check against Karl/_clean/*.parquet
+    python _models/features_v1.py     self-check against _data/<year>/omni_<year>_clean.parquet
 """
 
 # solar wind at the bow shock, 1 minute, allowed as model input
@@ -43,7 +43,7 @@ if __name__ == "__main__":
     assert not set(RAW_INPUTS) & set(NEVER_INPUT), "a column is input and forbidden at the same time"
     names = feature_names()
     assert len(names) == len(set(names)) and not any(n in NEVER_INPUT for n in names)
-    for f in sorted((Path(__file__).parent.parent / "_clean").glob("*.parquet")):
+    for f in sorted((Path(__file__).resolve().parent.parent / "_data").glob("*/omni_*_clean.parquet")):
         cols = set(pd.read_parquet(f).columns)
         missing = (set(RAW_INPUTS) | set(NEVER_INPUT)) - cols
         assert not missing, f"{f.name}: missing {missing}"

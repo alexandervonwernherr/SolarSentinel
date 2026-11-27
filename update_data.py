@@ -52,7 +52,7 @@ hcols = {0: "year", 1: "doy", 2: "hour", 38: "kp10", 39: "sunspot",
 h = pd.read_csv(RAW / "omni2_all_years.dat", sep=r"\s+", header=None,
                 usecols=list(hcols)).rename(columns=hcols)
 h = clean(h, {"kp10": 99, "sunspot": 999, "dst": 99999, "ap": 999, "f107": 999.9})
-h["kp"] = h["kp10"] / 10.0                      # stored as Kp*10 (27 = 2+)
+h["kp"] = h["kp10"] / 10.0                      # stored as Kp*10: 23 = 2+, 27 = 3-, 30 = 3
 h["time"] = make_time(h)
 h = (h[["time", "kp", "sunspot", "dst", "ap", "f107"]]
      .drop_duplicates("time").sort_values("time"))

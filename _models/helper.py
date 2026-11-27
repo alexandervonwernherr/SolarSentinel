@@ -10,7 +10,7 @@ Every notebook does the same five things with it:
     save_result("LightGBM", "Alex", test["target"], y_pred, notebook="01_lightgbm_model.ipynb")
 
 Results land in _models/results.csv (one row per model + target, a re-run replaces the row).
-The feature list comes from Karl/tools/features_v1.py (feature set v1, not frozen yet).
+The feature list comes from _models/features_v1.py (feature set v1, not frozen yet).
 """
 import sys
 from datetime import date
@@ -23,7 +23,7 @@ from sklearn.metrics import fbeta_score, mean_absolute_error, mean_squared_error
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "_data"
 RESULTS = Path(__file__).resolve().parent / "results.csv"
-sys.path.insert(0, str(ROOT / "Karl" / "tools"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))   # features_v1.py sits next to this file
 from features_v1 import KP_INPUT, NEVER_INPUT, RAW_INPUTS, WINDOW_STATS, WINDOWS, feature_names  # noqa: E402
 
 # ---- the switches: change here, never in a notebook ------------------------------------------
@@ -43,7 +43,7 @@ def load_clean(years: list[int] | None = None) -> pd.DataFrame:
     files = [DATA / str(y) / f"omni_{y}_clean.parquet" for y in years]
     missing = [str(f) for f in files if not f.exists()]
     if missing:
-        raise FileNotFoundError(f"cleaned data missing (run Karl/tools/clean_omni.py): {missing}")
+        raise FileNotFoundError(f"cleaned data missing (run _data/clean_omni.py): {missing}")
     df = pd.concat(pd.read_parquet(f) for f in files).sort_index()
     df.index = pd.to_datetime(df.index)
     return df
@@ -54,7 +54,7 @@ def _target(df: pd.DataFrame) -> pd.Series:
     if TARGET == "kp":
         return df["kp"].resample("3h").first()          # hourly OMNI2 Kp, same value for the whole block
     if TARGET == "hp30":
-        raise NotImplementedError("Hp30 target: GFZ Hp30 archive is not in _data/ yet (see Karl/roadmap_hp30.md).")
+        raise NotImplementedError("Hp30 target: GFZ Hp30 archive is not in _data/ yet (see the Hp30 proposal in _visuals/info.html).")
     raise ValueError(f"TARGET must be 'kp' or 'hp30', not {TARGET!r}")
 
 

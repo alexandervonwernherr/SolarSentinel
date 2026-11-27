@@ -235,3 +235,6 @@ _data/*/omni2_*.dat
 _models/*.joblib
 mlruns
 .mlflow_uri
+
+# Karl: issue drafts not yet discussed with the team stay local (backup)
+Karl/issues/

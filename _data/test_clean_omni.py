@@ -1,6 +1,6 @@
 """Self-check for clean_omni.py: plant 1 duplicate, 3 missing minutes, 1 impossible density.
 
-Run from the repo root:  uv run python Karl/tools/test_clean_omni.py   (needs _data/2022/)
+Run from the repo root:  uv run python _data/test_clean_omni.py   (needs _data/2022/)
 """
 import shutil
 import tempfile

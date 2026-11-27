@@ -1,12 +1,12 @@
 """Cleaning pipeline: raw OMNI files of one year -> clean Parquet + report.
 
-Steps: load raw -> fill values to NaN -> rename (see Karl/features.md) -> duplicates
+Steps: load raw -> fill values to NaN -> rename (see _data/features.md) -> duplicates
 -> 1-minute time grid -> impossible values to NaN -> report suspicious values -> write.
 Nothing is imputed: missing stays NaN, extreme but possible values (storms!) are kept.
 
-Run from the repo root:  uv run python Karl/tools/clean_omni.py 1989 2003 2022 2024
+Run from the repo root:  uv run python _data/clean_omni.py 1989 2003 2022 2024
 Reads:                   _data/<year>/omni2_<year>.dat, _data/<year>/omni_min<year>.asc
-Writes:                  Karl/_clean/omni_<year>_clean.parquet, Karl/_clean/report.md
+Writes:                  _data/<year>/omni_<year>_clean.parquet, _data/cleaning_report.md
 """
 import sys
 from pathlib import Path
@@ -16,7 +16,7 @@ import pandas as pd
 
 from omni_year_to_parquet import HCOLS, HFILLS, MCOLS, MFILLS, clean, make_time
 
-DATA, OUT = Path("_data"), Path("Karl/_clean")
+DATA = OUT = Path("_data")     # clean file goes next to the raw files of its year
 
 RENAME = {"temp": "proton_temp", "sunspot": "sunspot_number"}
 
@@ -92,13 +92,13 @@ def clean_year(year):
     assert df.index.is_unique and df.index.is_monotonic_increasing
     assert len(df) == len(grid) and (df.index.year == year).all()
 
-    OUT.mkdir(exist_ok=True)
-    df.to_parquet(OUT / f"omni_{year}_clean.parquet", compression="zstd")
+    (OUT / str(year)).mkdir(parents=True, exist_ok=True)
+    df.to_parquet(OUT / str(year) / f"omni_{year}_clean.parquet", compression="zstd")
     return "\n".join(rep)
 
 
 if __name__ == "__main__":
-    report = "# Cleaning report\n\nMade by `Karl/tools/clean_omni.py`. Column meaning: `Karl/features.md`.\n\n"
+    report = "# Cleaning report\n\nMade by `_data/clean_omni.py`. Column meaning: `_data/features.md`.\n\n"
     report += "\n".join(clean_year(int(y)) for y in sys.argv[1:])
-    (OUT / "report.md").write_text(report, encoding="utf-8")
+    (OUT / "cleaning_report.md").write_text(report, encoding="utf-8")
     print(report)

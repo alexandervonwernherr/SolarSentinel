@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SolarSentinel Presentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;700;800&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  /* Style from Alex' week 1 deck (Alex/SolarSentinel_restyled.pdf): starfield, beige letter-spaced labels, white bold titles, red accent */
+  :root { --bg: #07080c; --text: #ffffff; --soft: #e9e6e2; --muted: #a39d97; --beige: #d8c7bb; --red: #c8382c;
+          --card: rgba(20, 24, 34, .72); --line: rgba(216, 199, 187, .18); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
+  body { font-family: "Fira Sans", system-ui, sans-serif; color: var(--text); }
+  #stage { position: absolute; top: 50%; left: 50%; width: 1440px; height: 810px; transform-origin: center; }
+  .slide { position: absolute; inset: 0; display: none; padding: 70px 90px 96px; background: #07080c url(presentation/background.jpg) center/cover; }
+  .slide.on { display: block; }
+  .label { font-family: Poppins, sans-serif; font-weight: 300; letter-spacing: .5em; color: var(--beige); font-size: 17px; }
+  h1 { font-size: 72px; line-height: 1.05; margin: 22px 0 0; font-weight: 700; }
+  h1::after { content: ""; display: block; width: 80px; height: 4px; background: var(--red); margin-top: 26px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 38px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 38px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 26px 32px; }
+  .card h3 { margin: 0 0 10px; color: var(--beige); font-size: 30px; }
+  .card ul { margin: 0; padding-left: 26px; font-size: 27px; font-weight: 600; line-height: 1.4; }
+  .card p { font-size: 22px; color: var(--soft); margin: 6px 0; line-height: 1.4; }
+  .small { font-size: 19px !important; color: var(--muted) !important; font-weight: 400 !important; }
+  code { font: 19px ui-monospace, Consolas, monospace; color: var(--beige); }
+  .footer { position: absolute; left: 90px; right: 90px; bottom: 34px; border-top: 1px solid rgba(200,56,44,.5); padding-top: 14px;
+            display: flex; justify-content: space-between; font-family: Poppins, sans-serif; font-weight: 300; letter-spacing: .3em; color: var(--muted); font-size: 15px; }
+  .footer b { color: var(--soft); font-weight: 400; }
+  .todo { position: absolute; top: 34px; right: 40px; background: var(--red); color: #fff; font: 700 15px "Fira Sans"; letter-spacing: .1em; padding: 6px 14px; border-radius: 999px; }
+  .placeholder { border: 2px dashed var(--line); border-radius: 16px; display: grid; place-items: center; color: var(--muted); font-size: 24px; text-align: center; padding: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 22px; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+  th { color: var(--beige); font-weight: 600; font-size: 17px; letter-spacing: .08em; text-transform: uppercase; }
+  .stage { display: inline-block; min-width: 46px; text-align: center; font-weight: 800; color: #fff; background: var(--red); border-radius: 8px; padding: 2px 8px; }
+  .stage.b { background: #6b5b50; } .stage.g { background: #3a4152; }
+  /* cover */
+  .cover { background: #000 url(presentation/cover.jpg) center/cover; padding: 0; }
+  .cover .who { position: absolute; left: 600px; top: 470px; font: 700 40px "Fira Sans"; line-height: 1.5; }
+  .cover .sub { position: absolute; left: 90px; top: 250px; font: 700 54px "Fira Sans"; }
+  /* timeline */
+  .tl { position: relative; height: 230px; margin: 60px 10px 0; }
+  .tl .axis { position: absolute; left: 0; right: 0; top: 120px; height: 3px; background: var(--muted); }
+  .tl .box { position: absolute; top: 70px; height: 100px; border-radius: 10px; display: grid; place-items: center; font-size: 22px; font-weight: 600; text-align: center; }
+  .tl .tick { position: absolute; top: 175px; font-size: 19px; color: var(--soft); transform: translateX(-50%); text-align: center; }
+  .tl .pin { position: absolute; top: 40px; bottom: 50px; width: 3px; background: var(--red); }
+  .bars { display: grid; gap: 22px; margin-top: 18px; }
+  .bar { display: grid; grid-template-columns: 250px 1fr 90px; align-items: center; gap: 18px; font-size: 24px; }
+  .bar .fill { height: 34px; border-radius: 6px; background: var(--beige); }
+  .bar .fill.best { background: var(--red); }
+  .nav { position: fixed; right: 18px; bottom: 14px; z-index: 5; display: flex; gap: 6px; }
+  .nav button { font: 14px "Fira Sans"; color: var(--muted); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.15); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 · cover (image from Alex' deck) -->
+<section class="slide cover">
+  <div class="sub">Week 2 · Team update</div>
+  <div class="who">• Nooshin<br>• Karl<br>• Alex</div>
+</section>
+
+<!-- 2 · the problem -->
+<section class="slide">
+  <div class="label">SOLARSENTINEL</div>
+  <h1>What a solar storm does to Earth</h1>
+  <div class="grid2" style="grid-template-columns: 1.35fr 1fr; align-items: center;">
+    <img src="animation/storm_impact.gif" alt="Animation: eruption on the Sun, cloud passes the L1 satellite, hits Earth's magnetic field" style="width:100%; border-radius:14px; border:1px solid var(--line)">
+    <div class="card">
+      <ul>
+        <li>One eruption sends light, particles and a plasma cloud (CME)</li>
+        <li>The CME takes 1–3 days, but its magnetic direction is only known at L1</li>
+        <li>L1 sees it about <span style="color:var(--beige)">30–60 min</span> before Earth</li>
+      </ul>
+      <p class="small" style="margin-top:14px">Risk: power grids, satellites, GPS. Bonus: aurora.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · target and challenges (Alex slide 02, updated with the KW 48 decisions) -->
+<section class="slide">
+  <div class="label">SOLARSENTINEL</div>
+  <h1>Project target and challenges</h1>
+  <div class="grid2">
+    <div class="card"><h3>Target:</h3><ul>
+      <li>Forecast the Kp index of the next 3-hour block</li>
+      <li>Warn before a storm (Kp ≥ 5)</li>
+      <li>Light model that runs on a normal PC</li></ul></div>
+    <div class="card"><h3>Challenges:</h3><ul>
+      <li>Incomplete data (gaps of hours)</li>
+      <li>Complex geo-physical behaviour</li>
+      <li>Short warning window, horizon not decided yet</li></ul></div>
+  </div>
+</section>
+
+<!-- 4 · how one forecast works -->
+<section class="slide">
+  <div class="label">SOLARSENTINEL</div>
+  <h1>One forecast, step by step</h1>
+  <div class="tl">
+    <div class="axis"></div>
+    <div class="box" style="left:6%; width:34%; background:rgba(216,199,187,.18); border:1px solid var(--line); justify-items:start; padding-left:22px">3 h window of solar wind</div>
+    <div class="box" style="left:33%; width:7%; background:rgba(216,199,187,.38)">30 min</div>
+    <div class="pin" style="left:40%"></div>
+    <div class="box" style="left:52%; width:40%; background:rgba(200,56,44,.55)">target: Kp of the next 3-hour block</div>
+    <div class="tick" style="left:40%">issue time<br><span class="small">forecast is made</span></div>
+    <div class="tick" style="left:52%">+60 min<br><span class="small">block starts</span></div>
+  </div>
+  <div class="grid3" style="margin-top:10px">
+    <div class="card"><p><b>39 features</b> from the two windows: Bz, speed, density, Newell coupling, coverage</p></div>
+    <div class="card"><p><b>Only the past:</b> no index of the storm itself, no GFZ forecast as input (ADR-004)</p></div>
+    <div class="card"><p><b>Last completed Kp</b> is the only Kp the model may see</p></div>
+  </div>
+</section>
+
+<!-- 5 · data -->
+<section class="slide">
+  <span class="todo">TODO: full history 1995–2025</span>
+  <div class="label">SOLARSENTINEL</div>
+  <h1>Data</h1>
+  <div class="grid2" style="grid-template-columns: 1fr 1.1fr; align-items: start;">
+    <div class="card"><ul>
+      <li>NASA OMNI, 1 minute, shifted to Earth</li>
+      <li>Cleaned so far: 1989, 2003, 2022, 2024</li>
+      <li>9 solar wind inputs, 9 indices never as input</li>
+      <li>Rule for big gaps: decision Mon 30.11.</li></ul>
+      <p class="small" style="margin-top:12px">Pipeline: <code>_data/clean_omni.py</code></p></div>
+    <img src="project_sketch.png" alt="Project sketch: data, model, dashboard" style="width:100%; border-radius:14px; background:#fff">
+  </div>
+</section>
+
+<!-- 6 · models (Alex slide 03 as a staged plan) -->
+<section class="slide">
+  <div class="label">SOLARSENTINEL</div>
+  <h1>Models for time series</h1>
+  <div class="card" style="margin-top:34px">
+    <table>
+      <tr><th>Stage</th><th>Model</th><th>Owner</th><th>Status</th></tr>
+      <tr><td><span class="stage b">00</span></td><td>Persistence · Newell 2008 (physics)</td><td>Karl, Nooshin</td><td>runs</td></tr>
+      <tr><td><span class="stage">01</span></td><td>LightGBM</td><td>open</td><td>runs, untuned</td></tr>
+      <tr><td><span class="stage g">02</span></td><td>PatchTST · Chronos-2 · TCN / GRU · TFT</td><td>Alex, Nooshin</td><td>notebooks ready, models open</td></tr>
+      <tr><td><span class="stage">03</span></td><td>best model + feature tuning</td><td>team</td><td>after the duel</td></tr>
+    </table>
+    <p class="small" style="margin-top:14px">One notebook per model, same data, split and features, results in <code>_models/results.csv</code> (ADR-010)</p>
+  </div>
+</section>
+
+<!-- 7 · baseline (Alex slide 04) -->
+<section class="slide">
+  <div class="label">SOLARSENTINEL</div>
+  <h1>Baseline to beat</h1>
+  <div class="grid2">
+    <div class="card"><h3>Persistence</h3><ul><li>"Next block = last completed block"</li><li>Kp estimation every 3 hours</li></ul>
+      <p class="small">Never warns at the start of a storm</p></div>
+    <div class="card"><h3>Newell 2008</h3><ul><li>Physics formula from solar wind</li><li>Magnetic field effects and direction</li></ul>
+      <p class="small">Kp = 0.05 + 2.224·10⁻⁴ · dΦ/dt + 2.844·10⁻⁶ · √n · v²</p></div>
+  </div>
+</section>
+
+<!-- 8 · first results (from _models/results.csv, 27.11.) -->
+<section class="slide">
+  <span class="todo">Draft data · update after 30.11.</span>
+  <div class="label">SOLARSENTINEL</div>
+  <h1>First results</h1>
+  <div class="grid2" style="grid-template-columns: 1.3fr 1fr; align-items:start">
+    <div class="card">
+      <h3>RMSE (lower is better)</h3>
+      <div class="bars">
+        <div class="bar"><span>LightGBM</span><div class="fill best" style="width:74%"></div><b>0.87</b></div>
+        <div class="bar"><span>Newell 2008</span><div class="fill" style="width:82%"></div><b>0.96</b></div>
+        <div class="bar"><span>Persistence</span><div class="fill" style="width:100%; opacity:.55"></div><b>1.17</b></div>
+      </div>
+    </div>
+    <div class="card"><h3>Storms (Kp ≥ 5)</h3>
+      <table><tr><th></th><th>Recall</th><th>F2</th></tr>
+        <tr><td>LightGBM</td><td>0.30</td><td>0.34</td></tr>
+        <tr><td>Newell</td><td>0.38</td><td>0.40</td></tr>
+        <tr><td>Persistence</td><td>0.35</td><td>0.36</td></tr></table>
+      <p class="small" style="margin-top:12px">Test 2022 + 1989, 155 storm blocks</p></div>
+  </div>
+</section>
+
+<!-- 9 · replay -->
+<section class="slide">
+  <div class="label">SOLARSENTINEL</div>
+  <h1>Replay: storm of 20 Oct 1989</h1>
+  <img src="presentation/replay_strongest_storm.png" alt="Actual Kp and the three model forecasts around the storm of 20 October 1989" style="display:block; max-width:100%; height:500px; margin:18px auto 0">
+</section>
+
+<!-- 10 · dashboard -->
+<section class="slide">
+  <span class="todo">TODO: screenshot / live demo</span>
+  <div class="label">SOLARSENTINEL</div>
+  <h1>Live dashboard</h1>
+  <div class="grid2" style="grid-template-columns: 1.4fr 1fr">
+    <div class="placeholder" style="height:420px">Screenshot of the “Live forecast” tab<br><span class="small">uv run streamlit run dashboard.py</span></div>
+    <div class="card"><ul><li>NOAA live data every minute</li><li>Best model chosen by RMSE</li><li>Replay of past storms</li><li>Model comparison</li></ul></div>
+  </div>
+</section>
+
+<!-- 11 · decisions -->
+<section class="slide">
+  <div class="label">SOLARSENTINEL</div>
+  <h1>Decisions so far</h1>
+  <div class="card" style="margin-top:34px"><table>
+    <tr><th>KW 48</th><th>Decision</th></tr>
+    <tr><td>Thu 26.11.</td><td>RMSE is the metric for comparing models</td></tr>
+    <tr><td>Thu 26.11.</td><td>GFZ forecast is the opponent, never an input</td></tr>
+    <tr><td>Thu 26.11.</td><td>All models use the same feature set</td></tr>
+    <tr><td>Thu 26.11.</td><td>One notebook per model, untuned baseline first</td></tr>
+  </table></div>
+</section>
+
+<!-- 12 · next -->
+<section class="slide">
+  <span class="todo">TODO: fill after Monday</span>
+  <div class="label">SOLARSENTINEL</div>
+  <h1>Next steps and open questions</h1>
+  <div class="grid2">
+    <div class="card"><h3>Next</h3><ul><li>Clean 1995–2025 (Mon 30.11.)</li><li>Real split by year</li><li>PatchTST, Chronos-2, TCN/GRU</li></ul></div>
+    <div class="card"><h3>Open</h3><ul><li>Horizon: &lt; 1 h, 1–2 h or 5 h?</li><li>Target Kp or Hp30?</li><li>Rule for big data gaps</li></ul></div>
+  </div>
+</section>
+
+</div>
+<div class="nav"><button id="prev" type="button" aria-label="Previous slide">←</button><button id="next" type="button" aria-label="Next slide">→</button></div>
+
+<script>
+const slides = [...document.querySelectorAll(".slide")], total = String(slides.length).padStart(2, "0");
+slides.forEach((s, i) => {
+  if (s.classList.contains("cover")) return;
+  s.insertAdjacentHTML("beforeend", `<div class="footer"><span>WEEK 2 · TEAM UPDATE · DRAFT</span><span><b>${String(i + 1).padStart(2, "0")}</b> / ${total}</span></div>`);
+});
+let cur = Math.min(slides.length - 1, Math.max(0, parseInt(location.hash.slice(1) || "1", 10) - 1));
+function show(i) {
+  cur = Math.min(slides.length - 1, Math.max(0, i));
+  slides.forEach((s, k) => s.classList.toggle("on", k === cur));
+  history.replaceState(null, "", "#" + (cur + 1));
+}
+function fit() {
+  const k = Math.min(innerWidth / 1440, innerHeight / 810);
+  document.getElementById("stage").style.transform = `translate(-50%, -50%) scale(${k})`;
+}
+addEventListener("keydown", e => {
+  if (["ArrowRight", "PageDown", " "].includes(e.key)) show(cur + 1);
+  if (["ArrowLeft", "PageUp"].includes(e.key)) show(cur - 1);
+  if (e.key === "Home") show(0); if (e.key === "End") show(slides.length - 1);
+});
+document.getElementById("prev").onclick = () => show(cur - 1);
+document.getElementById("next").onclick = () => show(cur + 1);
+addEventListener("hashchange", () => show(parseInt(location.hash.slice(1), 10) - 1 || 0));
+addEventListener("resize", fit); fit(); show(cur);
+</script>
+</body>
+</html>
