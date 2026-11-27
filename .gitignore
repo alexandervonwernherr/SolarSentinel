@@ -223,9 +223,15 @@ __marimo__/
 omni_raw/
 omni_all.csv*
 *.parquet
-_data/*
+_data/OMNI/*
+# raw OMNI per year (update_data.py / clean_omni.py write to _data/<year>/): .asc = 151 MB per year, GitHub limit 100 MB
+_data/*/omni_min*.asc
+_data/*/omni2_*.dat
+# cleaned years (6-15 MB) are shared, every model notebook loads them via _models/helper.py
+!_data/*/omni_*_clean.parquet
 !_data/.gitkeep
-_models/*
 !_models/.gitkeep
+# trained models are rebuilt by their notebook
+_models/*.joblib
 mlruns
 .mlflow_uri

@@ -69,7 +69,15 @@ Rules:
    uv run streamlit run Karl/tools/kp_dashboard.py
    ```
 
-Data (`omni_raw/`, `*.csv`, `*.parquet`, `_data/`) and models (`_models/`) do **not** go into the repo (see `.gitignore`).
+4. Forecast dashboard (live forecast with the best model, replay of past storms, model comparison, project GIF):
+
+   ```bash
+   uv run streamlit run dashboard.py
+   ```
+
+   Model notebooks and `results.csv`: `_models/`. Presentation material: `_visuals/`.
+
+Raw data (`omni_raw/`, `omni_all.csv`, `_data/OMNI/`, `_data/<year>/*.asc|*.dat`) and trained models (`_models/*.joblib`) do **not** go into the repo. Cleaned years (`_data/<year>/omni_<year>_clean.parquet`) and the model notebooks do (see `.gitignore`).
 
 ## Project structure
 
