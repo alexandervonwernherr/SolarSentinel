@@ -1,4 +1,4 @@
-"""Everything the dashboard computes, without Streamlit. Used by dashboard.py and dashboard_explained.ipynb.
+"""Everything the dashboard computes, without Streamlit. Used by dashboard.py and dashboard_explained.ipynb (both in _visuals/).
 
 dashboard.py only builds the page (st.* calls). This file fetches data, builds features and predicts,
 so the notebook and the dashboard always show the same numbers.

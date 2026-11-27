@@ -17,9 +17,10 @@ Put new material here, not in personal folders, so the team finds it.
 | [dashboard_explained.ipynb](dashboard_explained.ipynb) | how the dashboard is built, step by step: best model, live data, features, prediction, replay, which `st.` line makes which part | runs the same functions as the dashboard |
 | [glossary.md](glossary.md) | all technical terms as Markdown, same content as the glossary on `info.html` | add new terms in both |
 | [make_visuals.py](make_visuals.py) | builds every generated image: sketch, animation + keyframes, replay chart | `uv run python _visuals/make_visuals.py [sketch\|animation\|replay]` |
+| [dashboard.py](dashboard.py) | the Streamlit dashboard: only the page layout | `uv run streamlit run _visuals/dashboard.py` |
 | [dashboard_logic.py](dashboard_logic.py) | everything the dashboard computes (no Streamlit). Used by `dashboard.py` and the notebook | change the logic here, never twice |
 
-**Dashboard:** `uv run streamlit run dashboard.py` (repo root). It shows the GIF, the live forecast with the best model from `_models/results.csv`, a replay of past storms and the model comparison.
+**Dashboard:** `uv run streamlit run _visuals/dashboard.py` (from the repo root). It shows the GIF, the live forecast with the best model from `_models/results.csv`, a replay of past storms and the model comparison.
 
 **Also worth adding here (on GitHub, not copied yet):** `Alex/SolarSentinel_restyled.pdf` (week 1 presentation), `Nooshin/Solar Sentinel_forcasting_plan.pdf`, `Solar Sentinel Live Geomagnetic Storm Forecasting.pdf`.
 

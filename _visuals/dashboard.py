@@ -1,9 +1,9 @@
 """SolarSentinel dashboard: live Kp forecast with the best model, replay of past storms, model comparison.
 
-    uv run streamlit run dashboard.py
+    uv run streamlit run _visuals/dashboard.py
 
-This file only builds the page. All numbers come from _visuals/dashboard_logic.py,
-step by step explained in _visuals/dashboard_explained.ipynb.
+This file only builds the page. All numbers come from dashboard_logic.py (same folder),
+step by step explained in dashboard_explained.ipynb.
 """
 import sys
 from pathlib import Path
@@ -12,7 +12,7 @@ import pandas as pd
 import requests
 import streamlit as st
 
-sys.path.insert(0, str(Path(__file__).resolve().parent / "_visuals"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))   # dashboard_logic.py sits next to this file
 import dashboard_logic as logic  # noqa: E402
 from dashboard_logic import GIF, LEAD_MIN, STORM, TEST_YEARS, g_class  # noqa: E402
 
