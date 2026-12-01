@@ -1,259 +1,806 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SolarSentinel Presentation</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;700;800&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SolarSentinel Week 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;700;800&family=Poppins:wght@300;400&display=swap">
 <style>
-  /* Style from Alex' week 1 deck (Alex/SolarSentinel_restyled.pdf): starfield, beige letter-spaced labels, white bold titles, red accent */
-  :root { --bg: #07080c; --text: #ffffff; --soft: #e9e6e2; --muted: #a39d97; --beige: #d8c7bb; --red: #c8382c;
-          --card: rgba(20, 24, 34, .72); --line: rgba(216, 199, 187, .18); }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
-  body { font-family: "Fira Sans", system-ui, sans-serif; color: var(--text); }
-  #stage { position: absolute; top: 50%; left: 50%; width: 1440px; height: 810px; transform-origin: center; }
-  .slide { position: absolute; inset: 0; display: none; padding: 70px 90px 96px; background: #07080c url(presentation/background.jpg) center/cover; }
-  .slide.on { display: block; }
-  .label { font-family: Poppins, sans-serif; font-weight: 300; letter-spacing: .5em; color: var(--beige); font-size: 17px; }
-  h1 { font-size: 72px; line-height: 1.05; margin: 22px 0 0; font-weight: 700; }
-  h1::after { content: ""; display: block; width: 80px; height: 4px; background: var(--red); margin-top: 26px; }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 38px; }
-  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 38px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 26px 32px; }
-  .card h3 { margin: 0 0 10px; color: var(--beige); font-size: 30px; }
-  .card ul { margin: 0; padding-left: 26px; font-size: 27px; font-weight: 600; line-height: 1.4; }
-  .card p { font-size: 22px; color: var(--soft); margin: 6px 0; line-height: 1.4; }
-  .small { font-size: 19px !important; color: var(--muted) !important; font-weight: 400 !important; }
-  code { font: 19px ui-monospace, Consolas, monospace; color: var(--beige); }
-  .footer { position: absolute; left: 90px; right: 90px; bottom: 34px; border-top: 1px solid rgba(200,56,44,.5); padding-top: 14px;
-            display: flex; justify-content: space-between; font-family: Poppins, sans-serif; font-weight: 300; letter-spacing: .3em; color: var(--muted); font-size: 15px; }
-  .footer b { color: var(--soft); font-weight: 400; }
-  .todo { position: absolute; top: 34px; right: 40px; background: var(--red); color: #fff; font: 700 15px "Fira Sans"; letter-spacing: .1em; padding: 6px 14px; border-radius: 999px; }
-  .placeholder { border: 2px dashed var(--line); border-radius: 16px; display: grid; place-items: center; color: var(--muted); font-size: 24px; text-align: center; padding: 20px; }
-  table { width: 100%; border-collapse: collapse; font-size: 22px; }
-  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); }
-  th { color: var(--beige); font-weight: 600; font-size: 17px; letter-spacing: .08em; text-transform: uppercase; }
-  .stage { display: inline-block; min-width: 46px; text-align: center; font-weight: 800; color: #fff; background: var(--red); border-radius: 8px; padding: 2px 8px; }
-  .stage.b { background: #6b5b50; } .stage.g { background: #3a4152; }
-  /* cover */
-  .cover { background: #000 url(presentation/cover.jpg) center/cover; padding: 0; }
-  .cover .who { position: absolute; left: 600px; top: 470px; font: 700 40px "Fira Sans"; line-height: 1.5; }
-  .cover .sub { position: absolute; left: 90px; top: 250px; font: 700 54px "Fira Sans"; }
-  /* timeline */
-  .tl { position: relative; height: 230px; margin: 60px 10px 0; }
-  .tl .axis { position: absolute; left: 0; right: 0; top: 120px; height: 3px; background: var(--muted); }
-  .tl .box { position: absolute; top: 70px; height: 100px; border-radius: 10px; display: grid; place-items: center; font-size: 22px; font-weight: 600; text-align: center; }
-  .tl .tick { position: absolute; top: 175px; font-size: 19px; color: var(--soft); transform: translateX(-50%); text-align: center; }
-  .tl .pin { position: absolute; top: 40px; bottom: 50px; width: 3px; background: var(--red); }
-  .bars { display: grid; gap: 22px; margin-top: 18px; }
-  .bar { display: grid; grid-template-columns: 250px 1fr 90px; align-items: center; gap: 18px; font-size: 24px; }
-  .bar .fill { height: 34px; border-radius: 6px; background: var(--beige); }
-  .bar .fill.best { background: var(--red); }
-  .nav { position: fixed; right: 18px; bottom: 14px; z-index: 5; display: flex; gap: 6px; }
-  .nav button { font: 14px "Fira Sans"; color: var(--muted); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.15); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
-</style>
-</head>
+* { margin: 0 } html, body { height: 100%; background: #000; overflow: hidden }
+body { font: 32px/1.2 'Fira Sans', Arial, sans-serif }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0 }
+#stage > section { position: absolute; inset: 0; width: 1920px; height: 1080px; box-sizing: border-box; overflow: hidden; isolation: isolate; display: none !important }
+#stage > section.on { display: flex !important }
+aside { display: none !important } h1 { font-size: 96px; font-weight: 700 } h3 { font-size: 44px; font-weight: 600 }
+.bg { z-index: -1 } table { width: 100% } th, td { padding: .35em .6em; text-align: left }
+body.static .in, body.static .in2 { animation: none !important }
+#notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 30%; overflow: auto; background: #141822ee; color: #e9e6e2; font-size: 18px; line-height: 1.4; padding: 14px 20px; display: none }
+body.shownotes #notes { display: block }
+/* Style of _visuals/presentation.html (Alex' week 1 deck): starfield, beige letter-spaced labels, white bold titles, red accent. Scaled 1440 → 1920. */
+:root {
+  --bg: #07080c; --text: #fbfaf8; --soft: #e9e6e2; --muted: #a39d97; --beige: #d8c7bb; --red: #c8382c;
+  --card: rgba(20, 24, 34, .78); --line: rgba(216, 199, 187, .22);
+}
+body { font-family: 'Fira Sans', Arial, sans-serif; color: var(--text); }
+section { background: var(--bg); padding: 96px 128px 160px; counter-increment: page; display: flex; flex-direction: column; }
+.bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+
+.label { font-family: 'Poppins', Arial, sans-serif; font-weight: 300; letter-spacing: 12px; color: var(--beige); font-size: 24px; margin: 0; }
+.label .n { color: var(--red); }
+h1 { font-size: 96px; line-height: 1.05; margin: 24px 0 0; font-weight: 700; color: var(--text); }
+.rule { width: 108px; height: 6px; background: var(--red); margin-top: 32px; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; margin-top: 48px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 36px; margin-top: 48px; }
+.card { background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 32px 42px; }
+.card h3 { margin: 0 0 12px; color: var(--beige); font-size: 40px; font-weight: 700; }
+.card ul { margin: 0; padding-left: 36px; font-size: 36px; font-weight: 600; line-height: 1.4; color: var(--text); }
+.card .body { font-size: 30px; color: var(--soft); margin: 8px 0; line-height: 1.4; }
+.card .small { font-size: 26px; color: var(--muted); margin: 14px 0 0; line-height: 1.4; }
+.hl { color: var(--beige); }
+/* rows of cards: equal widths (1fr) and equal heights (grid default stretch) */
+.grid2 > *, .grid3 > * { min-width: 0; box-sizing: border-box; }
+.card .who { margin: 0 0 14px; }
+.card .placeholder { height: 170px; margin: 4px 0 14px; box-sizing: border-box; }
+.rule + .card { margin-top: 48px; }
+/* picture + one card: picture wider, card centred next to it */
+.grid2.split { grid-template-columns: 1.6fr 1fr; align-items: center; }
+.grid2.split.anim { grid-template-columns: 1.35fr 1fr; }
+.media { width: 100%; height: 500px; object-fit: contain; border-radius: 18px; border: 2px solid var(--line); }
+
+.todo { position: absolute; top: 40px; right: 52px; background: var(--red); color: #fbfaf8; font-size: 24px; font-weight: 700; letter-spacing: 1px; padding: 8px 20px; border-radius: 999px; margin: 0; white-space: nowrap; text-align: center; }
+.placeholder { border: 3px dashed var(--line); border-radius: 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px; }
+.placeholder .ph { font-size: 32px; color: var(--muted); margin: 0; text-align: center; }
+.placeholder .phs { font-size: 26px; color: var(--muted); margin: 6px 0 0; text-align: center; }
+
+.tbl { font-size: 30px; color: var(--text); }
+.chart { width: 100%; height: 560px; object-fit: contain; background: #fbfaf8; border-radius: 18px; }
+
+/* one large figure per slide (Nooshin's EDA figures) */
+.fig { width: 1664px; height: 470px; object-fit: contain; background: #141822; border: 2px solid var(--line); border-radius: 18px; margin-top: 32px; padding: 14px; box-sizing: border-box; }
+.fig.light { background: #fbfaf8; border: none; }
+.take { font-size: 32px; color: var(--soft); margin: 22px 0 0; line-height: 1.35; }
+.take b { color: var(--beige); }
+.figrow { display: grid; grid-template-columns: auto 1fr; gap: 56px; margin-top: 32px; align-items: center; }
+.figrow .fig { width: auto; max-width: 1180px; height: 600px; margin-top: 0; }
+.figrow .take { margin: 0; font-size: 36px; max-width: 640px; }
+.fig.sketch { height: 572px; flex: none; }
+.credit { position: absolute; right: 128px; top: 104px; width: 600px; text-align: right; font-size: 24px; color: var(--muted); margin: 0; }
+
+.card .uc { display: block; width: 100%; height: 170px; margin: 4px 0 14px; }
+
+/* work flow: numbered steps across the slide */
+.flow { display: grid; grid-template-columns: repeat(4, 1fr) 0.9fr; gap: 28px; margin: auto 0; }
+.step { background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 40px 34px 48px; box-sizing: border-box; min-width: 0; }
+.step .k { font-family: 'Poppins', Arial, sans-serif; font-size: 26px; letter-spacing: 6px; color: var(--muted); margin: 0 0 20px; }
+.step h3 { font-size: 46px; font-weight: 700; color: var(--beige); margin: 0 0 18px; }
+.step .v { font-size: 34px; color: var(--soft); margin: 0; line-height: 1.35; }
+.step.now { border-color: var(--red); }
+.step.now .k { color: var(--red); }
+.step.later { background: transparent; border-style: dashed; }
+.step.later h3, .step.later .v { color: var(--muted); }
+
+/* footer band */
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1664px; border-top: 2px solid rgba(200, 56, 44, .5); padding-top: 18px; display: flex; justify-content: space-between; }
+.footer .ft { font-family: 'Poppins', Arial, sans-serif; font-weight: 300; letter-spacing: 8px; color: var(--muted); font-size: 24px; margin: 0; }
+.footer .pg { font-family: 'Poppins', Arial, sans-serif; color: var(--soft); font-size: 24px; margin: 0; }
+.footer .pg::after { content: counter(page); }
+
+/* cover */
+.cover-sub { position: absolute; left: 433px; top: 230px; width: 1300px; font-size: 72px; font-weight: 700; margin: 0; color: var(--text); }
+.cover-who { position: absolute; left: 800px; top: 627px; width: 600px; font-size: 54px; font-weight: 700; line-height: 1.5; margin: 0; color: var(--text); }
+
+/* timeline */
+.tl { position: relative; width: 1664px; height: 300px; margin-top: 48px; }
+.tl .box { position: absolute; top: 60px; height: 132px; border-radius: 14px; display: flex; align-items: center; justify-content: center; padding: 0 24px; }
+.tl .box p { font-size: 30px; font-weight: 600; margin: 0; text-align: center; color: var(--text); }
+.tl .tick { position: absolute; top: 206px; width: 260px; font-size: 26px; color: var(--soft); margin: 0; text-align: center; line-height: 1.3; }
+.tl .pin { position: absolute; top: 20px; width: 4px; height: 186px; background: var(--red); }
+.tl .axis { position: absolute; left: 0; top: 124px; width: 1664px; height: 4px; background: var(--muted); }
+
+/* RMSE bars */
+.bars { display: flex; flex-direction: column; gap: 28px; margin-top: 20px; }
+.bar { display: grid; grid-template-columns: 300px 1fr 100px; align-items: center; gap: 24px; }
+.bar .bn { font-size: 32px; margin: 0; color: var(--text); }
+.bar .bv { font-size: 32px; font-weight: 700; margin: 0; color: var(--text); }
+.fill { height: 44px; border-radius: 8px; background: var(--beige); }
+.fill.best { background: var(--red); }
+.fill.dim { background: #6f665f; }
+
+/* Kp distribution */
+.kp { display: flex; gap: 20px; align-items: flex-end; height: 460px; }
+.kpcol { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.kpcol .kv { font-size: 26px; color: var(--soft); margin: 0 0 10px; }
+.kpcol .kb { width: 100%; background: var(--beige); border-radius: 8px 8px 0 0; }
+.kpcol .kb.storm { background: var(--red); }
+.kpcol .kx { font-size: 26px; color: var(--muted); margin: 12px 0 0; }
+
+/* pyramid: dashboard → prediction → data */
+.pyr { display: flex; flex-direction: column; align-items: center; gap: 22px; margin-top: 44px; }
+.lvl { display: grid; grid-template-columns: 250px 1fr; align-items: center; gap: 28px; background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 26px 40px; box-sizing: border-box; }
+.lvl .tag { font-size: 36px; font-weight: 700; color: var(--red); margin: 0; }
+.lvl .txt { font-size: 32px; color: var(--soft); margin: 0; line-height: 1.35; }
+.bridge { font-size: 32px; color: var(--beige); margin: 36px 0 0; }
+.bridge .n { color: var(--red); font-weight: 700; }
+
+/* motion: content rises in on arrival */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.in { animation: rise 600ms ease-out both; }
+.in2 { animation: rise 600ms ease-out 200ms both; }
+
+</style></head>
 <body>
 <div id="stage">
-
-<!-- 1 · cover (image from Alex' deck) -->
-<section class="slide cover">
-  <div class="sub">Week 2 · Team update</div>
-  <div class="who">• Nooshin<br>• Karl<br>• Alex</div>
+<section id="cover" data-transition="fade">
+<img class="bg" src="presentation/cover.jpg" alt="">
+<p class="cover-sub">Week 3 · Midterm Presentation</p>
+<p class="cover-who">• Nooshin<br>• Karl<br>• Alex</p>
+<aside>Week 3 team update for the coaches, Wed 02.12. Order agreed in the call on Tue 01.12.: physics, use cases, prediction first, then the data that backs it, then models and next steps.</aside>
 </section>
 
-<!-- 2 · the problem -->
-<section class="slide">
-  <div class="label">SOLARSENTINEL</div>
-  <h1>What a solar storm does to Earth</h1>
-  <div class="grid2" style="grid-template-columns: 1.35fr 1fr; align-items: center;">
-    <img src="animation/storm_impact.gif" alt="Animation: eruption on the Sun, cloud passes the L1 satellite, hits Earth's magnetic field" style="width:100%; border-radius:14px; border:1px solid var(--line)">
-    <div class="card">
-      <ul>
-        <li>One eruption sends light, particles and a plasma cloud (CME)</li>
-        <li>The CME takes 1–3 days, but its magnetic direction is only known at L1</li>
-        <li>L1 sees it about <span style="color:var(--beige)">30–60 min</span> before Earth</li>
-      </ul>
-      <p class="small" style="margin-top:14px">Risk: power grids, satellites, GPS. Bonus: aurora.</p>
-    </div>
-  </div>
+<section id="physics">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">1</span> · PHYSICS</p>
+<h1>We see the CME first at L1</h1>
+<div class="rule"></div>
+<div class="grid2 split anim">
+<img class="media in" src="animation/storm_part1_sun_to_earth.gif" alt="Animation part 1: eruption on the Sun, light, particles and the plasma cloud race to Earth, the cloud passes the L1 satellite">
+<div class="card in2">
+<p class="body">One eruption sends three messengers at different speeds:</p>
+<ul style="margin-top:12px">
+<li>Light: <span class="hl">8 min</span></li>
+<li>Fast particles: 10 min to hours</li>
+<li>Plasma cloud (CME): <span class="hl">1–3 days</span></li>
+</ul>
+<p class="small">L1 = satellite point 1.5 million km towards the Sun. The CME passes it 30–60 min before Earth; there we see whether its field points south (Bz &lt; 0, the dangerous case).</p>
+</div>
+</div>
+<div class="footer"><p class="ft">WEEK 3 · MIDTERM</p><p class="pg"></p></div>
+<aside>The animation shows the hot bubble: not an explosion: think of tomato sauce heating in a pot. Hot at the bottom, cold on top, and it bubbles up. The bubble is the CME. It takes 1–3 days, but whether its magnetic field points south (the dangerous case) we only see at L1, 30–60 minutes before it hits. We focus on storms with Kp of 5 or more; the key value is the magnetic field in nanotesla (nT). Our forecast horizon is still open (about 1 h, see open questions).</aside>
 </section>
 
-<!-- 3 · target and challenges (Alex slide 02, updated with the KW 48 decisions) -->
-<section class="slide">
-  <div class="label">SOLARSENTINEL</div>
-  <h1>Project target and challenges</h1>
-  <div class="grid2">
-    <div class="card"><h3>Target:</h3><ul>
-      <li>Forecast the Kp index of the next 3-hour block</li>
-      <li>Warn before a storm (Kp ≥ 5)</li>
-      <li>Light model that runs on a normal PC</li></ul></div>
-    <div class="card"><h3>Challenges:</h3><ul>
-      <li>Incomplete data (gaps of hours)</li>
-      <li>Complex geo-physical behaviour</li>
-      <li>Short warning window, horizon not decided yet</li></ul></div>
-  </div>
+<section id="impact">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">1</span> · PHYSICS</p>
+<h1>Storms hit grids, GPS, satellites</h1>
+<div class="rule"></div>
+<div class="grid2 split anim">
+<img class="media in" src="animation/storm_part2_on_earth.gif" alt="Animation part 2: Earth’s shields, what gets through, and which systems fail">
+<div class="card in2">
+<ul>
+<li>Power grids: induced currents heat transformers</li>
+<li>GPS and radio: position errors, blackouts</li>
+<li>Satellites: drag, bit flips from fast particles</li>
+</ul>
+<p class="small">Kp = 0–9 index of magnetic disturbance, measured on the ground. Kp 5–9 = NOAA storm scale G1–G5.</p>
+</div>
+</div>
+<div class="footer"><p class="ft">WEEK 3 · MIDTERM</p><p class="pg"></p></div>
+<aside>With Bz south the magnetosphere opens at the front. A changing magnetic field induces an electric field in the ground (Faraday): long power lines pick up extra currents and transformers heat up, as in Québec 1989. GPS gets position errors, shortwave radio drops out. Bit flips in satellites come from fast particles, not from the magnetic field. People on the ground are protected.</aside>
 </section>
 
-<!-- 4 · how one forecast works -->
-<section class="slide">
-  <div class="label">SOLARSENTINEL</div>
-  <h1>One forecast, step by step</h1>
-  <div class="tl">
-    <div class="axis"></div>
-    <div class="box" style="left:6%; width:34%; background:rgba(216,199,187,.18); border:1px solid var(--line); justify-items:start; padding-left:22px">3 h window of solar wind</div>
-    <div class="box" style="left:33%; width:7%; background:rgba(216,199,187,.38)">30 min</div>
-    <div class="pin" style="left:40%"></div>
-    <div class="box" style="left:52%; width:40%; background:rgba(200,56,44,.55)">target: Kp of the next 3-hour block</div>
-    <div class="tick" style="left:40%">issue time<br><span class="small">forecast is made</span></div>
-    <div class="tick" style="left:52%">+60 min<br><span class="small">block starts</span></div>
-  </div>
-  <div class="grid3" style="margin-top:10px">
-    <div class="card"><p><b>39 features</b> from the two windows: Bz, speed, density, Newell coupling, coverage</p></div>
-    <div class="card"><p><b>Only the past:</b> no index of the storm itself, no GFZ forecast as input (ADR-004)</p></div>
-    <div class="card"><p><b>Last completed Kp</b> is the only Kp the model may see</p></div>
-  </div>
+<section id="usecases">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">2</span> · USE CASES</p>
+<h1>Who needs the warning?</h1>
+<div class="rule"></div>
+<div class="grid3">
+<div class="card in"><h3>Grid operator</h3><p class="small who">presented by Karl</p>
+<svg class="uc" viewBox="0 0 460 170" aria-label="Power lines and pylons under a storm sky with a red overload spark">
+<rect width="460" height="170" rx="16" fill="#0d1018"/>
+<path d="M0 150 H460" stroke="#2c313d" stroke-width="2"/>
+<g fill="none" stroke="#d8c7bb" stroke-width="3" stroke-linejoin="round">
+<path d="M70 150 L95 40 L120 150 M80 105 H110 M86 75 H104 M66 52 H124"/>
+<path d="M300 150 L325 40 L350 150 M310 105 H340 M316 75 H334 M296 52 H354"/>
+</g>
+<g fill="none" stroke="#a39d97" stroke-width="2">
+<path d="M0 60 Q35 72 66 52 M124 52 Q210 80 296 52 M354 52 Q410 72 460 60"/>
+</g>
+<path d="M205 20 L192 48 H206 L196 74 L222 40 H208 L218 20 Z" fill="#c8382c"/>
+</svg>
+<p class="body">“When do I protect the grid from overload and false readings?”</p></div>
+<div class="card in"><h3>Flight &amp; radio</h3><p class="small who">presented by Nooshin</p>
+<svg class="uc" viewBox="0 0 460 170" aria-label="Plane receiving a GPS signal from a satellite, the signal is disturbed">
+<rect width="460" height="170" rx="16" fill="#0d1018"/>
+<g fill="#d8c7bb"><rect x="352" y="22" width="34" height="20" rx="3"/><rect x="318" y="27" width="28" height="10"/><rect x="392" y="27" width="28" height="10"/></g>
+<g fill="none" stroke="#6fa8dc" stroke-width="3" stroke-dasharray="8 8">
+<path d="M352 52 Q290 80 220 102"/><path d="M362 56 Q300 96 238 116"/>
+</g>
+<path d="M262 74 l12 10 l-8 4 l12 10" fill="none" stroke="#c8382c" stroke-width="4" stroke-linejoin="round"/>
+<path d="M60 128 L200 104 L222 92 L232 96 L214 110 L150 124 L176 150 L162 152 L118 128 L84 134 L74 146 L64 146 L68 132 Z" fill="#e9e6e2"/>
+</svg>
+<p class="body">“When do GPS, radio and satellite links drop out?”</p></div>
+<div class="card in2"><h3>Aurora photographer</h3><p class="small who">presented by Alex</p>
+<svg class="uc" viewBox="0 0 460 170" aria-label="Northern lights over mountains at night">
+<defs><linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb3a9" stop-opacity="0"/><stop offset="0.55" stop-color="#4fb3a9" stop-opacity="0.85"/><stop offset="1" stop-color="#d8c7bb" stop-opacity="0.2"/></linearGradient></defs>
+<rect width="460" height="170" rx="16" fill="#0d1018"/>
+<path d="M30 40 C90 20 120 90 190 60 C250 34 280 92 340 58 C380 38 410 60 440 44 L440 120 L30 120 Z" fill="url(#au)"/>
+<g fill="#e9e6e2"><circle cx="60" cy="22" r="2"/><circle cx="150" cy="16" r="1.6"/><circle cx="260" cy="20" r="2"/><circle cx="400" cy="18" r="1.6"/><circle cx="330" cy="30" r="1.4"/></g>
+<path d="M0 170 V128 L70 92 L120 120 L190 78 L260 124 L320 98 L390 130 L460 104 V170 Z" fill="#1b1f2a" stroke="#2c313d" stroke-width="2"/>
+<path d="M230 150 h20 l4 -8 h14 l4 8 h8 v14 h-50 Z" fill="#a39d97"/>
+</svg>
+<p class="body">“When do I go out for the northern lights?”</p></div>
+</div>
+<div class="footer"><p class="ft">WEEK 3 · MIDTERM</p><p class="pg"></p></div>
+<aside>Loop 1 opens here: each of us presents one use case and comes back to it at the end. Grid operator (Hamburg): protect the grid before overload and false readings. Flight navigation and radio: GPS and radio links drop out in magnetic storms. Aurora photographer: when to go outside for the northern lights; 20 minutes notice is too short to drive out, one hour is enough.</aside>
 </section>
 
-<!-- 5 · data -->
-<section class="slide">
-  <span class="todo">TODO: full history 1995–2025</span>
-  <div class="label">SOLARSENTINEL</div>
-  <h1>Data</h1>
-  <div class="grid2" style="grid-template-columns: 1fr 1.1fr; align-items: start;">
-    <div class="card"><ul>
-      <li>NASA OMNI, 1 minute, shifted to Earth</li>
-      <li>Cleaned so far: 1989, 2003, 2022, 2024</li>
-      <li>9 solar wind inputs, 9 indices never as input</li>
-      <li>Rule for big gaps: decision Mon 30.11.</li></ul>
-      <p class="small" style="margin-top:12px">Pipeline: <code>_data/clean_omni.py</code></p></div>
-    <img src="project_sketch.png" alt="Project sketch: data, model, dashboard" style="width:100%; border-radius:14px; background:#fff">
-  </div>
+<section id="target">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">3</span> · THE PROJECT</p>
+<h1>No data, no forecast, no app</h1>
+<div class="rule"></div>
+<div class="pyr">
+<div class="lvl in" style="width:1060px"><p class="tag">Dashboard</p><p class="txt">What would be the coolest? A light app on a normal PC that warns before a storm.</p></div>
+<div class="lvl in" style="width:1360px"><p class="tag">Prediction</p><p class="txt">What do we need for it? A warning before Kp ≥ 5, about 1 h ahead (horizon still open).</p></div>
+<div class="lvl in2" style="width:1664px"><p class="tag">Data</p><p class="txt">What is our work? Understand the data behind the Kp index and build the features → chapter A.</p></div>
+</div>
+<div class="footer"><p class="ft">WEEK 3 · MIDTERM</p><p class="pg"></p></div>
+<aside>Loop 2 opens here, top-down: the coolest result is a dashboard the customer can use. For that we need a prediction. For the prediction we need data, and that is our work today: chapter A. The horizon (under 1 h, 1–2 h or more) is one of our open questions.</aside>
 </section>
 
-<!-- 6 · models (Alex slide 03 as a staged plan) -->
-<section class="slide">
-  <div class="label">SOLARSENTINEL</div>
-  <h1>Models for time series</h1>
-  <div class="card" style="margin-top:34px">
-    <table>
-      <tr><th>Stage</th><th>Model</th><th>Owner</th><th>Status</th></tr>
-      <tr><td><span class="stage b">00</span></td><td>Persistence · Newell 2008 (physics)</td><td>Karl, Nooshin</td><td>runs</td></tr>
-      <tr><td><span class="stage">01</span></td><td>LightGBM</td><td>open</td><td>runs, untuned</td></tr>
-      <tr><td><span class="stage g">02</span></td><td>PatchTST · Chronos-2 · TCN / GRU · TFT</td><td>Alex, Nooshin</td><td>notebooks ready, models open</td></tr>
-      <tr><td><span class="stage">03</span></td><td>best model + feature tuning</td><td>team</td><td>after the duel</td></tr>
-    </table>
-    <p class="small" style="margin-top:14px">One notebook per model, same data, split and features, results in <code>_models/results.csv</code> (ADR-010)</p>
-  </div>
+<section id="forecast">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">A</span> · DATA</p>
+<h1>45 years of data, one target</h1>
+<div class="rule"></div>
+<div class="grid2">
+<div class="card in"><h3>Input: solar wind at L1</h3><ul><li>Magnetic field Bz in nT</li><li>Speed, density, pressure</li><li>Every minute since 1981, usable from 1995</li></ul></div>
+<div class="card in2"><h3>Target: Kp (0–9)</h3><ul><li>One value per 3-hour block</li><li>Storm = Kp ≥ 5</li><li>As input only the last finished block</li></ul>
+<p class="small">Still open: our draft gap rule uses Kp. It must go, or the target leaks into the inputs.</p></div>
+</div>
+<div class="footer"><p class="ft">WEEK 3 · MIDTERM</p><p class="pg"></p></div>
+<aside>OMNI combines measurements of several satellites at L1 and shifts them to Earth’s bow shock: 1981–2026 at one-minute resolution, usable from 1995 (see availability slide). Kp is measured on the ground; we predict the Kp of the next 3-hour block. The only Kp the model may see is the last finished block (ADR-004); the target block and all other storm indices (AE, SYM-H, Dst …) are never inputs. Be ready for the question: live, only the preliminary (nowcast) Kp is available, while training uses the definitive Kp, so the input differs slightly between training and live use. Open issue: the current cleaning uses Kp to decide how long a gap may be filled; we remove that so no target information leaks into the inputs.</aside>
 </section>
 
-<!-- 7 · baseline (Alex slide 04) -->
-<section class="slide">
-  <div class="label">SOLARSENTINEL</div>
-  <h1>Baseline to beat</h1>
-  <div class="grid2">
-    <div class="card"><h3>Persistence</h3><ul><li>"Next block = last completed block"</li><li>Kp estimation every 3 hours</li></ul>
-      <p class="small">Never warns at the start of a storm</p></div>
-    <div class="card"><h3>Newell 2008</h3><ul><li>Physics formula from solar wind</li><li>Magnetic field effects and direction</li></ul>
-      <p class="small">Kp = 0.05 + 2.224·10⁻⁴ · dΦ/dt + 2.844·10⁻⁶ · √n · v²</p></div>
-  </div>
+<section id="pipeline">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">A</span> · DATA</p>
+<h1>From raw data to 39 features</h1>
+<div class="rule"></div>
+<div class="flow">
+<div class="step in"><p class="k">1</p><h3>Raw data</h3><p class="v">NASA OMNI since 1981, every minute</p></div>
+<div class="step in"><p class="k">2</p><h3>Clean</h3><p class="v">Usable from 1995, gaps checked and filled</p></div>
+<div class="step in"><p class="k">3</p><h3>Understood</h3><p class="v">Bz and pressure shift before storms (to test)</p></div>
+<div class="step now in2"><p class="k">4 · TODAY</p><h3>Features</h3><p class="v">39 features from the last 3 hours</p></div>
+<div class="step later in2"><p class="k">NEXT</p><h3>Model → app</h3><p class="v">Coming weeks</p></div>
+</div>
+<div class="footer"><p class="ft">WEEK 3 · MIDTERM</p><p class="pg"></p></div>
+<aside>We started at the bottom of the pyramid. This is our way so far: we got the raw data, cleaned it, understood it and built 39 features from it. Model and dashboard follow in the coming weeks. Next I show the stations one by one. More analyses from Nooshin are in the backup at the end.</aside>
 </section>
 
-<!-- 8 · first results (from _models/results.csv, 27.11.) -->
-<section class="slide">
-  <span class="todo">Draft data · update after 30.11.</span>
-  <div class="label">SOLARSENTINEL</div>
-  <h1>First results</h1>
-  <div class="grid2" style="grid-template-columns: 1.3fr 1fr; align-items:start">
-    <div class="card">
-      <h3>RMSE (lower is better)</h3>
-      <div class="bars">
-        <div class="bar"><span>LightGBM</span><div class="fill best" style="width:74%"></div><b>0.87</b></div>
-        <div class="bar"><span>Newell 2008</span><div class="fill" style="width:82%"></div><b>0.96</b></div>
-        <div class="bar"><span>Persistence</span><div class="fill" style="width:100%; opacity:.55"></div><b>1.17</b></div>
+<section id="storm">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">A</span> · DATA</p>
+<h1>One example: the storm of May 2024</h1>
+<div class="rule"></div>
+<div class="figrow"><img class="fig in" src="presentation/dark/storm_may2024.png" alt="Bz and Kp from 7 to 13 May 2024: on 10 May Bz turns strongly south to about minus 48 nT and Kp rises from 2 to 9">
+<p class="take in2">On 10 May Bz turns strongly south, down to about <b>−48 nT</b>, and Kp jumps from 2 to <b>9</b>. The solar wind shows it before Kp rises: that is what the model learns.</p></div>
+<div class="footer"><p class="ft">WEEK 3 · MIDTERM</p><p class="pg"></p></div>
+<aside>The Gannon storm, May 2024, the strongest in about 20 years. Top: Bz, the north-south part of the magnetic field at L1 (10-minute mean; red area = Bz south). Bottom: Kp in 3-hour blocks, red line = storm threshold Kp 5. Bz south means the magnetic field points against Earth's field, so energy gets in and Kp goes up. Minimum Bz: −47.8 nT (1-minute values), −43.5 nT as 10-minute mean. The gap on 10 May is missing data in OMNI. Chart: _visuals/make_storm_may2024.py from OMNI 2024.</aside>
+</section>
+
+<section id="avail">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">A</span> · DATA</p>
+<p class="credit">Figure: Nooshin · notebook 01</p>
+<h1>Usable data starts in 1995</h1>
+<div class="rule"></div>
+<img class="fig in" src="presentation/dark/avail.png" alt="Heatmap of yearly availability of GSM Bz, speed, density and all three together, 1981 to 2026">
+<p class="take in2">All three inputs together: <b>17 %</b> of minutes in 1994, <b>82 %</b> in 1995. Before 1995 the data is too thin to train on.</p>
+<div class="footer"><p class="ft">WEEK 3 · MIDTERM</p><p class="pg"></p></div>
+<aside>Joint availability of GSM Bz, solar wind speed and proton density rose from 17.00 % in 1994 to 82.26 % in 1995. From 1995 on, Bz was usually available more often than speed or density, and joint coverage follows the two plasma measurements. In 2026 (through 20 November) Bz coverage was 83.53 %, all three together 65.55 %. This is why we ask whether to train from 1995 (open question).</aside>
+</section>
+
+<section id="imputation">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">A</span> · DATA</p>
+<p class="credit">Figure: Nooshin · notebook 02</p>
+<h1>Last value beats neural nets</h1>
+<div class="rule"></div>
+<div class="figrow"><img class="fig in" src="presentation/dark/imputation.png" alt="Heatmap: MAE change of BRITS, CSDI, ImputeFormer, MDTIM and SAITS relative to carry-forward for Bz, density and speed, internal and terminal gaps">
+<p class="take in2">55,432 hidden values: repeating the last value wins <b>4 of 6</b> tests. SAITS is slightly better inside a window, not yet tested for significance. Gaps are filled only from data before the forecast time.</p></div>
+<div class="footer"><p class="ft">WEEK 3 · MIDTERM</p><p class="pg"></p></div>
+<aside>Nooshin hid real measurements and let carry-forward and five neural imputers fill them; blue = lower error than carry-forward, red = higher. SAITS lowered the error inside a window by 1.2 % for Bz and 7.0 % for density, but carry-forward was best for speed and for all gaps at the end of the window. So we use carry-forward, with SAITS only for gaps inside the window for Bz and density.</aside>
+</section>
+
+<section id="kpdist">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">A</span> · DATA</p>
+<p class="credit">Figure: Nooshin · notebook 01</p>
+<h1>Only 4 % of blocks are storms</h1>
+<div class="rule"></div>
+<img class="fig in" src="presentation/dark/kpdist.png" alt="Heatmap by year and month: share of 3-hour blocks with Kp of 5 or more, 1981 to 2026">
+<p class="take in2">Storms bunch in single months (June 1991: over 25 %). A model that always says “no storm” is <b>96 %</b> right, so accuracy alone is useless.</p>
+<div class="footer"><p class="ft">WEEK 3 · MIDTERM</p><p class="pg"></p></div>
+<aside>Each cell is one month: the share of 3-hour blocks with Kp of 5 or more. In 1991, 12.12 % of all blocks reached Kp 5; in June alone more than 25 %. An annual average hides such clusters. Several blocks can belong to the same storm, and the colour does not show peak strength. November 2026 covers 1–15 November only, December 2026 has no validated labels yet. Over all years about 96 % of the time Kp is below 5: a model that always says "no storm" would be right 96 % of the time, so next to RMSE we report storm recall and F2.</aside>
+</section>
+
+<section id="bzonset">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">A</span> · DATA</p>
+<p class="credit">Figure: Nooshin · notebook 01</p>
+<h1>Bz turns south before storms</h1>
+<div class="rule"></div>
+<div class="figrow"><img class="fig in" src="presentation/dark/bzonset.png" alt="Median Bz in the 3 hours before forecast issue: storm onsets drift to minus 2 nT, matched quiet windows stay near zero">
+<p class="take in2">815 storm onsets, each paired with a quiet window: at forecast time Bz is <b>−2.1 nT</b> before storms and <b>+0.2 nT</b> in quiet times. A clear tendency, with wide spread.</p>
+</div>
+<div class="footer"><p class="ft">WEEK 3 · MIDTERM</p><p class="pg"></p></div>
+<aside>815 of 1,198 confirmed storm onsets (68 %) had enough solar wind data; the rest were left out. Each storm onset (first block with Kp of 5 or more, 1995–2025) is matched to a below-threshold window with similar data coverage. Top: median Bz over the 3-hour input window, red = storm onsets, dashed = matched reference. Middle: the paired difference with its middle 50 %. Bottom: how many pairs have data at each minute (783–807). At issue time, one hour before the storm block, the median paired difference was −2.01 nT. The middle 50 % ran from −6.58 to +2.48 nT, so it is a tendency with a lot of spread. This is why Bz features are central in our feature set.</aside>
+</section>
+
+<section id="pressure">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">A</span> · DATA</p>
+<p class="credit">Figure: Nooshin · notebook 01</p>
+<h1>Pressure rises before storms</h1>
+<div class="rule"></div>
+<div class="figrow"><img class="fig in" src="presentation/dark/pressure.png" alt="Hexbin plot: solar wind pressure in onset windows versus matched reference windows, most pairs above the equal line">
+<p class="take in2">Solar wind pressure was higher before the storm in <b>79 %</b> of pairs: median <b>3.4 nPa</b> versus 1.8 nPa in quiet times. Whether it improves the forecast: still to test.</p>
+</div>
+<div class="footer"><p class="ft">WEEK 3 · MIDTERM</p><p class="pg"></p></div>
+<aside>Each hexagon counts matched pairs; above the dashed line means higher pressure before onset. Medians: 3.352 nPa before onset, 1.824 nPa in the references; median paired difference +1.487 nPa. Pressure was higher before onset in 641 of 815 pairs (78.65 %). Pressure combines density and speed: it gave 97 more positive comparisons than density alone (544 pairs). This makes dynamic pressure a candidate feature; whether it improves the forecast must be tested on held-out years.</aside>
+</section>
+
+<section id="b1254873">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">A</span> · DATA</p>
+<h1>39 features, all from the past</h1>
+<div class="rule"></div>
+<div class="grid3">
+<div class="card in"><h3>Two windows</h3><p class="body">The last 30 min and 3 h: Bz, speed, density, pressure, coupling (how much energy gets in), data coverage</p></div>
+<div class="card in"><h3>No leakage</h3><p class="body">No other storm index and no official GFZ forecast as input</p></div>
+<div class="card in2"><h3>Last Kp only</h3><p class="body">The last completed Kp block is the only Kp the model may see</p></div>
+</div>
+<p class="take in2">Split by time: <b>train 1995–2015</b> · validate 2016–2020 · <b>test 2021–2025, used once</b></p>
+<p class="bridge in2"><span class="n">→ B</span> · Next: which model turns these features into the best prediction?</p>
+<div class="footer"><p class="ft">WEEK 3 · MIDTERM</p><p class="pg"></p></div>
+<aside>At the issue time we look back 3 hours and 30 minutes of solar wind, build 39 features and predict the Kp of the next 3-hour block, which starts 60 minutes later. Coupling = Newell coupling function, a standard measure of how much solar wind energy enters Earth's magnetic field. Leakage rules (ADR-004): no storm index as input, no GFZ forecast as input. Split by year (ADR-002): train 1995–2015, validation 2016–2020, test 2021–2025, used once at the end; 2026 and the live log are reported separately. Honest point: the data review (EDA) looked at storms from 1995–2025, so it has seen the test years; 2026 and the live log are the truly untouched check. The test years hold the solar maximum with the May 2024 storm, so we report storm counts per split. This is the bridge to chapter B.</aside>
+</section>
+
+<section id="next">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">MIDTERM</span> · NEXT STEPS</p>
+<h1>Next steps</h1>
+<div class="rule"></div>
+<div class="tl in">
+<div class="box" style="left:0; width:520px; background:rgba(216,199,187,.18); border:2px solid var(--line)"><p>Technique: models on full data</p></div>
+<div class="box" style="left:566px; width:520px; background:rgba(216,199,187,.40)"><p>Dashboard + demo</p></div>
+<div class="box" style="left:1132px; width:466px; background:rgba(200,56,44,.60)"><p>Final presentation</p></div>
+<div class="pin" style="left:1598px"></div>
+<p class="tick" style="left:130px">KW 49<br><span style="color:var(--muted)">until 06.12.</span></p>
+<p class="tick" style="left:696px">KW 50<br><span style="color:var(--muted)">07.–13.12.</span></p>
+<p class="tick" style="left:1235px">14.–17.12.</p>
+<p class="tick" style="left:1470px; text-align:right; width:194px">18.12.<br><span style="color:var(--muted)">final</span></p>
+</div>
+<div class="card in2"><h3>This week</h3><ul><li>One cleaned file for all models (notebook 02)</li><li>Baselines and LightGBM on the full data</li><li>Deep-learning models and tuning</li></ul></div>
+<div class="footer"><p class="ft">WEEK 3 · MIDTERM</p><p class="pg"></p></div>
+<aside>About two and a half weeks left. Deep-learning models this week: PatchTST, Chronos-2, TCN / GRU. This week: technique, models on the full data. Next week: dashboard and demo mode. From Monday 14.12. four days for the final presentation, working result on Friday 18.12. Ask the coaches: is one notebook per step the right structure?</aside>
+</section>
+
+<section id="decisions">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">MIDTERM</span> · DECISIONS</p>
+<h1>What we have decided</h1>
+<div class="rule"></div>
+<div class="grid3">
+<div class="card in"><h3>One metric</h3><p class="body">RMSE in Kp units, against persistence (last Kp). Storm recall and F2 reported alongside.</p></div>
+<div class="card in"><h3>One opponent</h3><p class="body">The official GFZ Kp forecast, where an archive exists. Never an input.</p></div>
+<div class="card in2"><h3>One fair setup</h3><p class="body">All models get the same cleaned file and the same 39 features.</p></div>
+</div>
+<div class="footer"><p class="ft">WEEK 3 · MIDTERM</p><p class="pg"></p></div>
+<aside>RMSE = root mean squared error, in Kp units. GFZ = German Research Centre for Geosciences in Potsdam; it publishes Kp and an official Kp forecast, which is our benchmark; still to check: is there an archive of GFZ forecasts for 2021–2025 with the same lead time? Persistence (the last finished Kp) is the simple reference every model must beat (ADR-003). Recall, precision and F2 for storms are reported as extra columns. The full list of decisions with dates is in the backup.</aside>
+</section>
+
+<section id="questions">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">MIDTERM</span> · OPEN QUESTIONS</p>
+<h1>Where we need your advice</h1>
+<div class="rule"></div>
+<div class="grid2">
+<div class="card in"><h3>To decide</h3><ul>
+<li>Horizon: under 1 h, 1–2 h or 5 h?</li>
+<li>Train from 1995 or from 1981?</li>
+<li>Target: Kp (3 h) or Hp30 (30 min)?</li>
+<li>Storm: Kp ≥ 5 or ≥ 5− (4.67)?</li>
+</ul></div>
+<div class="card in2"><h3>Your feedback</h3><ul>
+<li>Should storm recall become the main metric?</li>
+<li>Is one notebook per step the right structure?</li>
+</ul></div>
+</div>
+<div class="footer"><p class="ft">WEEK 3 · MIDTERM</p><p class="pg"></p></div>
+<aside>Start with horizon and training data: before 1995 the solar wind data is too thin (see the availability slide). Hp30 is the same scale as Kp but every 30 minutes instead of every 3 hours. 5− is the Kp step just below 5 (4.67). Storms are only about 4 % of the blocks, so RMSE mostly measures quiet times; we report recall and F2 already, and ask whether recall should become the main metric. Prepared answer on the horizon: L1 gives 30–60 min of physical lead time, but the target block starts 60 min after the forecast and lasts 3 h, so most of the target lies beyond what L1 can see; that is why the horizon is open. Last: is the modular notebook structure (cleaning, EDA, features, model) right?</aside>
+</section>
+
+<section id="outlook" data-transition="fade">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">OUTLOOK</span></p>
+<h1>Work in progress</h1>
+<div class="rule"></div>
+<p class="in" style="font-size:36px; color:var(--soft); margin:40px 0 0; width:1400px; line-height:1.4">Not part of today’s presentation. These slides show where chapters B and C are going.</p>
+<div class="grid2 in2">
+<div class="card"><h3><span style="color:var(--red)">B</span> · Prediction</h3><ul><li>Models and baseline</li><li>First results</li><li>Best model and tuning</li><li>Simulation of a storm</li></ul></div>
+<div class="card"><h3><span style="color:var(--red)">C</span> · Dashboard</h3><ul><li>Live dashboard and demo</li><li>Comparison with GFZ / NOAA</li><li>Results: back to our project</li><li>Back to our use cases</li></ul></div>
+</div>
+<div class="footer"><p class="ft">WEEK 3 · OUTLOOK</p><p class="pg"></p></div>
+<aside>End of the midterm part. Everything after this slide is a placeholder for the final presentation on 18.12.</aside>
+</section>
+
+<section id="models">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label">OUTLOOK · <span class="n">B</span> · PREDICTION</p>
+<h1>From features to models</h1>
+<div class="rule"></div>
+<p class="bridge in" style="margin-top:28px">Remember? We need a prediction.</p>
+<div class="card in2" style="margin-top:24px">
+<table class="tbl">
+<tr><th style="width:11%">Stage</th><th style="width:42%">Model</th><th style="width:20%">Owner</th><th>Status</th></tr>
+<tr><td style="color:#d8c7bb">00</td><td>Persistence · Newell 2008 (physics)</td><td>Karl, Nooshin</td><td>runs</td></tr>
+<tr><td style="color:#c8382c">01</td><td>LightGBM</td><td>open</td><td>runs, untuned</td></tr>
+<tr><td style="color:#d8c7bb">02</td><td>PatchTST · Chronos-2 · TCN / GRU · TFT</td><td>Alex, Nooshin</td><td>notebooks ready, models open</td></tr>
+<tr><td style="color:#c8382c">03</td><td>best model + feature tuning</td><td>team</td><td>after the duel</td></tr>
+</table>
+<p class="small">Idea (Alex): two models predict AE and SYM-H, a light third step turns them into Kp. Not decided yet.</p>
+</div>
+<div class="footer"><p class="ft">WEEK 3 · OUTLOOK</p><p class="pg"></p></div>
+</section>
+
+<section id="baseline">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label">OUTLOOK · <span class="n">B</span> · PREDICTION</p>
+<h1>Baseline to beat</h1>
+<div class="rule"></div>
+<div class="grid2">
+<div class="card in"><h3>Persistence</h3><ul><li>“Next block = last completed block”</li><li>Kp estimation every 3 hours</li></ul>
+<p class="small">Never warns at the start of a storm</p></div>
+<div class="card in2"><h3>Newell 2008</h3><ul><li>Physics formula from solar wind</li><li>Magnetic field effects and direction</li></ul>
+<p class="small">Kp = 0.05 + 2.224·10⁻⁴ · dΦ/dt + 2.844·10⁻⁶ · √n · v²</p></div>
+</div>
+<div class="footer"><p class="ft">WEEK 3 · OUTLOOK</p><p class="pg"></p></div>
+</section>
+
+<section id="results">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="todo">Draft data · update on full history + confusion matrix</p>
+<p class="label">OUTLOOK · <span class="n">B</span> · PREDICTION</p>
+<h1>First results</h1>
+<div class="rule"></div>
+<div class="grid2" style="grid-template-columns: 1.3fr 1fr; align-items:start">
+<div style="flex:0 1 auto; box-sizing:border-box; width:912px; display:block; min-height:580px; padding:32px 42px; background:#141822c7; border:2px solid #d8c7bb38; border-radius:20px; margin:0" class="card in">
+      <h3 style="flex:0 0 auto; margin:0 0 12px 0; font-family:'Fira Sans', Arial, sans-serif; font-size:40px; font-weight:700; line-height:1.2; color:#d8c7bb">RMSE (lower is better)</h3>
+      <div style="display:flex; flex-direction:column; gap:28px; flex:0 0 auto; margin:20px 0 0 0" class="bars">
+        <div style="display:grid; gap:24px; align-items:center; grid-template-columns:300px 1fr 100px; flex:0 0 auto; margin:0" class="bar">
+          <p style="flex:0 1 auto; box-sizing:border-box; min-width:min-content; font-family:'Fira Sans', Arial, sans-serif; font-size:32px; line-height:1.2; margin:0" class="bn">LightGBM</p>
+          <div style="box-sizing:border-box; width:277.6px; height:44px; display:block; background:#c8382c; border-radius:8px; margin:0" class="fill best">
+          </div>
+          <p style="flex:0 1 auto; box-sizing:border-box; min-width:min-content; font-family:'Fira Sans', Arial, sans-serif; font-size:32px; font-weight:700; line-height:1.2; margin:0" class="bv">70.8</p>
+        </div>
+        <div style="display:grid; gap:24px; align-items:center; grid-template-columns:300px 1fr 100px; flex:0 0 auto; margin:0" class="bar">
+          <p style="flex:0 1 auto; box-sizing:border-box; min-width:min-content; font-family:'Fira Sans', Arial, sans-serif; font-size:32px; line-height:1.2; margin:0" class="bn">Newell 2008</p>
+          <div style="box-sizing:border-box; width:307.61px; height:44px; display:block; background:#d8c7bb; border-radius:8px; margin:0" class="fill">
+          </div>
+          <p style="flex:0 1 auto; box-sizing:border-box; min-width:min-content; font-family:'Fira Sans', Arial, sans-serif; font-size:32px; font-weight:700; line-height:1.2; margin:0" class="bv">100.96</p>
+        </div>
+        <div style="display:grid; gap:24px; align-items:center; grid-template-columns:300px 1fr 100px; flex:0 0 auto; margin:0" class="bar">
+          <p style="flex:0 1 auto; box-sizing:border-box; min-width:min-content; font-family:'Fira Sans', Arial, sans-serif; font-size:32px; line-height:1.2; margin:0" class="bn">Persistence</p>
+          <div style="box-sizing:border-box; width:375.13px; height:44px; display:block; background:#6f665f; border-radius:8px; margin:0" class="fill dim">
+          </div>
+          <p style="flex:0 1 auto; box-sizing:border-box; min-width:min-content; font-family:'Fira Sans', Arial, sans-serif; font-size:32px; font-weight:700; line-height:1.2; margin:0" class="bv">121.17</p>
+        </div>
       </div>
     </div>
-    <div class="card"><h3>Storms (Kp ≥ 5)</h3>
-      <table><tr><th></th><th>Recall</th><th>F2</th></tr>
-        <tr><td>LightGBM</td><td>0.30</td><td>0.34</td></tr>
-        <tr><td>Newell</td><td>0.38</td><td>0.40</td></tr>
-        <tr><td>Persistence</td><td>0.35</td><td>0.36</td></tr></table>
-      <p class="small" style="margin-top:12px">Test 2022 + 1989, 155 storm blocks</p></div>
-  </div>
+<div class="card in2" style="min-width:0;width:688px;min-height:570px;box-sizing:border-box"><h3>Storms (Kp ≥ 5)</h3>
+<table class="tbl">
+<tr><th style="width:46%"></th><th>Recall</th><th>F2</th></tr>
+<tr><td>LightGBM</td><td>0.30</td><td>0.34</td></tr>
+<tr><td>Newell</td><td>0.38</td><td>0.40</td></tr>
+<tr><td>Persistence</td><td>0.35</td><td>0.36</td></tr>
+</table>
+<p class="small">Test 2022 + 1989, 155 storm blocks</p></div>
+</div>
+<div class="footer"><p class="ft">WEEK 3 · OUTLOOK</p><p class="pg"></p></div>
+<p class="bn" id="d2af98e7" style="flex:0 1 auto;box-sizing:border-box;min-width:min-content;font-family:'Fira Sans', Arial, sans-serif;font-size:32px;line-height:1.2;margin:0;position:absolute;width:300px;top:669px;left:172px">patchTST</p>
+<aside>Draft numbers from _models/results.csv (27.11.), only 4 cleaned years, untuned. LightGBM has the best RMSE overall, but for storms the physics formula Newell 2008 is still best on recall and F2. To be updated on the full history, with a confusion matrix.</aside>
 </section>
 
-<!-- 9 · replay -->
-<section class="slide">
-  <div class="label">SOLARSENTINEL</div>
-  <h1>Replay: storm of 20 Oct 1989</h1>
-  <img src="presentation/replay_strongest_storm.png" alt="Actual Kp and the three model forecasts around the storm of 20 October 1989" style="display:block; max-width:100%; height:500px; margin:18px auto 0">
+<section id="4ce53e01">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="todo">TODO: numbers after tuning on full data</p>
+<p class="label">OUTLOOK · <span class="n">B</span> · PREDICTION</p>
+<h1>Best prediction model &amp; tuning</h1>
+<div class="rule"></div>
+<div class="grid2" style="grid-template-columns: 1.3fr 1fr">
+<div class="card in">
+<h3>RMSE before and after tuning</h3>
+<div class="bars">
+<div class="bar"><p class="bn">LightGBM</p><div class="fill dim" style="width:100%"></div><p class="bv">[ ]</p></div>
+<div class="bar"><p class="bn">LightGBM tuned</p><div class="fill best" style="width:80%"></div><p class="bv">[ ]</p></div>
+<div class="bar"><p class="bn">PatchTST</p><div class="fill dim" style="width:90%"></div><p class="bv">[ ]</p></div>
+<div class="bar"><p class="bn">PatchTST tuned</p><div class="fill" style="width:70%"></div><p class="bv">[ ]</p></div>
+</div>
+<p class="small">Bar lengths are placeholders</p>
+</div>
+<div class="card in2"><h3>Storms (Kp ≥ 5)</h3>
+<table class="tbl">
+<tr><th style="width:46%"></th><th>Recall</th><th>F2</th></tr>
+<tr><td>LightGBM</td><td>0.30</td><td>0.34</td></tr>
+<tr><td>Newell</td><td>0.38</td><td>0.40</td></tr>
+<tr><td>Persistence</td><td>0.35</td><td>0.36</td></tr>
+</table>
+<p class="small">Draft: test 2022 + 1989, 155 storm blocks</p></div>
+</div>
+<div class="footer"><p class="ft">WEEK 3 · OUTLOOK</p><p class="pg"></p></div>
+<aside>Placeholder for the final presentation: the best model from the comparison, before and after tuning. Storm table holds the draft numbers from 27.11.</aside>
 </section>
 
-<!-- 10 · dashboard -->
-<section class="slide">
-  <span class="todo">TODO: screenshot / live demo</span>
-  <div class="label">SOLARSENTINEL</div>
-  <h1>Live dashboard</h1>
-  <div class="grid2" style="grid-template-columns: 1.4fr 1fr">
-    <div class="placeholder" style="height:420px">Screenshot of the “Live forecast” tab<br><span class="small">uv run streamlit run _visuals/dashboard.py</span></div>
-    <div class="card"><ul><li>NOAA live data every minute</li><li>Best model chosen by RMSE</li><li>Replay of past storms</li><li>Model comparison</li></ul></div>
-  </div>
+<section id="replay">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="todo">TODO: pick storm (1995?), chart shows 1989</p>
+<p class="label">OUTLOOK · <span class="n">B</span> · PREDICTION</p>
+<h1>Simulation: replaying a past storm</h1>
+<div class="rule"></div>
+<img class="in" src="presentation/replay_strongest_storm.png" alt="Actual Kp and the three model forecasts around the storm of 20 October 1989" style="width:1664px; height:600px; object-fit:contain; margin-top:28px">
+<div class="footer"><p class="ft">WEEK 3 · OUTLOOK</p><p class="pg"></p></div>
+<aside>The strongest storm in the test years: actual Kp against persistence, Newell and LightGBM.</aside>
 </section>
 
-<!-- 11 · decisions -->
-<section class="slide">
-  <div class="label">SOLARSENTINEL</div>
-  <h1>Decisions so far</h1>
-  <div class="card" style="margin-top:34px"><table>
-    <tr><th>KW 48</th><th>Decision</th></tr>
-    <tr><td>Thu 26.11.</td><td>RMSE is the metric for comparing models</td></tr>
-    <tr><td>Thu 26.11.</td><td>GFZ forecast is the opponent, never an input</td></tr>
-    <tr><td>Thu 26.11.</td><td>All models use the same feature set</td></tr>
-    <tr><td>Thu 26.11.</td><td>One notebook per model, untuned baseline first</td></tr>
-  </table></div>
+<section id="dashboard">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="todo">TODO: screenshot</p>
+<p class="label">OUTLOOK · <span class="n">C</span> · DASHBOARD</p>
+<h1>Live dashboard and demo</h1>
+<div class="rule"></div>
+<div class="grid2" style="grid-template-columns: 1.4fr 1fr">
+<div class="placeholder in" style="height:500px"><p class="ph">Screenshot of the “Live forecast” tab</p><p class="phs">uv run streamlit run _visuals/dashboard.py</p></div>
+<div class="card in2"><h3>Live</h3><ul><li>Newest solar wind in, next Kp out</li><li>Best model chosen by RMSE</li></ul>
+<h3 style="margin-top:24px">Demo mode</h3><ul><li>Replays a real storm from the archive as if it were live</li></ul>
+<p class="small">Live Kp on the day may be 2: the demo shows a storm</p></div>
+</div>
+<div class="footer"><p class="ft">WEEK 3 · OUTLOOK</p><p class="pg"></p></div>
+<aside>Dashboard work starts in KW 50, after the technique. On presentation day live Kp may be 2, which shows nothing, so a demo mode replays a real storm (for example May 2024) through the model as if it were live.</aside>
 </section>
 
-<!-- 12 · next -->
-<section class="slide">
-  <span class="todo">TODO: fill after Monday</span>
-  <div class="label">SOLARSENTINEL</div>
-  <h1>Next steps and open questions</h1>
-  <div class="grid2">
-    <div class="card"><h3>Next</h3><ul><li>Clean 1995–2025 (Mon 30.11.)</li><li>Real split by year</li><li>PatchTST, Chronos-2, TCN/GRU</li></ul></div>
-    <div class="card"><h3>Open</h3><ul><li>Horizon: &lt; 1 h, 1–2 h or 5 h?</li><li>Target Kp or Hp30?</li><li>Rule for big data gaps</li></ul></div>
-  </div>
+<section id="7c5b0601">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="todo">TODO: comparison numbers</p>
+<p class="label">OUTLOOK · <span class="n">C</span> · DASHBOARD</p>
+<h1>Comparison: GFZ / NOAA vs. us</h1>
+<div class="rule"></div>
+<div class="grid3">
+<div class="card in"><h3>GFZ</h3><ul><li>Hp30 forecast</li><li>2–3 days ahead</li><li>Big research setup</li></ul></div>
+<div class="card in"><h3>NOAA</h3><ul><li>3-day forecast</li><li>Alerts 15–60 min ahead from L1</li></ul></div>
+<div class="card in2" style="border-color:var(--red)"><h3>SolarSentinel</h3><ul><li>Kp about 1 h ahead</li><li>Runs on a normal PC</li><li>Built for our use cases</li></ul></div>
+</div>
+<p class="bridge in2">A compact, use-case friendly model</p>
+<div class="footer"><p class="ft">WEEK 3 · OUTLOOK</p><p class="pg"></p></div>
+<aside>The GFZ forecast is our opponent, never an input (ADR-004). We compare on the same time blocks with RMSE and say how early each one warned. Our point: a compact model that runs on a normal PC and is good enough for the three use cases.</aside>
+</section>
+
+<section id="pyramid">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="todo">TODO: fill with final results</p>
+<p class="label">OUTLOOK · <span class="n">C</span> · DASHBOARD</p>
+<h1>Results: back to our project</h1>
+<div class="rule"></div>
+<div class="grid3">
+<div class="card in"><h3>Dashboard</h3><p class="body">What the customer sees: [final dashboard]</p></div>
+<div class="card in"><h3>Prediction</h3><p class="body">How early and how well we warn: [lead time, recall]</p></div>
+<div class="card in2"><h3>Data</h3><p class="body">What we built: [data pipeline, feature set]</p></div>
+</div>
+<div class="footer"><p class="ft">WEEK 3 · OUTLOOK</p><p class="pg"></p></div>
+<aside>Closes loop 2: the project slide from the start (dashboard, prediction, data) comes back with the results.</aside>
+</section>
+
+<section id="loop">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="todo">TODO: each speaker fills in</p>
+<p class="label">OUTLOOK · <span class="n">C</span> · DASHBOARD</p>
+<h1>Back to our use cases</h1>
+<div class="rule"></div>
+<div class="grid3">
+<div class="card in"><h3>Hamburg grid operator</h3><p class="small">Friend of Karl</p><p class="body">“This is how the dashboard helps me: [ ]”</p></div>
+<div class="card in"><h3>Flight navigation &amp; radio</h3><p class="small">Nooshin</p><p class="body">“This is how the dashboard helps me: [ ]”</p></div>
+<div class="card in2"><h3>Aurora photographer</h3><p class="small">Alex</p><p class="body">“This is how the dashboard helps me: [ ]”</p></div>
+</div>
+<div class="footer"><p class="ft">WEEK 3 · OUTLOOK</p><p class="pg"></p></div>
+<aside>Closes loop 1: each speaker goes back to their own use case and says in one or two sentences how the dashboard helps.</aside>
+</section>
+
+<section id="backup" data-transition="fade">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">BACKUP</span></p>
+<h1>Data review in detail</h1>
+<div class="rule"></div>
+<p class="in" style="font-size:36px; color:var(--soft); margin:40px 0 0; width:1400px; line-height:1.4">For questions. More figures from Nooshin's data review (notebook 01): data before storms, Bz, wind speed, density and a live satellite check.</p>
+<div class="footer"><p class="ft">WEEK 3 · BACKUP</p><p class="pg"></p></div>
+<aside>Not presented. Jump here if the coaches ask about data coverage or the physics behind the features.</aside>
+</section>
+
+<section id="data">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">BACKUP</span> · A · DATA</p>
+<h1>From raw to clean data</h1>
+<div class="rule"></div>
+<div class="grid2">
+<div class="card in"><h3>What we did</h3><ul>
+<li>NASA OMNI, 1 minute, shifted to Earth</li>
+<li>Full history cleaned into one file</li>
+<li>Checked the time grid, gaps and Kp labels</li></ul></div>
+<div class="card in2"><h3>Rules</h3><ul>
+<li>9 solar wind inputs, indices never as input</li>
+<li>Gaps up to 5 min: filled (draft rule)</li>
+<li>One notebook per step: cleaning → EDA → features → model</li></ul></div>
+</div>
+<div class="footer"><p class="ft">WEEK 3 · BACKUP</p><p class="pg"></p></div>
+<aside>Cleaning: Alex (30.11.) and Nooshin's data review (notebook 01) and cleaning notebook (notebook 02). Nooshin's notebook 02 also compares gap-filling methods: in her benchmark, no machine-learning imputer clearly beat simply carrying the last value forward. The gap rule is still a draft: the current cleaning uses Kp to decide how long a gap may be filled, which we need to remove (issue X).</aside>
+</section>
+
+<section id="gaps">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">BACKUP</span> · A · DATA</p>
+<p class="credit">Figure: Nooshin · notebook 01</p>
+<h1>Short gaps, long losses</h1>
+<div class="rule"></div>
+<img class="fig in" src="presentation/dark/gaps.png" alt="Bar charts: share of all gaps and share of missing minutes by gap duration">
+<p class="take in2"><b>88 %</b> of gaps last 1–4 minutes, but gaps of 3 hours or more cause <b>58 %</b> of the missing time.</p>
+<div class="footer"><p class="ft">WEEK 3 · BACKUP</p><p class="pg"></p></div>
+<aside>Gaps of 1–4 minutes are 87.77 % of all gaps but only 21.68 % of missing minutes. Gaps of at least three hours are just 0.34 % of gaps yet 57.58 % of missing minutes; gaps of a day or longer alone are 36.35 %. Short gaps can be filled; long gaps must be left out, not invented.</aside>
+</section>
+
+<section id="contingency">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">BACKUP</span> · A · DATA</p>
+<p class="credit">Figure: Nooshin · notebook 01</p>
+<h1>Strength beats duration</h1>
+<div class="rule"></div>
+<div class="figrow"><img class="fig in" src="presentation/dark/contingency.png" alt="Contingency table: time share of southward Bz versus mean southward strength, onset relative to reference">
+<p class="take in2">Counting only the minutes with Bz south: <b>56 %</b> of storm windows lead. Adding how strong it was: <b>72 %</b>. Both agree in 80 % of pairs.</p>
+</div>
+<div class="footer"><p class="ft">WEEK 3 · BACKUP</p><p class="pg"></p></div>
+<aside>Contingency table of 815 pairs: rows = share of minutes with southward Bz, columns = mean southward strength, each onset compared with its reference. 442 pairs are higher on both, 209 lower on both, so the two measures agree in 653 pairs (80.1 %). The upper-right cell: 131 pairs (16.1 %) had Bz south for less time before the storm, but stronger. Including the strength moves the share of storm windows that lead from 56.07 % to 71.90 %. So the strength of southward Bz carries more signal than its duration alone.</aside>
+</section>
+
+<section id="cycle">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">BACKUP</span> · A · DATA</p>
+<h1>The 11-year solar cycle</h1>
+<div class="rule"></div>
+<div class="grid2 split">
+<img class="chart in" src="presentation/solar_cycle_kp.png" alt="Monthly sunspots and monthly maximum Kp: both follow an 11-year cycle, Kp a little later">
+<div class="card in2"><ul><li>Sunspots peak about every 11 years</li><li>Kp (monthly max) follows a bit later</li><li>Current cycle: maximum Oct 2024, the year of the big May storm</li></ul></div>
+</div>
+<div class="footer"><p class="ft">WEEK 3 · BACKUP</p><p class="pg"></p></div>
+<aside>Orange: sunspots, blue: the monthly maximum of Kp, per month since 1995. Kp runs a little behind the sunspots. The current cycle began in 2019 and peaked in October 2024, the year of the strongest storm in years.</aside>
+</section>
+
+<section id="dec-all">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">BACKUP</span> · DECISIONS</p>
+<h1>All decisions so far</h1>
+<div class="rule"></div>
+<div class="card in">
+<table class="tbl" style="font-size:28px">
+<tr><th style="width:28%">When</th><th>Decision</th></tr>
+<tr><td>KW 48 · Thu 26.11.</td><td>RMSE is the metric for comparing models</td></tr>
+<tr><td>KW 48 · Thu 26.11.</td><td>GFZ forecast is the opponent, never an input</td></tr>
+<tr><td>KW 48 · Thu 26.11.</td><td>All models use the same feature set</td></tr>
+<tr><td>KW 48 · Thu 26.11.</td><td>One notebook per model, untuned baseline first</td></tr>
+<tr><td>KW 49 · Mon 30.11.</td><td>Every model loads one shared cleaned file · MLflow not mandatory</td></tr>
+<tr><td>KW 49 · Tue 01.12.</td><td>One notebook per step: cleaning, EDA, features, model</td></tr>
+</table>
+</div>
+<div class="footer"><p class="ft">WEEK 3 · BACKUP</p><p class="pg"></p></div>
+</section>
+
+<section id="bk-sketch">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">BACKUP</span> · PHYSICS</p>
+<h1>From the Sun to a warning</h1>
+<div class="rule"></div>
+<img class="fig sketch light in" src="project_sketch.png" alt="Project sketch: Sun, solar wind, L1 satellite, Earth and the storm warning">
+<div class="footer"><p class="ft">WEEK 3 · BACKUP</p><p class="pg"></p></div>
+<aside>Overview sketch of the whole chain, for questions. The warning time is the distance from L1 to Earth (1.5 million km) divided by the solar wind speed, so it is shorter in fast storms.</aside>
+</section>
+
+<section id="bk-coverage">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">BACKUP</span> · A · DATA</p>
+<p class="credit">Figure: Nooshin · notebook 01</p>
+<h1>Enough data before a storm?</h1>
+<div class="rule"></div>
+<div class="figrow"><img class="fig in" src="presentation/dark/bk-coverage.png" alt="Share of storm onsets that meet a minimum number of minutes with all three inputs, out of 180">
+<p class="take in2">With at least 144 of 180 minutes required, about <b>70 %</b> of storm onsets keep enough data. At 160 minutes, fewer than half.</p>
+</div>
+<div class="footer"><p class="ft">WEEK 3 · BACKUP</p><p class="pg"></p></div>
+<aside>Single-block episodes (3 h) and multi-block episodes (6 h or more) look alike. About 90 % of onsets have at least 120 minutes of joint data. At 144 minutes: 70.49 % of single-block and 67.36 % of multi-block episodes remain. Near 144 minutes, tightening the rule changes retention more than the difference between the two groups.</aside>
+</section>
+
+<section id="bk-recency">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">BACKUP</span> · A · DATA</p>
+<p class="credit">Figure: Nooshin · notebook 01</p>
+<h1>How fresh is the last data?</h1>
+<div class="rule"></div>
+<div class="figrow"><img class="fig in" src="presentation/dark/bk-recency.png" alt="Heatmap: observed minutes in the 180-minute window versus minutes since the last joint observation, number of storm onsets">
+<p class="take in2"><b>815</b> of 1,198 storm onsets have enough data and a measurement from the last 5 minutes before the forecast.</p>
+</div>
+<div class="footer"><p class="ft">WEEK 3 · BACKUP</p><p class="pg"></p></div>
+<aside>Of 828 onset windows with at least 144 minutes of coverage, 751 (90.70 %) had all three inputs at the issue minute and 64 more within 1–4 minutes. Requiring a joint observation in the last five minutes keeps 815 of 828 (98.43 %). Of all 1,198 confirmed onsets, the coverage rule removed 370 and the recency rule 13 more. Live use also depends on how fast the data reaches us.</aside>
+</section>
+
+<section id="bk-south">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">BACKUP</span> · A · DATA</p>
+<p class="credit">Figure: Nooshin · notebook 01</p>
+<h1>More time with Bz south</h1>
+<div class="rule"></div>
+<img class="fig in" src="presentation/dark/bk-south.png" alt="Half-violin and points: southward share before onset minus matched reference, median plus 7.26 percentage points">
+<p class="take in2">Before storms Bz points south in <b>62 %</b> of the minutes, in quiet times in 49 %. Median difference per pair: <b>+7.3 points</b>.</p>
+<div class="footer"><p class="ft">WEEK 3 · BACKUP</p><p class="pg"></p></div>
+<aside>Each point is one of 815 matched pairs; positive means more southward minutes before onset. The half-violin shows the spread, the diamond the median (+7.26 percentage points), the bar the middle 50 % (−21.81 to +41.24). Higher before onset in 457 pairs, equal in 18, lower in 340: a tendency with a lot of variation.</aside>
+</section>
+
+<section id="bk-speed">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">BACKUP</span> · A · DATA</p>
+<p class="credit">Figure: Nooshin · notebook 01</p>
+<h1>Wind speed adds a little</h1>
+<div class="rule"></div>
+<div class="figrow"><img class="fig in" src="presentation/dark/bk-speed.png" alt="Scatter: difference in mean southward Bz versus difference in speed-weighted coupling, 38 pairs change status">
+<p class="take in2">Weighting Bz with wind speed changes the result for only <b>38</b> of 815 pairs. The field itself does most of the work.</p>
+</div>
+<div class="footer"><p class="ft">WEEK 3 · BACKUP</p><p class="pg"></p></div>
+<aside>Speed × southward Bz is a simple coupling measure in mV/m. Southward field alone: higher before onset in 585 pairs; with speed weighting: 605. 29 pairs moved into the higher group, 9 moved out (orange diamonds); 777 pairs (95.3 %) kept their status. The field term was the bigger part of the difference in 91.3 % of pairs. Whether speed helps the forecast must be tested on held-out years.</aside>
+</section>
+
+<section id="bk-density">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">BACKUP</span> · A · DATA</p>
+<p class="credit">Figure: Nooshin · notebook 01</p>
+<h1>Density before storms</h1>
+<div class="rule"></div>
+<div class="figrow"><img class="fig in" src="presentation/dark/bk-density.png" alt="Cumulative curve of the paired difference in proton density, median plus 2.46 protons per cubic centimetre">
+<p class="take in2">Proton density was higher before the storm in <b>67 %</b> of pairs: median <b>7.1</b> versus 4.4 protons/cm³.</p>
+</div>
+<div class="footer"><p class="ft">WEEK 3 · BACKUP</p><p class="pg"></p></div>
+<aside>All 815 pairs, 114–180 comparable minutes each. Median window density 7.14 protons/cm³ before onset, 4.43 in the references; median paired difference +2.46 (middle 50 %: −1.25 to +7.49). Higher before onset in 544 pairs, lower in 271. About one third of storm windows had lower density, so density alone is a weak signal; pressure (density × speed²) is stronger.</aside>
+</section>
+
+<section id="bk-solar1">
+<img class="bg" src="presentation/background.jpg" alt="">
+<p class="label"><span class="n">BACKUP</span> · A · DATA</p>
+<p class="credit">Figure: Nooshin · notebook 01</p>
+<h1>Live satellite vs. OMNI</h1>
+<div class="rule"></div>
+<img class="fig light in" src="presentation/solar1_vs_omni.png" alt="SOLAR-1 minus OMNI Bz on 3 October 2026 for assumed delays of 0, 15, 30 and 60 minutes">
+<p class="take in2">On 3 Oct 2026 the live SOLAR-1 data and OMNI differ by about <b>1.2 nT</b> at a 30-minute shift. One day is not enough to fix the delay.</p>
+<div class="footer"><p class="ft">WEEK 3 · BACKUP</p><p class="pg"></p></div>
+<aside>Same 1,406 minutes, four assumed delays. Median absolute Bz difference: 1.451 nT (no shift), 1.295 (15 min), 1.176 (30 min), 0.882 nT (60 min). At 30 minutes the signed median was almost zero (−0.004 nT). Corrected plasma density and speed were not usable in any of the 1,448 SOLAR-1 sweeps that day. This matters for the live dashboard: the training data (OMNI) and the live feed are not the same product.</aside>
 </section>
 
 </div>
-<div class="nav"><button id="prev" type="button" aria-label="Previous slide">←</button><button id="next" type="button" aria-label="Next slide">→</button></div>
-
+<div id="notes"></div>
 <script>
-const slides = [...document.querySelectorAll(".slide")], total = String(slides.length).padStart(2, "0");
-slides.forEach((s, i) => {
-  if (s.classList.contains("cover")) return;
-  s.insertAdjacentHTML("beforeend", `<div class="footer"><span>WEEK 2 · TEAM UPDATE · DRAFT</span><span><b>${String(i + 1).padStart(2, "0")}</b> / ${total}</span></div>`);
-});
-let cur = Math.min(slides.length - 1, Math.max(0, parseInt(location.hash.slice(1) || "1", 10) - 1));
-function show(i) {
-  cur = Math.min(slides.length - 1, Math.max(0, i));
-  slides.forEach((s, k) => s.classList.toggle("on", k === cur));
-  history.replaceState(null, "", "#" + (cur + 1));
+// Arrow keys / space / click: next slide. #5 jumps to slide 5. N: speaker notes. ?static: no motion, GIFs as stills.
+const S = [...document.querySelectorAll('#stage > section')];
+const P = new URLSearchParams(location.search);
+if (P.has('static')) {
+  document.body.classList.add('static');
+  const still = { 'storm_part1_sun_to_earth.gif': 'animation/keyframes/scene_2.png', 'storm_part2_on_earth.gif': 'animation/keyframes/scene_5.png' };
+  document.querySelectorAll('img').forEach(i => { for (const k in still) if (i.getAttribute('src').endsWith(k)) i.src = still[k]; });
 }
-function fit() {
-  const k = Math.min(innerWidth / 1440, innerHeight / 810);
-  document.getElementById("stage").style.transform = `translate(-50%, -50%) scale(${k})`;
-}
-addEventListener("keydown", e => {
-  if (["ArrowRight", "PageDown", " "].includes(e.key)) show(cur + 1);
-  if (["ArrowLeft", "PageUp"].includes(e.key)) show(cur - 1);
-  if (e.key === "Home") show(0); if (e.key === "End") show(slides.length - 1);
-});
-document.getElementById("prev").onclick = () => show(cur - 1);
-document.getElementById("next").onclick = () => show(cur + 1);
-addEventListener("hashchange", () => show(parseInt(location.hash.slice(1), 10) - 1 || 0));
-addEventListener("resize", fit); fit(); show(cur);
+let cur = 0;
+function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); const st = document.getElementById('stage');
+  st.style.transform = `scale(${s}) translate(-50%, -50%)`; st.style.transformOrigin = '0 0'; st.style.left = '50%'; st.style.top = '50%';
+  st.style.transform = `translate(${-960 * s}px, ${-540 * s}px) scale(${s})`; }
+function show(n) { cur = Math.max(0, Math.min(S.length - 1, n)); S.forEach((s, i) => s.classList.toggle('on', i === cur));
+  S[cur].querySelectorAll('.footer .pg').forEach(p => p.dataset.n = cur + 1);
+  const a = S[cur].querySelector('aside'); document.getElementById('notes').textContent = a ? a.textContent : '';
+  history.replaceState(null, '', location.search + '#' + (cur + 1)); }
+addEventListener('keydown', e => { if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) show(cur + 1);
+  if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) show(cur - 1);
+  if (e.key === 'n' || e.key === 'N') document.body.classList.toggle('shownotes'); });
+addEventListener('click', e => show(cur + (e.clientX < innerWidth / 3 ? -1 : 1)));
+addEventListener('resize', fit);
+fit(); show((parseInt(location.hash.slice(1)) || 1) - 1);
 </script>
-</body>
-</html>
+<style>.footer .pg::after { content: attr(data-n) !important }</style>
+</body></html>
