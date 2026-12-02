@@ -1,0 +1,4 @@
+model,policy,final_epochs,early_stopping_epochs,primary_warning,weight_kp_squared_error,weight_kp_quantile_loss,weight_storm_log_loss
+TCN,hybrid,15,"[12, 13, 14, 15, 16, 18, 22]",Upper 90% quantile of Kp >= 5.2,3.1784000396728516,4.8018999099731445,5.284900188446045
+GRU,hybrid,22,"[17, 18, 20, 22, 25, 31, 41]",Upper 90% quantile of Kp >= 5.05,3.351300001144409,6.922999858856201,8.729000091552734
+PatchTST,hybrid,14,"[9, 12, 14, 14, 15, 18, 19]",Upper 90% quantile of Kp >= 5.1,3.041800022125244,4.410099983215332,4.728700160980225

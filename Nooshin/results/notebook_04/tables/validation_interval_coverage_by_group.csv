@@ -1,0 +1,9 @@
+interval,predicted_median_group,validation_forecasts,storm_targets,coverage
+"Conformalized 80%, global",median < 2,10227,5,0.801408037547668
+"Conformalized 80%, global",2 <= median < 3,2792,34,0.7739971346704871
+"Conformalized 80%, global",3 <= median < 4,1233,118,0.7769667477696675
+"Conformalized 80%, global",median >= 4,362,188,0.7928176795580111
+"Conformalized 80%, Mondrian",median < 2,10227,5,0.7889899286203188
+"Conformalized 80%, Mondrian",2 <= median < 3,2792,34,0.7876074498567335
+"Conformalized 80%, Mondrian",3 <= median < 4,1233,118,0.7980535279805353
+"Conformalized 80%, Mondrian",median >= 4,362,188,0.8287292817679558

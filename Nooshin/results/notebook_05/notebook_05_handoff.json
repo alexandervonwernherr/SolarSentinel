@@ -1,0 +1,958 @@
+{
+  "source_notebook": "05_sequence_models",
+  "created_utc": "2026-12-01T21:33:57+00:00",
+  "software": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "cudnn": 92600,
+    "scikit_learn": "1.9.1",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "deterministic": "cudnn.deterministic, use_deterministic_algorithms(warn_only), math attention kernel"
+  },
+  "inputs": {
+    "notebook_03_handoff": {
+      "path": "Nooshin/results/notebook_03/notebook_03_handoff.json",
+      "sha256": "bb63aa2945a6a347418f9a74d980b95e907605adfc768160ebefee06b3e0b4ab"
+    },
+    "notebook_04_handoff": {
+      "path": "Nooshin/results/notebook_04/notebook_04_handoff.json",
+      "sha256": "1120c496298b5094c5829431383a3bfeb61b0cc2066dc7f8add59f02a89fa090"
+    }
+  },
+  "inputs_design": {
+    "window_minutes": 180,
+    "channels": [
+      "bz_gsm",
+      "speed",
+      "log_density",
+      "by_gsm",
+      "log_b_mag",
+      "log_newell",
+      "observed_bz_gsm",
+      "observed_speed",
+      "observed_density",
+      "observed_by_gsm",
+      "observed_b_mag",
+      "filled_bz_gsm",
+      "filled_speed",
+      "filled_density",
+      "available_newell"
+    ],
+    "value_channels": [
+      "bz_gsm",
+      "speed",
+      "log_density",
+      "by_gsm",
+      "log_b_mag",
+      "log_newell"
+    ],
+    "mask_channels": [
+      "observed_bz_gsm",
+      "observed_speed",
+      "observed_density",
+      "observed_by_gsm",
+      "observed_b_mag",
+      "filled_bz_gsm",
+      "filled_speed",
+      "filled_density",
+      "available_newell"
+    ],
+    "static_inputs": [
+      "kp_last_completed_block",
+      "season_sin",
+      "season_cos",
+      "ut_sin",
+      "ut_cos"
+    ],
+    "transforms": {
+      "bz_gsm": "none",
+      "speed": "none",
+      "log_density": "ln(1 + x)",
+      "by_gsm": "none",
+      "log_b_mag": "ln(1 + x)",
+      "log_newell": "ln(1 + x)"
+    },
+    "gap_filling_policies_compared": [
+      "carry",
+      "hybrid"
+    ],
+    "policy_used": "hybrid",
+    "policy_rule": "hybrid only if its mean TCN fold RMSE is lower than carry-forward's",
+    "tcn_fold_rmse_hybrid_minus_carry_mean": -0.00045196809903618503,
+    "scaling": "training windows of each fit only; missing values = 0 after scaling, with masks"
+  },
+  "cross_validation": {
+    "folds_by_target_year": [
+      [
+        1995,
+        1997
+      ],
+      [
+        1998,
+        2000
+      ],
+      [
+        2001,
+        2003
+      ],
+      [
+        2004,
+        2006
+      ],
+      [
+        2007,
+        2009
+      ],
+      [
+        2010,
+        2012
+      ],
+      [
+        2013,
+        2015
+      ]
+    ],
+    "purge_days": 3,
+    "training": {
+      "batch_size": 512,
+      "max_epochs": 60,
+      "patience": 8,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "gradient_clip_norm": 1.0
+    },
+    "seed": 43,
+    "seed_per_fold": "SEED + fold index (0-6)",
+    "loss": "squared error + pinball (10/50/90%) + storm log loss, learned uncertainty weights (Kendall et al., 2018)",
+    "early_stopping": "held-out RMSE of Kp"
+  },
+  "models": {
+    "TCN": {
+      "config": {
+        "channels": 64,
+        "kernel": 3,
+        "dilations": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "dropout": 0.1
+      },
+      "parameters": 154053,
+      "receptive_field_minutes": 253
+    },
+    "GRU": {
+      "config": {
+        "hidden": 64,
+        "layers": 2,
+        "dropout": 0.1
+      },
+      "parameters": 45317
+    },
+    "PatchTST": {
+      "config": {
+        "patch": 16,
+        "stride": 8,
+        "d_model": 64,
+        "heads": 4,
+        "layers": 3,
+        "d_ff": 128,
+        "dropout": 0.1
+      },
+      "parameters": 165189,
+      "patches_per_channel": 22
+    },
+    "final_epochs_median_of_folds": {
+      "TCN": 15,
+      "GRU": 22,
+      "PatchTST": 14
+    },
+    "final_task_weights": {
+      "TCN": {
+        "kp_squared_error": 3.1784000396728516,
+        "kp_quantile_loss": 4.8018999099731445,
+        "storm_log_loss": 5.284900188446045
+      },
+      "GRU": {
+        "kp_squared_error": 3.351300001144409,
+        "kp_quantile_loss": 6.922999858856201,
+        "storm_log_loss": 8.729000091552734
+      },
+      "PatchTST": {
+        "kp_squared_error": 3.041800022125244,
+        "kp_quantile_loss": 4.410099983215332,
+        "storm_log_loss": 4.728700160980225
+      }
+    },
+    "training_oof": {
+      "Persistence": {
+        "parameters": null,
+        "out-of-fold RMSE of Kp": 1.0862855830425433,
+        "out-of-fold Brier score": null,
+        "folds with lower RMSE than LightGBM": null,
+        "folds with lower Brier score than LightGBM": null
+      },
+      "LightGBM": {
+        "parameters": null,
+        "out-of-fold RMSE of Kp": 0.75942348155149,
+        "out-of-fold Brier score": 0.026429782148633625,
+        "folds with lower RMSE than LightGBM": null,
+        "folds with lower Brier score than LightGBM": null
+      },
+      "TCN": {
+        "parameters": 154053.0,
+        "out-of-fold RMSE of Kp": 0.7551505160605092,
+        "out-of-fold Brier score": 0.02649354368201115,
+        "folds with lower RMSE than LightGBM": 7.0,
+        "folds with lower Brier score than LightGBM": 4.0
+      },
+      "GRU": {
+        "parameters": 45317.0,
+        "out-of-fold RMSE of Kp": 0.7470870231572204,
+        "out-of-fold Brier score": 0.02597100602150498,
+        "folds with lower RMSE than LightGBM": 7.0,
+        "folds with lower Brier score than LightGBM": 6.0
+      },
+      "PatchTST": {
+        "parameters": 165189.0,
+        "out-of-fold RMSE of Kp": 0.7628186322284747,
+        "out-of-fold Brier score": 0.026960091263042472,
+        "folds with lower RMSE than LightGBM": 3.0,
+        "folds with lower Brier score than LightGBM": 2.0
+      }
+    }
+  },
+  "warnings": {
+    "thresholds_training_oof_max_hss": {
+      "TCN": {
+        "Storm probability": 0.28,
+        "Predicted Kp": 3.95,
+        "Upper 90% quantile of Kp": 5.2
+      },
+      "GRU": {
+        "Storm probability": 0.27,
+        "Predicted Kp": 4.0,
+        "Upper 90% quantile of Kp": 5.05
+      },
+      "PatchTST": {
+        "Storm probability": 0.26,
+        "Predicted Kp": 4.05,
+        "Upper 90% quantile of Kp": 5.1
+      }
+    },
+    "primary": {
+      "TCN": "Upper 90% quantile of Kp",
+      "GRU": "Upper 90% quantile of Kp",
+      "PatchTST": "Upper 90% quantile of Kp"
+    },
+    "storm_level": "Kp >= 5- (NOAA G1)"
+  },
+  "intervals": {
+    "nominal_level": 0.8,
+    "mondrian_groups": [
+      "median < 2",
+      "2 <= median < 3",
+      "3 <= median < 4",
+      "median >= 4"
+    ],
+    "mondrian_edges": [
+      null,
+      2.0,
+      3.0,
+      4.0,
+      null
+    ],
+    "global_margin_kp": {
+      "TCN": 0.0,
+      "GRU": 0.0,
+      "PatchTST": 0.0
+    },
+    "mondrian_margins_kp": {
+      "TCN": [
+        0.0,
+        0.009739160537719727,
+        -0.007662773132324219,
+        -0.03408622741699219
+      ],
+      "GRU": [
+        0.0,
+        0.0039626359939575195,
+        -0.008721351623535156,
+        0.04504585266113281
+      ],
+      "PatchTST": [
+        0.0,
+        0.011819958686828613,
+        -0.015593528747558594,
+        -0.02051854133605957
+      ]
+    },
+    "kept_on_validation": {
+      "TCN": "Conformalized 80%, Mondrian",
+      "GRU": "Conformalized 80%, global",
+      "PatchTST": "Conformalized 80%, Mondrian"
+    },
+    "choice_rule": "lower mean interval score (alpha = 0.2) on validation"
+  },
+  "validation_2016_2020": {
+    "kp": {
+      "LightGBM": {
+        "rmse": 0.6978324324997079,
+        "mae": 0.5420642777580651,
+        "bias": 0.08941292980504748,
+        "mse_skill_vs_persistence": 0.5321629598077144
+      },
+      "TCN": {
+        "rmse": 0.7024683405668348,
+        "mae": 0.5552524994858413,
+        "bias": 0.11736797925278053,
+        "mse_skill_vs_persistence": 0.5259263518111748
+      },
+      "GRU": {
+        "rmse": 0.68567615442517,
+        "mae": 0.5242036566336079,
+        "bias": -0.0017483825455681641,
+        "mse_skill_vs_persistence": 0.5483204830227351
+      },
+      "PatchTST": {
+        "rmse": 0.7174570542931128,
+        "mae": 0.5616764723540854,
+        "bias": 0.145994877220179,
+        "mse_skill_vs_persistence": 0.5054797002996622
+      },
+      "Persistence": {
+        "rmse": 1.0202435273638466,
+        "mae": 0.7709730421457841,
+        "bias": 0.0007526991441678975,
+        "mse_skill_vs_persistence": 0.0
+      },
+      "Climatology (month x UT)": {
+        "rmse": 1.2415979721098693,
+        "mae": 1.0412921422612706,
+        "bias": 0.31300134372752536,
+        "mse_skill_vs_persistence": -0.48099738869710884
+      },
+      "Newell regression, persistence fallback": {
+        "rmse": 0.8307080300822305,
+        "mae": 0.6740055301154007,
+        "bias": 0.1972185268161933,
+        "mse_skill_vs_persistence": 0.3370372598941541
+      }
+    },
+    "probabilities": {
+      "LightGBM": {
+        "brier": 0.014909647763744696,
+        "brier_skill_vs_climatology": 0.36162023187335157,
+        "log_loss": 0.054348004990026656,
+        "auc": 0.9647150354320352,
+        "ece": 0.0025260454301287687,
+        "mean_probability": 0.025132419771168407,
+        "observed_frequency": 0.023607499657862324
+      },
+      "TCN": {
+        "brier": 0.015672208940929876,
+        "brier_skill_vs_climatology": 0.3289699885418087,
+        "log_loss": 0.05714470111554722,
+        "auc": 0.963360523116394,
+        "ece": 0.006803192368665131,
+        "mean_probability": 0.029361414682291937,
+        "observed_frequency": 0.023607499657862324
+      },
+      "GRU": {
+        "brier": 0.015129420013961703,
+        "brier_skill_vs_climatology": 0.35221034101896376,
+        "log_loss": 0.0541928702046254,
+        "auc": 0.9668589350989935,
+        "ece": 0.003825692465597029,
+        "mean_probability": 0.027277160002866813,
+        "observed_frequency": 0.023607499657862324
+      },
+      "PatchTST": {
+        "brier": 0.01575760553787727,
+        "brier_skill_vs_climatology": 0.3253136003680621,
+        "log_loss": 0.05675361659362551,
+        "auc": 0.9628069769166154,
+        "ece": 0.0027113692103339776,
+        "mean_probability": 0.025389887966095884,
+        "observed_frequency": 0.023607499657862324
+      },
+      "Climatology (month x UT)": {
+        "brier": 0.02335545157939085,
+        "brier_skill_vs_climatology": 0.0,
+        "log_loss": 0.11515982693268653,
+        "auc": 0.6433236742060675,
+        "ece": 0.020602563046282267,
+        "mean_probability": 0.04421006270414459,
+        "observed_frequency": 0.023607499657862324
+      }
+    },
+    "warnings": {
+      "LightGBM": {
+        "rule": "Upper 90% quantile of Kp >= 4.95",
+        "pod": 0.5333333333333333,
+        "far": 0.5119363395225465,
+        "csi": 0.3420074349442379,
+        "tss": 0.5198075081178312,
+        "hss": 0.4973018637905204,
+        "frequency_bias": 1.0927536231884059,
+        "onsets": 186,
+        "onset_hits": 57,
+        "onset_pod": 0.3064516129032258
+      },
+      "TCN": {
+        "rule": "Upper 90% quantile of Kp >= 5.2",
+        "pod": 0.45217391304347826,
+        "far": 0.4157303370786517,
+        "csi": 0.34210526315789475,
+        "tss": 0.44439481149466614,
+        "hss": 0.49949415140387543,
+        "frequency_bias": 0.7739130434782608,
+        "onsets": 186,
+        "onset_hits": 39,
+        "onset_pod": 0.20967741935483872
+      },
+      "GRU": {
+        "rule": "Upper 90% quantile of Kp >= 5.05",
+        "pod": 0.5478260869565217,
+        "far": 0.47790055248618785,
+        "csi": 0.36486486486486486,
+        "tss": 0.5357019016597244,
+        "hss": 0.5231249401179372,
+        "frequency_bias": 1.0492753623188407,
+        "onsets": 186,
+        "onset_hits": 55,
+        "onset_pod": 0.2956989247311828
+      },
+      "PatchTST": {
+        "rule": "Upper 90% quantile of Kp >= 5.1",
+        "pod": 0.6869565217391305,
+        "far": 0.6226114649681529,
+        "csi": 0.3220108695652174,
+        "tss": 0.65955446132845,
+        "hss": 0.47103350896431784,
+        "frequency_bias": 1.8202898550724638,
+        "onsets": 186,
+        "onset_hits": 90,
+        "onset_pod": 0.4838709677419355
+      },
+      "Persistence": {
+        "rule": "Notebook 03 baseline",
+        "pod": 0.336231884057971,
+        "far": 0.6657060518731989,
+        "csi": 0.2013888888888889,
+        "tss": 0.3200429429969296,
+        "hss": 0.3191402647380482,
+        "frequency_bias": 1.0057971014492753,
+        "onsets": 186,
+        "onset_hits": 32,
+        "onset_pod": 0.17204301075268819
+      },
+      "Newell regression, persistence fallback": {
+        "rule": "Notebook 03 baseline",
+        "pod": 0.48405797101449277,
+        "far": 0.5956416464891041,
+        "csi": 0.2825719120135364,
+        "tss": 0.4668178000144227,
+        "hss": 0.42586339588389727,
+        "frequency_bias": 1.1971014492753622,
+        "onsets": 186,
+        "onset_hits": 43,
+        "onset_pod": 0.23118279569892472
+      }
+    },
+    "intervals": {
+      "LightGBM | Conformalized 80%, global": {
+        "coverage": 0.7938962638565759,
+        "mean_width": 1.7060117923244718,
+        "coverage_storm_targets": 0.4927536231884058,
+        "coverage_quiet_targets": 0.8011773775317121,
+        "mean_interval_score": 2.3330046027356923,
+        "kept": true
+      },
+      "LightGBM | Conformalized 80%, Mondrian": {
+        "coverage": 0.7904748870945668,
+        "mean_width": 1.70942025588559,
+        "coverage_storm_targets": 0.5246376811594203,
+        "coverage_quiet_targets": 0.7969023757796622,
+        "mean_interval_score": 2.3337045001608088,
+        "kept": false
+      },
+      "TCN | Conformalized 80%, global": {
+        "coverage": 0.7791843437799371,
+        "mean_width": 1.7156379587211115,
+        "coverage_storm_targets": 0.4811594202898551,
+        "coverage_quiet_targets": 0.7863900763893755,
+        "mean_interval_score": 2.3498055774046063,
+        "kept": false
+      },
+      "TCN | Conformalized 80%, Mondrian": {
+        "coverage": 0.7791843437799371,
+        "mean_width": 1.7166491204000163,
+        "coverage_storm_targets": 0.4782608695652174,
+        "coverage_quiet_targets": 0.7864601583853108,
+        "mean_interval_score": 2.349687462321577,
+        "kept": true
+      },
+      "GRU | Conformalized 80%, global": {
+        "coverage": 0.7880799233611605,
+        "mean_width": 1.607382708648838,
+        "coverage_storm_targets": 0.4985507246376812,
+        "coverage_quiet_targets": 0.7950802438853458,
+        "mean_interval_score": 2.2775861812903058,
+        "kept": true
+      },
+      "GRU | Conformalized 80%, Mondrian": {
+        "coverage": 0.7885589161078418,
+        "mean_width": 1.6092250657212934,
+        "coverage_storm_targets": 0.5130434782608696,
+        "coverage_quiet_targets": 0.7952204078772164,
+        "mean_interval_score": 2.277931908394596,
+        "kept": false
+      },
+      "PatchTST | Conformalized 80%, global": {
+        "coverage": 0.7919802928698508,
+        "mean_width": 1.734768115605002,
+        "coverage_storm_targets": 0.6985507246376812,
+        "coverage_quiet_targets": 0.7942392599341229,
+        "mean_interval_score": 2.3900283346065048,
+        "kept": false
+      },
+      "PatchTST | Conformalized 80%, Mondrian": {
+        "coverage": 0.7918434377993705,
+        "mean_width": 1.7351035799592045,
+        "coverage_storm_targets": 0.6869565217391305,
+        "coverage_quiet_targets": 0.7943794239259934,
+        "mean_interval_score": 2.3894939812093225,
+        "kept": true
+      }
+    },
+    "paired_differences_vs_lightgbm": [
+      {
+        "metric": "RMSE of Kp",
+        "model": "TCN",
+        "better_is": "lower",
+        "model_score": 0.7024683405668348,
+        "lightgbm_score": 0.6978324324997079,
+        "difference": 0.0046359080671268815,
+        "ci95_low": -0.0001768329382589778,
+        "ci95_high": 0.00930415473956482,
+        "share_resamples_model_better": 0.0295,
+        "ci_excludes_zero": false
+      },
+      {
+        "metric": "Brier score",
+        "model": "TCN",
+        "better_is": "lower",
+        "model_score": 0.015672208940929876,
+        "lightgbm_score": 0.014909647763744696,
+        "difference": 0.0007625611771851799,
+        "ci95_low": 0.00036039076013479694,
+        "ci95_high": 0.001188861925433,
+        "share_resamples_model_better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "metric": "HSS, primary warning",
+        "model": "TCN",
+        "better_is": "higher",
+        "model_score": 0.49949415140387543,
+        "lightgbm_score": 0.4973018637905204,
+        "difference": 0.0021922876133550484,
+        "ci95_low": -0.03739892182617289,
+        "ci95_high": 0.04033428408129723,
+        "share_resamples_model_better": 0.5475,
+        "ci_excludes_zero": false
+      },
+      {
+        "metric": "Onset POD, primary warning",
+        "model": "TCN",
+        "better_is": "higher",
+        "model_score": 0.20967741935483872,
+        "lightgbm_score": 0.3064516129032258,
+        "difference": -0.0967741935483871,
+        "ci95_low": -0.15384615384615385,
+        "ci95_high": -0.04141554321966694,
+        "share_resamples_model_better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "metric": "Interval score, kept 80% interval",
+        "model": "TCN",
+        "better_is": "lower",
+        "model_score": 2.349687462321577,
+        "lightgbm_score": 2.3330046027356923,
+        "difference": 0.016682859585884557,
+        "ci95_low": 0.000801076197329953,
+        "ci95_high": 0.032882628436146866,
+        "share_resamples_model_better": 0.0195,
+        "ci_excludes_zero": true
+      },
+      {
+        "metric": "RMSE of Kp",
+        "model": "GRU",
+        "better_is": "lower",
+        "model_score": 0.68567615442517,
+        "lightgbm_score": 0.6978324324997079,
+        "difference": -0.012156278074537896,
+        "ci95_low": -0.01690513602712896,
+        "ci95_high": -0.007800039708234586,
+        "share_resamples_model_better": 1.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "metric": "Brier score",
+        "model": "GRU",
+        "better_is": "lower",
+        "model_score": 0.015129420013961703,
+        "lightgbm_score": 0.014909647763744696,
+        "difference": 0.00021977225021700686,
+        "ci95_low": -0.00021086132369855427,
+        "ci95_high": 0.0006619033585355565,
+        "share_resamples_model_better": 0.1585,
+        "ci_excludes_zero": false
+      },
+      {
+        "metric": "HSS, primary warning",
+        "model": "GRU",
+        "better_is": "higher",
+        "model_score": 0.5231249401179372,
+        "lightgbm_score": 0.4973018637905204,
+        "difference": 0.025823076327416816,
+        "ci95_low": -0.00803218851297918,
+        "ci95_high": 0.061776597559672006,
+        "share_resamples_model_better": 0.9305,
+        "ci_excludes_zero": false
+      },
+      {
+        "metric": "Onset POD, primary warning",
+        "model": "GRU",
+        "better_is": "higher",
+        "model_score": 0.2956989247311828,
+        "lightgbm_score": 0.3064516129032258,
+        "difference": -0.010752688172043001,
+        "ci95_low": -0.06286229086229089,
+        "ci95_high": 0.04546103896103891,
+        "share_resamples_model_better": 0.311,
+        "ci_excludes_zero": false
+      },
+      {
+        "metric": "Interval score, kept 80% interval",
+        "model": "GRU",
+        "better_is": "lower",
+        "model_score": 2.2775861812903058,
+        "lightgbm_score": 2.3330046027356923,
+        "difference": -0.055418421445386556,
+        "ci95_low": -0.07183689776201921,
+        "ci95_high": -0.03871223845399341,
+        "share_resamples_model_better": 1.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "metric": "RMSE of Kp",
+        "model": "PatchTST",
+        "better_is": "lower",
+        "model_score": 0.7174570542931128,
+        "lightgbm_score": 0.6978324324997079,
+        "difference": 0.01962462179340485,
+        "ci95_low": 0.013572609096820735,
+        "ci95_high": 0.024590784305101008,
+        "share_resamples_model_better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "metric": "Brier score",
+        "model": "PatchTST",
+        "better_is": "lower",
+        "model_score": 0.01575760553787727,
+        "lightgbm_score": 0.014909647763744696,
+        "difference": 0.0008479577741325756,
+        "ci95_low": 0.00033136091891728395,
+        "ci95_high": 0.0013755367519295396,
+        "share_resamples_model_better": 0.0005,
+        "ci_excludes_zero": true
+      },
+      {
+        "metric": "HSS, primary warning",
+        "model": "PatchTST",
+        "better_is": "higher",
+        "model_score": 0.47103350896431784,
+        "lightgbm_score": 0.4973018637905204,
+        "difference": -0.026268354826202545,
+        "ci95_low": -0.05821318345590518,
+        "ci95_high": 0.011004512560466636,
+        "share_resamples_model_better": 0.0825,
+        "ci_excludes_zero": false
+      },
+      {
+        "metric": "Onset POD, primary warning",
+        "model": "PatchTST",
+        "better_is": "higher",
+        "model_score": 0.4838709677419355,
+        "lightgbm_score": 0.3064516129032258,
+        "difference": 0.1774193548387097,
+        "ci95_low": 0.1164021164021164,
+        "ci95_high": 0.24638177486599167,
+        "share_resamples_model_better": 1.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "metric": "Interval score, kept 80% interval",
+        "model": "PatchTST",
+        "better_is": "lower",
+        "model_score": 2.3894939812093225,
+        "lightgbm_score": 2.3330046027356923,
+        "difference": 0.056489378473630225,
+        "ci95_low": 0.0371276002948285,
+        "ci95_high": 0.07244356906898336,
+        "share_resamples_model_better": 0.0,
+        "ci_excludes_zero": true
+      }
+    ],
+    "bootstrap": {
+      "block_forecasts": 216,
+      "samples": 2000,
+      "seed": 43
+    }
+  },
+  "checks_passed": [
+    "Notebook 03 and 04 checksums; Notebook 04 built on the same Notebook 03 handoff",
+    "sequence windows aligned with the forecast table; masks consistent with values",
+    "both gap-filling policies fill the same minutes and keep every observed value",
+    "GPU scaling equals the NumPy scaling; scaling fitted on the fit windows of each fold only",
+    "folds identical to Notebook 04; held-out blocks cover every training forecast once",
+    "TCN and GRU causal; PatchTST 22 patches per channel; no quantile crossing anywhere",
+    "LightGBM thresholds, primary warning, conformal margins, and validation scores reproduce Notebook 04",
+    "reloaded final models reproduce their forecasts; saved forecasts reproduce validation RMSE and HSS",
+    "parquet round trip"
+  ],
+  "files": {
+    "model_tcn_final": {
+      "path": "Nooshin/results/notebook_05/models/tcn_hybrid_final.pt",
+      "sha256": "643939df6bf74ae3dd15973b69f01ba95dc99cc772956472430167f574fb7120"
+    },
+    "model_gru_final": {
+      "path": "Nooshin/results/notebook_05/models/gru_hybrid_final.pt",
+      "sha256": "4518f1b62c25275d2bd0569f654a9030c399138fd9eb0612dde732356a54c7dc"
+    },
+    "model_patchtst_final": {
+      "path": "Nooshin/results/notebook_05/models/patchtst_hybrid_final.pt",
+      "sha256": "36ed0d9c02359def71a36378b7cc5711b2cd5e091ff183105b3e68e66f85d735"
+    },
+    "model_gru_hybrid_fold1": {
+      "path": "Nooshin/results/notebook_05/models/gru_hybrid_fold1.pt",
+      "sha256": "933f791d91241618fee210dd70813c804e938e7dbeca7576c0b550149fbe1445"
+    },
+    "model_gru_hybrid_fold2": {
+      "path": "Nooshin/results/notebook_05/models/gru_hybrid_fold2.pt",
+      "sha256": "64aa68e46dc711a0d4b4f9efb5be632d83825a05994aad5fc7fd3cbef276fbad"
+    },
+    "model_gru_hybrid_fold3": {
+      "path": "Nooshin/results/notebook_05/models/gru_hybrid_fold3.pt",
+      "sha256": "93824005d27637b9e131c69ae9dce39ae6bb7cb0f04896d443529e247a677d73"
+    },
+    "model_gru_hybrid_fold4": {
+      "path": "Nooshin/results/notebook_05/models/gru_hybrid_fold4.pt",
+      "sha256": "06f96b71444e66131863af12ac98abcd7239abfe61b410f9769e5931a1d89a95"
+    },
+    "model_gru_hybrid_fold5": {
+      "path": "Nooshin/results/notebook_05/models/gru_hybrid_fold5.pt",
+      "sha256": "e1c4d1085a2035b413003dddcb16672fa854cff28455dd0f7c0797771e6338e9"
+    },
+    "model_gru_hybrid_fold6": {
+      "path": "Nooshin/results/notebook_05/models/gru_hybrid_fold6.pt",
+      "sha256": "af6324accc088dec289975b5c6c9b724564db5e8591324e61b69ac01aca03797"
+    },
+    "model_gru_hybrid_fold7": {
+      "path": "Nooshin/results/notebook_05/models/gru_hybrid_fold7.pt",
+      "sha256": "046c74f4e287eedd71ef08ca6be366d74497be796e85e7ca8d173445285ef948"
+    },
+    "model_patchtst_hybrid_fold1": {
+      "path": "Nooshin/results/notebook_05/models/patchtst_hybrid_fold1.pt",
+      "sha256": "31995808681ee45c0cf9c533123293c90f5f31d0a72b50b991bac1e9e91842f6"
+    },
+    "model_patchtst_hybrid_fold2": {
+      "path": "Nooshin/results/notebook_05/models/patchtst_hybrid_fold2.pt",
+      "sha256": "3c76a936b43e053808d4cfbd3eaf9a10efe1e24613a12b0b295fcd460a9fe968"
+    },
+    "model_patchtst_hybrid_fold3": {
+      "path": "Nooshin/results/notebook_05/models/patchtst_hybrid_fold3.pt",
+      "sha256": "81f832dac4a59f704c14aab0fe0bb7209a2de5f640927db3c6a2db7c6403edae"
+    },
+    "model_patchtst_hybrid_fold4": {
+      "path": "Nooshin/results/notebook_05/models/patchtst_hybrid_fold4.pt",
+      "sha256": "4d56271018679c69a53481793debe27144a0ebc0be45f90f0f7d3f59fe8655b3"
+    },
+    "model_patchtst_hybrid_fold5": {
+      "path": "Nooshin/results/notebook_05/models/patchtst_hybrid_fold5.pt",
+      "sha256": "518d658da8922252847aa0fe5c37515cbe529b627fb4fe242ccc60ceaf7e8128"
+    },
+    "model_patchtst_hybrid_fold6": {
+      "path": "Nooshin/results/notebook_05/models/patchtst_hybrid_fold6.pt",
+      "sha256": "329aafc116e9df14ebc06aba049c9544e4b189d76dd6ea71fc1b4ff7f75d8260"
+    },
+    "model_patchtst_hybrid_fold7": {
+      "path": "Nooshin/results/notebook_05/models/patchtst_hybrid_fold7.pt",
+      "sha256": "bf493c7a07488cbac6d58955469e639a17883c08b1c8f16008df00b2a2b0dc23"
+    },
+    "model_tcn_carry_fold1": {
+      "path": "Nooshin/results/notebook_05/models/tcn_carry_fold1.pt",
+      "sha256": "7535c4023042d5384a4e8b23603bf02ca18f1c5ce25f89ae331cbc2bc7089ee7"
+    },
+    "model_tcn_carry_fold2": {
+      "path": "Nooshin/results/notebook_05/models/tcn_carry_fold2.pt",
+      "sha256": "1c0b3590a008d0fbdd527640368334b37e01c1721dcb2ead732129dd0517014b"
+    },
+    "model_tcn_carry_fold3": {
+      "path": "Nooshin/results/notebook_05/models/tcn_carry_fold3.pt",
+      "sha256": "a4c3054c1b721f8260bd95d0bbae1160f19d2ff9ae9161027c92db7140f6b764"
+    },
+    "model_tcn_carry_fold4": {
+      "path": "Nooshin/results/notebook_05/models/tcn_carry_fold4.pt",
+      "sha256": "9db3b2bf80afa11d3490e817d76ad5275553e289425e021d0d460b8e5790caa1"
+    },
+    "model_tcn_carry_fold5": {
+      "path": "Nooshin/results/notebook_05/models/tcn_carry_fold5.pt",
+      "sha256": "30bc9b47220b49bf869e6ab2ee3728ec369f257163af02a09776c8132ecc1621"
+    },
+    "model_tcn_carry_fold6": {
+      "path": "Nooshin/results/notebook_05/models/tcn_carry_fold6.pt",
+      "sha256": "6810e31cf5c75f85ce8105a82a124736d2ad42cb41334fdc4523603197ec8718"
+    },
+    "model_tcn_carry_fold7": {
+      "path": "Nooshin/results/notebook_05/models/tcn_carry_fold7.pt",
+      "sha256": "d9db3c0a80ac2342d12506f653d16744c53f0623dbfc6fc246e9a7745bdaf29d"
+    },
+    "model_tcn_hybrid_fold1": {
+      "path": "Nooshin/results/notebook_05/models/tcn_hybrid_fold1.pt",
+      "sha256": "4c1b3e49477ced3cb40c9e9c2b42463a7d8e9c9194b3a7e912aafd0c317efe2f"
+    },
+    "model_tcn_hybrid_fold2": {
+      "path": "Nooshin/results/notebook_05/models/tcn_hybrid_fold2.pt",
+      "sha256": "80da54dc5e3d6e4d6d5ad4d0953bc4b2457b8cd7ac512a10d0e8146bed78a63a"
+    },
+    "model_tcn_hybrid_fold3": {
+      "path": "Nooshin/results/notebook_05/models/tcn_hybrid_fold3.pt",
+      "sha256": "21a1ea8d946793d4373ba8c1299864c552d7bb0c60a7fc82dadcac0c4ec70c5a"
+    },
+    "model_tcn_hybrid_fold4": {
+      "path": "Nooshin/results/notebook_05/models/tcn_hybrid_fold4.pt",
+      "sha256": "6d7072bd0907385a4eb183607efe48b336e2f033e34743a5e45a9a5fa2822c98"
+    },
+    "model_tcn_hybrid_fold5": {
+      "path": "Nooshin/results/notebook_05/models/tcn_hybrid_fold5.pt",
+      "sha256": "fe2be83daad5fdc0fc8eea0e40c0d1dc1bb74d0f1d45e160f09ad7f214c216c2"
+    },
+    "model_tcn_hybrid_fold6": {
+      "path": "Nooshin/results/notebook_05/models/tcn_hybrid_fold6.pt",
+      "sha256": "1b0333682e6031bb13085233002b8f8e85e5ae42b118d86e2c9bba98de6644fc"
+    },
+    "model_tcn_hybrid_fold7": {
+      "path": "Nooshin/results/notebook_05/models/tcn_hybrid_fold7.pt",
+      "sha256": "22c73c1252f8134c43dec8672f320f161fa447fc0b7f5baae933aa37a25a739a"
+    },
+    "sequence_forecasts": {
+      "path": "Nooshin/results/notebook_05/sequence_forecasts.parquet",
+      "sha256": "53903e1f1a1d46ee98b39cde5fc438fa6bb9b63e927cb464507d67a808557586"
+    },
+    "table_cv_folds": {
+      "path": "Nooshin/results/notebook_05/tables/cv_folds.csv",
+      "sha256": "c356b494594438c9a0985a65be27df69ad662b341d3d0dd5084992b98a403222"
+    },
+    "table_final_models": {
+      "path": "Nooshin/results/notebook_05/tables/final_models.csv",
+      "sha256": "7c27d5dae9676a15eb6e71e8b9f6b5cfafe7b3f28c4726dd6cb6f0139dbf2355"
+    },
+    "table_gru_folds": {
+      "path": "Nooshin/results/notebook_05/tables/gru_folds.csv",
+      "sha256": "43a168070f71a032cc19c67de6771d20cb8de9cbb6798a637488c20215b7804f"
+    },
+    "table_intervals_training_oof": {
+      "path": "Nooshin/results/notebook_05/tables/intervals_training_oof.csv",
+      "sha256": "022ecde49c5fdf0e369cb39616940ba48df1fe86b3f1500ba2a5ff186ce29a95"
+    },
+    "table_mondrian_margins_training_oof": {
+      "path": "Nooshin/results/notebook_05/tables/mondrian_margins_training_oof.csv",
+      "sha256": "168ce70a341032d114b85af754475ceb7f880bb61e0c35bbbc3b571ce1a8e070"
+    },
+    "table_patchtst_folds": {
+      "path": "Nooshin/results/notebook_05/tables/patchtst_folds.csv",
+      "sha256": "8a9322f5e94c92308cc486d12985cf41ee808b5ce2e697738d67cfbc7079ae8f"
+    },
+    "table_summary_training_oof": {
+      "path": "Nooshin/results/notebook_05/tables/summary_training_oof.csv",
+      "sha256": "980967e08ed71e28dbdfb19c9cafa836868d756fec30cd1ea8c2f31b0dd4ee84"
+    },
+    "table_tcn_folds_both_policies": {
+      "path": "Nooshin/results/notebook_05/tables/tcn_folds_both_policies.csv",
+      "sha256": "f41d9c4e7cff1b6269464e6b7fdb12aef1a1efaf4f62987dd6baad55c258a3c2"
+    },
+    "table_training_history_gru": {
+      "path": "Nooshin/results/notebook_05/tables/training_history_gru.csv",
+      "sha256": "85059e7b60a852022d20cfe0b7f8a3bba790dc55ee6ff9a98561d7c9f1ae78c5"
+    },
+    "table_training_history_patchtst": {
+      "path": "Nooshin/results/notebook_05/tables/training_history_patchtst.csv",
+      "sha256": "92d198cd27a8855b5e5fb3ef0ed9cd71e8fed453319e4ae5daa1854a8d5910ea"
+    },
+    "table_training_history_tcn": {
+      "path": "Nooshin/results/notebook_05/tables/training_history_tcn.csv",
+      "sha256": "e8781cd69284d1102ec98f43af51bab14153135ba7b2d02d8dc719e8a058a003"
+    },
+    "table_validation_interval_scores": {
+      "path": "Nooshin/results/notebook_05/tables/validation_interval_scores.csv",
+      "sha256": "53db39648bd7f54fc8aad2649249d6172adaf9bfca7192a069551cc97de92fcb"
+    },
+    "table_validation_kp_scores": {
+      "path": "Nooshin/results/notebook_05/tables/validation_kp_scores.csv",
+      "sha256": "317df17525220ecdd7953bcfeccd1917e879f3ec07eb010319e54e9cbdc69e54"
+    },
+    "table_validation_paired_differences_vs_lightgbm": {
+      "path": "Nooshin/results/notebook_05/tables/validation_paired_differences_vs_lightgbm.csv",
+      "sha256": "37626caee352b833a6972f8c541aa265f3d78751d20f4dd0fedbf90705691e66"
+    },
+    "table_validation_probability_scores": {
+      "path": "Nooshin/results/notebook_05/tables/validation_probability_scores.csv",
+      "sha256": "71268312cdc8897d6297f028a081314b934996dc72ac0d15ac787f52c3d7eae9"
+    },
+    "table_validation_reliability_bins": {
+      "path": "Nooshin/results/notebook_05/tables/validation_reliability_bins.csv",
+      "sha256": "c5b76febfdd840affb9fe8c2d7827a978b5f6c0381ebcd0e6d0712fb78ae895f"
+    },
+    "table_validation_strongest_storm": {
+      "path": "Nooshin/results/notebook_05/tables/validation_strongest_storm.csv",
+      "sha256": "5db600f2525bf21754c9931dcc4b842fab2d79d1dfb5f9370f7e4d397773eba6"
+    },
+    "table_validation_warning_scores": {
+      "path": "Nooshin/results/notebook_05/tables/validation_warning_scores.csv",
+      "sha256": "70340e5a533f4f4d8c5bd7da1d425a6317abec3cdc63ec27066d478162b22038"
+    },
+    "table_warning_thresholds_training_oof": {
+      "path": "Nooshin/results/notebook_05/tables/warning_thresholds_training_oof.csv",
+      "sha256": "e55976c9e8f20a5d4f2cab62ba4a3f85c227b3d9c647c0fd03e0a6f99004a6f1"
+    }
+  },
+  "figures": [
+    "Nooshin/results/notebook_05/figures/sequence_models_minus_lightgbm_brier.png",
+    "Nooshin/results/notebook_05/figures/sequence_models_minus_lightgbm_fold_rmse.png",
+    "Nooshin/results/notebook_05/figures/sequence_models_minus_lightgbm_rmse.png",
+    "Nooshin/results/notebook_05/figures/tcn_fold_rmse.png",
+    "Nooshin/results/notebook_05/figures/validation_difference_brier.png",
+    "Nooshin/results/notebook_05/figures/validation_difference_hss.png",
+    "Nooshin/results/notebook_05/figures/validation_difference_interval_score.png",
+    "Nooshin/results/notebook_05/figures/validation_difference_onset_pod.png",
+    "Nooshin/results/notebook_05/figures/validation_difference_rmse.png",
+    "Nooshin/results/notebook_05/figures/validation_reliability_all_models.png",
+    "Nooshin/results/notebook_05/figures/validation_strongest_storm.png",
+    "Nooshin/results/notebook_05/figures/warnings_training_oof_hss.png",
+    "Nooshin/results/notebook_05/figures/warnings_training_oof_onset_pod.png"
+  ],
+  "not_used": "test_2021_2025 and holdout_2026 forecasts are stored but were not scored; they are reserved for the final comparison.",
+  "next": "Notebook 03b (additional targets: SYM-H, Dst, AE, Hp30, Hp60), then multi-task sequence models compared with these single-target models; final comparison on the test periods in Notebook 07."
+}

@@ -1,0 +1,3 @@
+model,share_additional_validation,share_additional_folds_min,share_additional_folds_max,additional_in_top10
+regression,0.4089512175578141,0.37683695951973817,0.4229840860336166,5
+classifier,0.4142369335631022,0.4042395544757376,0.41972431242153546,4
