@@ -1,0 +1,406 @@
+{
+  "source_notebook": "03_targets_features_baselines",
+  "created_utc": "2026-12-01T14:30:38+00:00",
+  "software": {
+    "python": "3.14.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "inputs": {
+    "notebook_02_handoff": "Nooshin/results/imputation/20261129T212025892760Z/notebook_02_handoff/notebook_02_handoff.json",
+    "notebook_02_exports_sha256": {
+      "training_windows_by_year/training_windows_1995.npz": "c95caf8fcc72b7adee51693163c8face8d8e89dd84d185601d82f1433dcbf024",
+      "training_windows_by_year/training_windows_1996.npz": "b35d2fcd9f0adb4dcf9b3c36b893cd15c2047f891eff4d0c882f69b31995fa56",
+      "training_windows_by_year/training_windows_1997.npz": "e138057ebea50de06d8d11a17154eabcf1ab0a3abe076beb57666f35beadb137",
+      "training_windows_by_year/training_windows_1998.npz": "8fa38cd61065c3e11ba9ccbb0cf8343a667073754b58020e4b5de2924c612cbb",
+      "training_windows_by_year/training_windows_1999.npz": "def2a9b4b04d7aba0e7367b884460634ebc2ff75f398de1d86700bd9827a46a3",
+      "training_windows_by_year/training_windows_2000.npz": "1349c1ae7fd160718282fb24506dbefd43769bbd3489ff969cb31ad3abb5d2f2",
+      "training_windows_by_year/training_windows_2001.npz": "5aef68d566f86baf58d48418e235fed5344fa50efd80356692538a9cc45163cf",
+      "training_windows_by_year/training_windows_2002.npz": "bc8a24e3945996fdffe8053eee194da3cd0a0ebc1512c7a4808ee5fba6d44ad8",
+      "training_windows_by_year/training_windows_2003.npz": "1b4d687600fe7c5bc7e84e22be94e82ca8fb27dc81221219cc2987500107ebd5",
+      "training_windows_by_year/training_windows_2004.npz": "0867c63f645e96ac552f7f7e7a07c40095124eb958e07385a54e3e4d7abecffd",
+      "training_windows_by_year/training_windows_2005.npz": "ad5711972816084fc2d76a6c931d000f551b1b4357f81b4644aa12a29c900a67",
+      "training_windows_by_year/training_windows_2006.npz": "2b29bbde5cfade3b8fc905e02ab5936040483e2adb77ee91450e5aa978c923f8",
+      "training_windows_by_year/training_windows_2007.npz": "7beaa6dceb95a60cc5b62e14e1033c9614ec12fb4e8c4e722a1dd1ea28a8af10",
+      "training_windows_by_year/training_windows_2008.npz": "4f9f7fa73066c706888d0d3cf6f10d7a3d6c6f0dd0796dc447019ba03fdb8d5f",
+      "training_windows_by_year/training_windows_2009.npz": "828b969ad06de9049487fc1729425ce63fd1b1f7ba5873ddf2a373c40f98e7ea",
+      "training_windows_by_year/training_windows_2010.npz": "c896f0983ada1188aa15a3322fc240bd43c762b4bd4307e585f272c32df789db",
+      "training_windows_by_year/training_windows_2011.npz": "c304b58301290f8021885abe4a5033e0add03b76717de9ef9e04479cc843c60c",
+      "training_windows_by_year/training_windows_2012.npz": "42bb11f0c3426605cd3fcf2df8972314bf80540bd304fc5be6dcf0e9e3334526",
+      "training_windows_by_year/training_windows_2013.npz": "62290384604d67e4337d7b5aba7f96de288850859f0e76a22c82f92cfc81a058",
+      "training_windows_by_year/training_windows_2014.npz": "38a8a4001e27caf9214a60dfa598db9c6e88c8d2317e3e0e08d6f5a73f04f56f",
+      "training_windows_by_year/training_windows_2015.npz": "bf3d2409e4fc0d81c8ffec569451d223481c97de8295c4da0fcf428aac831ec0",
+      "validation_windows_carry_hybrid.npz": "02d9386af296094437949330a212f503302eb82f923ed54fd21830ced07ce2c5",
+      "test_windows_carry_hybrid.npz": "472ae9e081476bfcc5656c738e0d41d577f67673142094cf0eff9b144a169a43"
+    },
+    "omni2_hourly": {
+      "file": "omni_raw/omni2_all_years.dat",
+      "sha256": "87a4aac42afe1481c9b8a3f9c613a6139dd7b60a66a3f2b71a25d6f1b55bab11"
+    },
+    "omni_minute_archive": {
+      "file": "omni_all.csv",
+      "sha256": "a6b743fa4b0d0e5d93b05ba8ee81d45e598dbf5132dcd867f61e6fddccda8ea3"
+    },
+    "team_feature_set": {
+      "file": "_models/features_v1.py",
+      "sha256": "832406360eb49dbc14de8b45e87ed3bd66b4f357c7f64f00824296636ca92ba9"
+    }
+  },
+  "forecast_definition": {
+    "issue_schedule": "one forecast per official 3-hour Kp block, issue minute 60 min before block start (02, 05, ..., 23 UTC)",
+    "window": "180 one-minute OMNI records ending at the issue minute",
+    "availability_time": "issue minute + 1 min (OMNI 1-min time tags mark the start of the averaging interval)",
+    "lead_to_target_block_minutes": 59,
+    "target": "definitive Kp (OMNI2 word 39, exact thirds) of the block starting 59 min after availability",
+    "persistence_input": "Kp of the last completed block, which ended 121 min before availability",
+    "storm_level_primary": "Kp >= 5- (OMNI2 code >= 47, NOAA G1)",
+    "storm_level_sensitivity": "Kp >= 5o (OMNI2 code >= 50)",
+    "onset": "storm-level block whose preceding block is labeled and below the threshold"
+  },
+  "splits_by_target_block": {
+    "training": [
+      "1995-01-01T00:00:00+00:00",
+      "2016-01-01T00:00:00+00:00"
+    ],
+    "validation": [
+      "2016-01-01T00:00:00+00:00",
+      "2021-01-01T00:00:00+00:00"
+    ],
+    "test": [
+      "2021-01-01T00:00:00+00:00",
+      "2026-10-29T00:34:00+00:00"
+    ]
+  },
+  "evaluation_periods": {
+    "training": "1995-2015",
+    "validation": "2016-2020 (all tuning and thresholds)",
+    "test_2021_2025": "main held-out period, used once in the final comparison",
+    "holdout_2026": "1 Jan - 29 Oct 2026, not in the Notebook 01 review, reported separately"
+  },
+  "gap_policy": {
+    "max_terminal_fill_minutes": 4,
+    "max_internal_fill_minutes": 20,
+    "saits_channels": [
+      "bz_gsm",
+      "density"
+    ],
+    "saits_rejection": "negative density replaced by carry-forward value",
+    "longer_gaps": "missing",
+    "magnetic_by_and_magnitude": "observed only, never filled",
+    "eligibility_rule": ">= 144 jointly observed minutes and a joint observation in the final 5 minutes (original observations only)"
+  },
+  "features": {
+    "computed_from": "original observations only",
+    "min_support_fraction": 0.5,
+    "feature_set_v1": [
+      "bz_gsm_mean_30min",
+      "bz_gsm_min_30min",
+      "bz_gsm_std_30min",
+      "bz_gsm_minutes_south_30min",
+      "bz_gsm_longest_south_run_30min",
+      "speed_mean_30min",
+      "speed_max_30min",
+      "speed_std_30min",
+      "density_mean_30min",
+      "density_max_30min",
+      "density_std_30min",
+      "pressure_mean_30min",
+      "pressure_max_30min",
+      "b_mag_mean_30min",
+      "b_mag_max_30min",
+      "newell_mean_30min",
+      "newell_max_30min",
+      "newell_sum_30min",
+      "coverage_share_30min",
+      "bz_gsm_mean_3h",
+      "bz_gsm_min_3h",
+      "bz_gsm_std_3h",
+      "bz_gsm_minutes_south_3h",
+      "bz_gsm_longest_south_run_3h",
+      "speed_mean_3h",
+      "speed_max_3h",
+      "speed_std_3h",
+      "density_mean_3h",
+      "density_max_3h",
+      "density_std_3h",
+      "pressure_mean_3h",
+      "pressure_max_3h",
+      "b_mag_mean_3h",
+      "b_mag_max_3h",
+      "newell_mean_3h",
+      "newell_max_3h",
+      "newell_sum_3h",
+      "coverage_share_3h",
+      "kp_last_completed_block"
+    ],
+    "additional": [
+      "by_gsm_mean_30min",
+      "by_gsm_std_30min",
+      "bt_mean_30min",
+      "kan_lee_mean_30min",
+      "kan_lee_max_30min",
+      "akasofu_mean_30min",
+      "akasofu_max_30min",
+      "vbs_mean_30min",
+      "vbs_max_30min",
+      "plasma_coverage_share_30min",
+      "by_gsm_mean_3h",
+      "by_gsm_std_3h",
+      "bt_mean_3h",
+      "kan_lee_mean_3h",
+      "kan_lee_max_3h",
+      "akasofu_mean_3h",
+      "akasofu_max_3h",
+      "vbs_mean_3h",
+      "vbs_max_3h",
+      "plasma_coverage_share_3h",
+      "season_sin",
+      "season_cos",
+      "ut_sin",
+      "ut_cos",
+      "joint_observed_minutes",
+      "joint_age_minutes",
+      "age_minutes_bz_gsm",
+      "age_minutes_speed",
+      "age_minutes_density"
+    ],
+    "never_input": [
+      "ae",
+      "al",
+      "au",
+      "sym_h",
+      "asy_h",
+      "pc_n",
+      "dst",
+      "ap",
+      "kp"
+    ]
+  },
+  "baselines_validation": {
+    "newell_regression_coefficients": {
+      "intercept": -0.0665999909740614,
+      "dphi_dt": 0.0001747238318776478,
+      "viscous": 2.9724453600393048e-06
+    },
+    "newell_warning_threshold_kp": 3.75,
+    "scores": {
+      "Persistence": {
+        "scheduled": 14614,
+        "issued": 14614,
+        "coverage": 1.0,
+        "n": 14614,
+        "rmse": 1.0202435282300077,
+        "mae": 0.7709730395511154,
+        "bias": 0.0007527028876419869,
+        "mse_skill_vs_reference": 0.0,
+        "hits": 116,
+        "false_alarms": 231,
+        "misses": 229,
+        "correct_negatives": 14038,
+        "pod": 0.336231884057971,
+        "far": 0.6657060518731989,
+        "pofd": 0.016188941061041417,
+        "precision": 0.33429394812680113,
+        "csi": 0.2013888888888889,
+        "tss": 0.3200429429969296,
+        "hss": 0.3191402647380482,
+        "f2": 0.33584250144759703,
+        "base_rate": 0.023607499657862324,
+        "onsets": 186,
+        "onset_pod": 0.17204301075268819,
+        "storm_blocks_unforecast": 0,
+        "rmse_eligible": 1.0429631107574784
+      },
+      "Climatology (month x UT)": {
+        "scheduled": 14614,
+        "issued": 14614,
+        "coverage": 1.0,
+        "n": 14614,
+        "rmse": 1.2415979756262043,
+        "mae": 1.0412921481038637,
+        "bias": 0.31300134747099945,
+        "mse_skill_vs_reference": -0.4809973945711279,
+        "hits": 0,
+        "false_alarms": 0,
+        "misses": 345,
+        "correct_negatives": 14269,
+        "pod": 0.0,
+        "far": null,
+        "pofd": 0.0,
+        "precision": null,
+        "csi": 0.0,
+        "tss": 0.0,
+        "hss": 0.0,
+        "f2": null,
+        "base_rate": 0.023607499657862324,
+        "onsets": 186,
+        "onset_pod": 0.0,
+        "storm_blocks_unforecast": 0,
+        "rmse_eligible": 1.2656047171177236
+      },
+      "Newell regression": {
+        "scheduled": 14614,
+        "issued": 13761,
+        "coverage": 0.9416313124401259,
+        "n": 13761,
+        "rmse": 0.8239432419071606,
+        "mae": 0.6727648342426189,
+        "bias": 0.2105577311919419,
+        "mse_skill_vs_reference": 0.35433674662821524,
+        "hits": 163,
+        "false_alarms": 239,
+        "misses": 174,
+        "correct_negatives": 13185,
+        "pod": 0.4836795252225519,
+        "far": 0.5945273631840796,
+        "pofd": 0.01780393325387366,
+        "precision": 0.4054726368159204,
+        "csi": 0.2829861111111111,
+        "tss": 0.4658755919686783,
+        "hss": 0.42583900418157183,
+        "f2": 0.4657142857142857,
+        "base_rate": 0.024489499309643194,
+        "onsets": 183,
+        "onset_pod": 0.23497267759562843,
+        "storm_blocks_unforecast": 8,
+        "rmse_eligible": 0.8446215525704535
+      },
+      "Newell regression, persistence fallback": {
+        "scheduled": 14614,
+        "issued": 14614,
+        "coverage": 1.0,
+        "n": 14614,
+        "rmse": 0.8307080334560599,
+        "mae": 0.6740055346936279,
+        "bias": 0.19721853055966743,
+        "mse_skill_vs_reference": 0.33703725563473075,
+        "hits": 167,
+        "false_alarms": 246,
+        "misses": 178,
+        "correct_negatives": 14023,
+        "pod": 0.48405797101449277,
+        "far": 0.5956416464891041,
+        "pofd": 0.01724017100007008,
+        "precision": 0.4043583535108959,
+        "csi": 0.2825719120135364,
+        "tss": 0.4668178000144227,
+        "hss": 0.42586339588389727,
+        "f2": 0.4656999442275516,
+        "base_rate": 0.023607499657862324,
+        "onsets": 186,
+        "onset_pod": 0.23118279569892472,
+        "storm_blocks_unforecast": 0,
+        "rmse_eligible": 0.8446215525704535
+      }
+    },
+    "rmse_ci_95": {
+      "Persistence": [
+        0.9874596704782025,
+        1.0517223457283618
+      ],
+      "Climatology (month x UT)": [
+        1.2104150123996604,
+        1.2778160757625154
+      ],
+      "Newell regression": [
+        0.803142905543478,
+        0.8450075534965453
+      ],
+      "Newell regression, persistence fallback": [
+        0.810723304404557,
+        0.8513963034816131
+      ]
+    },
+    "hss_ci_95": {
+      "Persistence": [
+        0.2581255627405712,
+        0.3772948950266254
+      ],
+      "Climatology (month x UT)": [
+        0.0,
+        0.0
+      ],
+      "Newell regression": [
+        0.35516894232034785,
+        0.4932048806270774
+      ],
+      "Newell regression, persistence fallback": [
+        0.35941791258757055,
+        0.48805884564089796
+      ]
+    }
+  },
+  "checks_passed": [
+    "all 23 Notebook 02 exports: schema, timing, masks, counts, checksums",
+    "Kp labels reproduce Notebook 01 counts (Kp >= 5o)",
+    "training eligibility reproduces Notebook 02 (40,698)",
+    "Bz rebuilt from omni_all.csv equals the exports exactly",
+    "future-information tests on inputs and features (0 changes; leaky control detected)",
+    "feature range checks and v1 name/order match",
+    "metric unit tests",
+    "parquet and npz round trips"
+  ],
+  "files": {
+    "forecast_table": {
+      "path": "Nooshin/results/notebook_03/forecast_table.parquet",
+      "sha256": "375c4ff4c5978d30706b1067eb0346503b483deb08a9877b46ba3decb95107ea"
+    },
+    "features": {
+      "path": "Nooshin/results/notebook_03/features.parquet",
+      "sha256": "923f6980f119854d6a68658a211718c31a32fc17ef1bc9af907fa29a02ab30c3"
+    },
+    "baseline_forecasts": {
+      "path": "Nooshin/results/notebook_03/baseline_forecasts.parquet",
+      "sha256": "715b7414a645680bd79ea38eb923fa639587ea593fb192287c483433e641d443"
+    },
+    "sequence_inputs_training": {
+      "path": "Nooshin/results/notebook_03/sequence_inputs_training.npz",
+      "sha256": "89bda60d805ded71264d76971ebb038b9d0307a2734d73684c4e43f196b9490b"
+    },
+    "sequence_inputs_validation": {
+      "path": "Nooshin/results/notebook_03/sequence_inputs_validation.npz",
+      "sha256": "59a50a79cb51b0f17eb901f32e6f99d1afab0a0c11a9eff2a02d66c487d59782"
+    },
+    "sequence_inputs_test": {
+      "path": "Nooshin/results/notebook_03/sequence_inputs_test.npz",
+      "sha256": "9dbfae32c840594fc8670db7a0b3580e5f38d89aad7ab191863ebe2390c8e231"
+    },
+    "feature_screening_training": {
+      "path": "Nooshin/results/notebook_03/feature_screening_training.csv",
+      "sha256": "4038e276386ce312328ef056077ac7908d7ad96531cea7a78c663d1ce5a59fec"
+    },
+    "baseline_scores_validation": {
+      "path": "Nooshin/results/notebook_03/baseline_scores_validation.csv",
+      "sha256": "6e5056424973e77cffc427e871ac85f7a7061b614acb88ace585384748f36939"
+    },
+    "evaluation_periods": {
+      "path": "Nooshin/results/notebook_03/evaluation_periods.csv",
+      "sha256": "e653d073c7477942388e16e6cba0184b47000c38c080359ee5d8e5d7ae4841a6"
+    },
+    "gap_categories": {
+      "path": "Nooshin/results/notebook_03/gap_categories.csv",
+      "sha256": "3ebbae0da1a529a78182ecbcd7e9ceaf10c932c9653b9b160f08356b1a62ec75"
+    },
+    "climatology_month_ut": {
+      "path": "Nooshin/results/notebook_03/climatology_month_ut.csv",
+      "sha256": "161ddf7107074b46352628032ce54045e79b8a901cde87ede2dadef9940630f7"
+    },
+    "superposed_epoch_training": {
+      "path": "Nooshin/results/notebook_03/superposed_epoch_training.csv",
+      "sha256": "d14add1e8744f7fc7efb2d07b04f18a9db78413c52ba46a3f1f8a016bf9f7641"
+    },
+    "export_files_notebook_02": {
+      "path": "Nooshin/results/notebook_03/export_files_notebook_02.csv",
+      "sha256": "bae16f1658643fb49c0a326113d6d0ffaf2cf0840187a8faa5786df4e255d454"
+    }
+  },
+  "figures": [
+    "Nooshin/results/notebook_03/figures/feature_screening_training.png",
+    "Nooshin/results/notebook_03/figures/input_availability_per_year.png",
+    "Nooshin/results/notebook_03/figures/storm_frequency_bz_speed.png",
+    "Nooshin/results/notebook_03/figures/superposed_epoch_bz_gsm_mean_3h.png",
+    "Nooshin/results/notebook_03/figures/superposed_epoch_newell_mean_3h.png"
+  ],
+  "next": "Model notebooks: LightGBM on features; TCN/GRU and Chronos-2 on sequence inputs; thresholds on validation only; final comparison on test_2021_2025 and holdout_2026."
+}
