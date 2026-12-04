@@ -1,0 +1,45 @@
+{
+  "source": "GFZ Kp nowcast, DOI 10.5880/Kp.0001",
+  "files": {
+    "Kp_now2019.wdc": {
+      "url": "https://datapub.gfz.de/download/10.5880.Kp.0001/Kp_nowcast/Kp_now2019.wdc",
+      "sha256": "ae81f406e6ef0a7306933f00024894d3ca796e2eb35e0e076fcf560cb09e8fa5",
+      "recorded_utc": "2026-12-04T11:10:02+00:00"
+    },
+    "Kp_now2020.wdc": {
+      "url": "https://datapub.gfz.de/download/10.5880.Kp.0001/Kp_nowcast/Kp_now2020.wdc",
+      "sha256": "33e73d4a17c4b7129a191b8138db52265ea24948e827b820a33ed0a9c7d80887",
+      "recorded_utc": "2026-12-04T11:10:02+00:00"
+    },
+    "Kp_now2021.wdc": {
+      "url": "https://datapub.gfz.de/download/10.5880.Kp.0001/Kp_nowcast/Kp_now2021.wdc",
+      "sha256": "dedd55044d3c515320b43175e4b93fca77afe48a1aa9cecf3d1dc6dd9d9a3171",
+      "recorded_utc": "2026-12-04T11:10:02+00:00"
+    },
+    "Kp_now2022.wdc": {
+      "url": "https://datapub.gfz.de/download/10.5880.Kp.0001/Kp_nowcast/Kp_now2022.wdc",
+      "sha256": "7929d16aa1a14d35dff6759c02367746438b09dd084fdc731a4052af5a7475a4",
+      "recorded_utc": "2026-12-04T11:10:02+00:00"
+    },
+    "Kp_now2023.wdc": {
+      "url": "https://datapub.gfz.de/download/10.5880.Kp.0001/Kp_nowcast/Kp_now2023.wdc",
+      "sha256": "c5db8d0ac6423810dff2005da1a83fe392ab49e0766249f46a8281b3405921d9",
+      "recorded_utc": "2026-12-04T11:10:02+00:00"
+    },
+    "Kp_now2024.wdc": {
+      "url": "https://datapub.gfz.de/download/10.5880.Kp.0001/Kp_nowcast/Kp_now2024.wdc",
+      "sha256": "1430ddc747c365602cc847c378f90e82453baea68163c55af3f4748ecc6bf9a6",
+      "recorded_utc": "2026-12-04T11:10:02+00:00"
+    },
+    "Kp_now2025.wdc": {
+      "url": "https://datapub.gfz.de/download/10.5880.Kp.0001/Kp_nowcast/Kp_now2025.wdc",
+      "sha256": "9c9d220c10da7e5246b1f4aa71cd71a3a4d8d54a8bff1ee8202c83ad16ec68a9",
+      "recorded_utc": "2026-12-04T11:10:02+00:00"
+    },
+    "Kp_now2026.wdc": {
+      "url": "https://datapub.gfz.de/download/10.5880.Kp.0001/Kp_nowcast/Kp_now2026.wdc",
+      "sha256": "416a125af6a68e80921b532a568fb16322209f7fd98cb6fe294898eaac1cb67e",
+      "recorded_utc": "2026-12-04T11:10:02+00:00"
+    }
+  }
+}

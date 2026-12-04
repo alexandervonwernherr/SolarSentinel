@@ -1,0 +1,3 @@
+variant,"training RMSE, mean","training RMSE, median",point forecast used,minutes
+chronos_zero_shot_kp_only,1.0046030274041575,1.0046030301552384,mean,2.9945656776428224
+chronos_zero_shot_covariates,0.856299197437765,0.856299197437765,mean,38.192033243179324

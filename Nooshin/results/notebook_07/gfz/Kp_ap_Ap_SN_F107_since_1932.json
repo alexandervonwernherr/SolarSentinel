@@ -1,0 +1,8 @@
+{
+  "url": "https://kp.gfz.de/app/files/Kp_ap_Ap_SN_F107_since_1932.txt",
+  "downloaded_utc": "2026-12-03T12:07:20+00:00",
+  "bytes": 5516122,
+  "sha256": "74dae8c8937ddc507cc02b854edb305d23baa608c642cb6856dc58842589b5c3",
+  "license": "CC BY 4.0, GFZ Helmholtz Centre for Geosciences",
+  "citation": "Matzka, J., Stolle, C., Yamazaki, Y., Bronkalla, O. and Morschhauser, A. (2021). The geomagnetic Kp index and derived indices of geomagnetic activity. Space Weather, 19, e2020SW002641. https://doi.org/10.1029/2020SW002641"
+}

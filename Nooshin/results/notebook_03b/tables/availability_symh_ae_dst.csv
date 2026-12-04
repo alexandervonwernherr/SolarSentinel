@@ -1,0 +1,10 @@
+target,split,blocks,valid_share,minimum,median,maximum
+"SYM-H, block minimum (nT)",training,61358,1.0,-490.0,-13.0,58.0
+"SYM-H, block minimum (nT)",validation,14614,1.0,-206.0,-10.0,40.0
+"SYM-H, block minimum (nT)",test,17015,1.0,-518.0,-15.0,47.0
+"AE, block maximum (nT)",training,61358,1.0,7.0,255.0,4192.0
+"AE, block maximum (nT)",validation,14614,1.0,9.0,216.0,2677.0
+"AE, block maximum (nT)",test,17015,0.9985307081986482,13.0,302.0,4366.0
+"Dst, block minimum (nT)",training,61358,1.0,-422.0,-12.0,59.0
+"Dst, block minimum (nT)",validation,14614,1.0,-176.0,-9.0,38.0
+"Dst, block minimum (nT)",test,17015,1.0,-406.0,-10.0,64.0

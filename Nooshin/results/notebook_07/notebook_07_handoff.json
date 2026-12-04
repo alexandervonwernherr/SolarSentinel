@@ -1,0 +1,769 @@
+{
+  "source_notebook": "07_final_test_comparison",
+  "created_utc": "2026-12-04T11:56:49+00:00",
+  "software": {
+    "python": "3.14.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "lightgbm": "4.7.0",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "inputs": {
+    "03": {
+      "path": "Nooshin/results/notebook_03/notebook_03_handoff.json",
+      "sha256": "bb63aa2945a6a347418f9a74d980b95e907605adfc768160ebefee06b3e0b4ab"
+    },
+    "03b": {
+      "path": "Nooshin/results/notebook_03b/notebook_03b_handoff.json",
+      "sha256": "2a99f96af8cbb674ec0804a498f6ce57217ada41f14a775e67344b499aaa8ed9"
+    },
+    "04": {
+      "path": "Nooshin/results/notebook_04/notebook_04_handoff.json",
+      "sha256": "1633d57aa829829699d97c0bc2cd9933f8d0fb467e32b06c9516dd1eaae1d788"
+    },
+    "05": {
+      "path": "Nooshin/results/notebook_05/notebook_05_handoff.json",
+      "sha256": "3affda9bc5a55cb1a0fd057a52a55cd0c7f5bf902e463b8582db47d286bbcab3"
+    },
+    "05b": {
+      "path": "Nooshin/results/notebook_05b/notebook_05b_handoff.json",
+      "sha256": "8e97b712d79d9139159d06a48c4e2536f5374588346f47a1554b9847524ad339"
+    },
+    "06": {
+      "path": "Nooshin/results/notebook_06/notebook_06_handoff.json",
+      "sha256": "10f7002eb38cf91f00bb32ac886fa4bebf676a78daecb96737a859423a3c6c85"
+    }
+  },
+  "protocol": {
+    "path": "Nooshin/results/notebook_07/evaluation_protocol.json",
+    "sha256": "295466264894aff581ca164b79b4d967fdfd2f36348ba6f35d837f8d07b9fabb",
+    "unchanged_at_end": true
+  },
+  "data": {
+    "evaluation_protocol": {
+      "path": "Nooshin/results/notebook_07/evaluation_protocol.json",
+      "sha256": "295466264894aff581ca164b79b4d967fdfd2f36348ba6f35d837f8d07b9fabb"
+    },
+    "gfz_definitive_kp": {
+      "path": "Nooshin/results/notebook_07/gfz/Kp_ap_Ap_SN_F107_since_1932.txt",
+      "sha256": "74dae8c8937ddc507cc02b854edb305d23baa608c642cb6856dc58842589b5c3"
+    },
+    "gfz_nowcast_archive_record": {
+      "path": "Nooshin/results/notebook_07/gfz/Kp_nowcast_archive.json",
+      "sha256": "befd540c9eafada27ee396d1b44660b7aaf2e128ecae6a846477f4bf262e0e9d"
+    },
+    "swpc_archive_record": {
+      "path": "Nooshin/results/notebook_07/swpc/swpc_archive.json",
+      "sha256": "6f5afeb26d0b74b48bcf66521324347af69ce61e145ada8b143ce12abca57edd"
+    }
+  },
+  "tables": {
+    "paper_table_test_and_holdout": {
+      "path": "Nooshin/results/notebook_07/tables/paper_table_test_and_holdout.csv",
+      "sha256": "394dc431699f80634279458da6ad15e64155361682a6fd2bdaf9ad10b90442d5"
+    },
+    "inventory": {
+      "path": "Nooshin/results/notebook_07/tables/inventory.csv",
+      "sha256": "2e9041f6dc61258cae157ff029dbadd0610ee3b7ccffd024cf8c65251e787ffc"
+    },
+    "gfz_label_check": {
+      "path": "Nooshin/results/notebook_07/tables/gfz_label_check.csv",
+      "sha256": "1444b855eca4d5ab942c3364663938e67aca4048588d4fdd6f353b17b7f8db5a"
+    },
+    "scores_test_2021_2025": {
+      "path": "Nooshin/results/notebook_07/tables/scores_test_2021_2025.csv",
+      "sha256": "970619374b8c7f3c9b8f0675f8d08bce494f1f291c54dbc84ecbb314792ba8b2"
+    },
+    "scores_test_2021_2025_ci95": {
+      "path": "Nooshin/results/notebook_07/tables/scores_test_2021_2025_ci95.csv",
+      "sha256": "10fb79956defbb13e2f25677ebd0686a9e42e137c8683f7d37a25af84a692a13"
+    },
+    "primary_hypotheses": {
+      "path": "Nooshin/results/notebook_07/tables/primary_hypotheses.csv",
+      "sha256": "dd0868e92672c1cb6cf1902a55029df6254e6ce294da57105f80ed84ffcac7ee"
+    },
+    "differences_vs_lightgbm_test": {
+      "path": "Nooshin/results/notebook_07/tables/differences_vs_lightgbm_test.csv",
+      "sha256": "7efb987659f6e2367bc0aca9dc6459d2a772067e4529077f975340cb7247640b"
+    },
+    "scores_holdout_2026": {
+      "path": "Nooshin/results/notebook_07/tables/scores_holdout_2026.csv",
+      "sha256": "6b8a58e89a75685803ac4c9e34f3a9529f5ce86c8702a209f68c1d903b439a0d"
+    },
+    "scores_holdout_2026_ci95": {
+      "path": "Nooshin/results/notebook_07/tables/scores_holdout_2026_ci95.csv",
+      "sha256": "8633e08b713d23051b54184d2201b418ad5be77e0f22eaa272debe9440e1ea61"
+    },
+    "differences_vs_lightgbm_holdout": {
+      "path": "Nooshin/results/notebook_07/tables/differences_vs_lightgbm_holdout.csv",
+      "sha256": "d73a2056e85ecca45ba7ba28699904fb1b518c929dec07d84f7a1a488c14a103"
+    },
+    "corp_decomposition_test": {
+      "path": "Nooshin/results/notebook_07/tables/corp_decomposition_test.csv",
+      "sha256": "2531cd0a9e0ae4072706231d065a96a4059c0e9ed9d92a285fc9ff592491910b"
+    },
+    "rmse_by_year": {
+      "path": "Nooshin/results/notebook_07/tables/rmse_by_year.csv",
+      "sha256": "f448abfda7c86fa2a5b52d2062b21b95b07537b6e6ff0e279ede4193fbd823aa"
+    },
+    "hss_by_year": {
+      "path": "Nooshin/results/notebook_07/tables/hss_by_year.csv",
+      "sha256": "9d154e513b073bec456dc38276c9c8c4205ff3f184c4e05bae56fbad59d74c1f"
+    },
+    "brier_skill_by_year": {
+      "path": "Nooshin/results/notebook_07/tables/brier_skill_by_year.csv",
+      "sha256": "cf6a3ea4ddb02120c275dcedd656f01db35d6c397af6f74fa3ad8e765d357071"
+    },
+    "solar_wind_freshness_scores": {
+      "path": "Nooshin/results/notebook_07/tables/solar_wind_freshness_scores.csv",
+      "sha256": "013aa3243ba0714cad371699d20872f518e80f91adc16055389cad9717eb3aa2"
+    },
+    "solar_wind_freshness_differences": {
+      "path": "Nooshin/results/notebook_07/tables/solar_wind_freshness_differences.csv",
+      "sha256": "07abaca5f64803d3cff920b410baa4196d28e357cf8e66529cd5f7c00e475e3a"
+    },
+    "bias_by_kp_level": {
+      "path": "Nooshin/results/notebook_07/tables/bias_by_kp_level.csv",
+      "sha256": "55ac008745c20c26742876a3538434e20a359f356208de3db8c53a6029a896fb"
+    },
+    "rmse_by_kp_level": {
+      "path": "Nooshin/results/notebook_07/tables/rmse_by_kp_level.csv",
+      "sha256": "94f40ce1f4f3789827c6509537edd1244847a0474d268f42492bc726e4f1ef3a"
+    },
+    "coverage_by_kp_level": {
+      "path": "Nooshin/results/notebook_07/tables/coverage_by_kp_level.csv",
+      "sha256": "25ff73e95643ad4bb25293ddb55bce54f68e208329a1b39a85b769bccd8e8c95"
+    },
+    "coverage_by_predicted_median": {
+      "path": "Nooshin/results/notebook_07/tables/coverage_by_predicted_median.csv",
+      "sha256": "52a617c2d303785d31d8cae3152a9cdcc94471ecac592c4a7c333180e2b017fc"
+    },
+    "quantile_share_below": {
+      "path": "Nooshin/results/notebook_07/tables/quantile_share_below.csv",
+      "sha256": "4bcd7007571f64b9de4bc70ca70c0b111813a2c4764863fe4692655fcb1a65ef"
+    },
+    "quantile_position_storms": {
+      "path": "Nooshin/results/notebook_07/tables/quantile_position_storms.csv",
+      "sha256": "2cdd95d1201c994d65e7c8289f0b42bc88519c790bec78e1da8b94dd83e5e4cc"
+    },
+    "storm_events": {
+      "path": "Nooshin/results/notebook_07/tables/storm_events.csv",
+      "sha256": "9b48a61720491ed700b788612910eec7d00024028df86ac407c454c56c28d55c"
+    },
+    "storm_event_summary": {
+      "path": "Nooshin/results/notebook_07/tables/storm_event_summary.csv",
+      "sha256": "2f12770759c6c3a8adbc282230e8f250da373c382b10b9726b99f7be3816d4f5"
+    },
+    "case_studies": {
+      "path": "Nooshin/results/notebook_07/tables/case_studies.csv",
+      "sha256": "ed71f8aeba0747b7e3428dafa65d3ce8e78c2289dbe870afc1c7fe4798b1d60b"
+    },
+    "hp30_early_warning": {
+      "path": "Nooshin/results/notebook_07/tables/hp30_early_warning.csv",
+      "sha256": "d824f86165224e47e544b7e1ffda4a71b065510447165ec11efbf1bdcd845c9e"
+    },
+    "hp30_paired_tests": {
+      "path": "Nooshin/results/notebook_07/tables/hp30_paired_tests.csv",
+      "sha256": "b4940b5f51a8a6f17955667fd05ac8d73a0a92e3b92971bf92f97885bd2a0adc"
+    },
+    "nowcast_revision_summary": {
+      "path": "Nooshin/results/notebook_07/tables/nowcast_revision_summary.csv",
+      "sha256": "3705ea5ca9aa7ceafbeb3a7c7eb008c5d8f683f9cf4a4d2f9a11864c6b77b6de"
+    },
+    "nowcast_operational_scores": {
+      "path": "Nooshin/results/notebook_07/tables/nowcast_operational_scores.csv",
+      "sha256": "445eee637e42018203667b25b01752447c2784551f6b4a7fedb2857f0a639abf"
+    },
+    "nowcast_operational_changes": {
+      "path": "Nooshin/results/notebook_07/tables/nowcast_operational_changes.csv",
+      "sha256": "e0039d13addcbaa370c9c2f2a2f5aa7b54198ed04cb990bbedc1bb9362f9204d"
+    },
+    "swpc_comparison": {
+      "path": "Nooshin/results/notebook_07/tables/swpc_comparison.csv",
+      "sha256": "3622a6db3cc978621ab110826ed906ec1bb9f2d835734fbd53c59b0ce12be102"
+    },
+    "swpc_differences": {
+      "path": "Nooshin/results/notebook_07/tables/swpc_differences.csv",
+      "sha256": "0854912876f925f8661da4a15c912dacb3652619517e0ca8ad424eb838ef0118"
+    },
+    "swpc_by_lead_time": {
+      "path": "Nooshin/results/notebook_07/tables/swpc_by_lead_time.csv",
+      "sha256": "e74569804a932877fe7786c353f1906beaa0730aa6f543b9ee92ddeffb85d2c9"
+    }
+  },
+  "figures": {
+    "case_may2024_anatomy.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/case_may2024_anatomy.pdf",
+      "sha256": "d49007c19885ebdb6c25a266ff7a32a8da3c7c5e5d3cc779ae21c43ef49502d6"
+    },
+    "case_may2024_anatomy.png": {
+      "path": "Nooshin/results/notebook_07/figures/case_may2024_anatomy.png",
+      "sha256": "a3525e294f59099266f11337bc159f92ae54f8f62b50adedf6bbbc37409c2c9f"
+    },
+    "case_peak_constellation.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/case_peak_constellation.pdf",
+      "sha256": "d7056b01cb1d43a059f6267fcadfafe508cd29090a51f723fbbb27f002dacf4d"
+    },
+    "case_peak_constellation.png": {
+      "path": "Nooshin/results/notebook_07/figures/case_peak_constellation.png",
+      "sha256": "3890ee45dde89fe62f69e088ca2b67a64e6178ea10628275c52a5920d5fbb959"
+    },
+    "case_storms_ridgeline.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/case_storms_ridgeline.pdf",
+      "sha256": "9c5a1c38429a5cb1ee87999f39121b50e41b112b98c50c4ff4a9fe323a75f51d"
+    },
+    "case_storms_ridgeline.png": {
+      "path": "Nooshin/results/notebook_07/figures/case_storms_ridgeline.png",
+      "sha256": "a2183843c37c8d379124b641a32cce20c3d94c64fa56264d20aacdedc61d6c19"
+    },
+    "coverage_by_kp_level.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/coverage_by_kp_level.pdf",
+      "sha256": "f8a8707b71d4290ae2a0ec7e5361c13454c171ec837561f750155883139f7ef0"
+    },
+    "coverage_by_kp_level.png": {
+      "path": "Nooshin/results/notebook_07/figures/coverage_by_kp_level.png",
+      "sha256": "c998fc8332dea7b7256e37b5b027fba590f37795aa944ec66a9133051a319393"
+    },
+    "coverage_by_predicted_median.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/coverage_by_predicted_median.pdf",
+      "sha256": "6f69162b71bb0cf1ba96d51fd8234ce7fec651b0dee61f5e79d9bd23adb8c5fe"
+    },
+    "coverage_by_predicted_median.png": {
+      "path": "Nooshin/results/notebook_07/figures/coverage_by_predicted_median.png",
+      "sha256": "713744ae795c7dca02a8d67948c7e17b65b443a2824fd24c26dd390847072c05"
+    },
+    "holdout_hss.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/holdout_hss.pdf",
+      "sha256": "fa055df533291f45d310b0067378ef3d01391c74aec1d06493599979340a0ba3"
+    },
+    "holdout_hss.png": {
+      "path": "Nooshin/results/notebook_07/figures/holdout_hss.png",
+      "sha256": "8e8c0e090067de2e66784976abd7ff5ede1e99b8302057916e9d3ca7f21ccafd"
+    },
+    "holdout_rmse_all_forecasts.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/holdout_rmse_all_forecasts.pdf",
+      "sha256": "232fa97845df0f46acbf269d40507d4b0187d4406b9a88abba5519adec6626b9"
+    },
+    "holdout_rmse_all_forecasts.png": {
+      "path": "Nooshin/results/notebook_07/figures/holdout_rmse_all_forecasts.png",
+      "sha256": "760af623ff70c3e90a3b0926efb532b3d56bcd5b87c6c1eaed4b571ec1fd80ce"
+    },
+    "hp30_event_alluvial.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/hp30_event_alluvial.pdf",
+      "sha256": "28f2ede7ae200f2cde5265cc3a595fdb89bfa499b6d4e7b77f0b61a2acbd4d4d"
+    },
+    "hp30_event_alluvial.png": {
+      "path": "Nooshin/results/notebook_07/figures/hp30_event_alluvial.png",
+      "sha256": "5f10013e7ea798a9d73cdd623fe3aa02323b5a8cb410ee40707275a1fe4b59fa"
+    },
+    "hp30_operating_space.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/hp30_operating_space.pdf",
+      "sha256": "67909b23d41da322518b3a3c5df0e49d65987109c2514be268c4356bf965f79f"
+    },
+    "hp30_operating_space.png": {
+      "path": "Nooshin/results/notebook_07/figures/hp30_operating_space.png",
+      "sha256": "545e3c73830cb359f099682e420b01e3643002cf1acf456f5587f6b84f260dd1"
+    },
+    "interval_sharpness_coverage.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/interval_sharpness_coverage.pdf",
+      "sha256": "20ae98fd00ccb4e588615c59aef69954f13260b66322289aec5ee5d8a4385180"
+    },
+    "interval_sharpness_coverage.png": {
+      "path": "Nooshin/results/notebook_07/figures/interval_sharpness_coverage.png",
+      "sha256": "bd6ba01e6eda271eb3007a8693b46ec79e09199cf838be3ffd670be50a0c8390"
+    },
+    "kp_level_bias.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/kp_level_bias.pdf",
+      "sha256": "9a455f8729a206b3146d19dafe2f9bd5ab0559053c38ec5a4123ef2a71a6a128"
+    },
+    "kp_level_bias.png": {
+      "path": "Nooshin/results/notebook_07/figures/kp_level_bias.png",
+      "sha256": "5fa3aee286f66a09504221d6abc41f8764e1c18290f67347ff4b2350432c6292"
+    },
+    "kp_level_rmse.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/kp_level_rmse.pdf",
+      "sha256": "7ea87870ed3103d1f89b50455cf29b53717168b7ae352d4f2ab2e210118c3aaa"
+    },
+    "kp_level_rmse.png": {
+      "path": "Nooshin/results/notebook_07/figures/kp_level_rmse.png",
+      "sha256": "1b1a904bb4f9c4de6e52678deef9528874a5aa7a984cfe888dc61766f3a3b180"
+    },
+    "nowcast_cost_3d.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/nowcast_cost_3d.pdf",
+      "sha256": "3e4eeb487528c9ae6a3bcedc99c837882ebe5f1ce5aea2da2f524701fe373216"
+    },
+    "nowcast_cost_3d.png": {
+      "path": "Nooshin/results/notebook_07/figures/nowcast_cost_3d.png",
+      "sha256": "c36196c983bd5a803cdc7cb7195b9ce6fbd6ab3afbc9467ba1d2197c77086ab9"
+    },
+    "nowcast_cost_3d_interactive.html": {
+      "path": "Nooshin/results/notebook_07/figures/nowcast_cost_3d_interactive.html",
+      "sha256": "ad2bcb8f383c018344c82db8135c8557826b5527ae1d5490185d564de6ed3cf5"
+    },
+    "nowcast_cost_of_operational_input.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/nowcast_cost_of_operational_input.pdf",
+      "sha256": "dd90f3b56a1285516a717a57b77b703bddf07844382f2f687761e01dbf384142"
+    },
+    "nowcast_cost_of_operational_input.png": {
+      "path": "Nooshin/results/notebook_07/figures/nowcast_cost_of_operational_input.png",
+      "sha256": "90feb3ad8e8b350a4ff22ec6ad20ab4fd1a6c4738cbc9e3281e436b6c893ad3f"
+    },
+    "nowcast_revision_by_level.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/nowcast_revision_by_level.pdf",
+      "sha256": "9eaa1aa3c65d1db987a94c38c473f133a13825e115db33c46cd1df706c297d8e"
+    },
+    "nowcast_revision_by_level.png": {
+      "path": "Nooshin/results/notebook_07/figures/nowcast_revision_by_level.png",
+      "sha256": "4f677c0896430f79cb5bf65a206788a0678c87ad89e302195be20fa1f33585fd"
+    },
+    "quantile_calibration_test.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/quantile_calibration_test.pdf",
+      "sha256": "959b64a9ec5c39185e445d5c3723595677d305607f1cd7bb62c2970dd03b8241"
+    },
+    "quantile_calibration_test.png": {
+      "path": "Nooshin/results/notebook_07/figures/quantile_calibration_test.png",
+      "sha256": "2a738e497133eb665d7099a6436c1a178016d4b414b458e981a6686330df8de8"
+    },
+    "quantile_position_storms.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/quantile_position_storms.pdf",
+      "sha256": "9a6edac519ee22b68810d5033ecc032bab30aedbe36a318b80684086278a75cf"
+    },
+    "quantile_position_storms.png": {
+      "path": "Nooshin/results/notebook_07/figures/quantile_position_storms.png",
+      "sha256": "a776a24e712ed51bded4c88eed1a90782ea0f043a23365197fb90bf8a08a0a76"
+    },
+    "solar_wind_freshness_hss.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/solar_wind_freshness_hss.pdf",
+      "sha256": "dcbd3c495d6e21236b4d10d7127ba63ba3f8c4ef5d516c92dc3650189a19a8fc"
+    },
+    "solar_wind_freshness_hss.png": {
+      "path": "Nooshin/results/notebook_07/figures/solar_wind_freshness_hss.png",
+      "sha256": "9d861a8818127d56f7412a86e13519b9c3302f2080d66b2b051dc5d7c1bffe2d"
+    },
+    "solar_wind_freshness_rmse.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/solar_wind_freshness_rmse.pdf",
+      "sha256": "5d9bbb81b7ab177ed9de1cdf4997d7a4c230d577638ba686a63192682616e327"
+    },
+    "solar_wind_freshness_rmse.png": {
+      "path": "Nooshin/results/notebook_07/figures/solar_wind_freshness_rmse.png",
+      "sha256": "fa63de599382f8d7cf0bae09f74323ac8bce78d7498c7c9c27f54ac26aa65cae"
+    },
+    "storm_calendar.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/storm_calendar.pdf",
+      "sha256": "ebf40d4fac9f4e3d02002e2ab329564ec68d16d18a463da021f33de89c7d6f46"
+    },
+    "storm_calendar.png": {
+      "path": "Nooshin/results/notebook_07/figures/storm_calendar.png",
+      "sha256": "084a69e5449294c944ef5db455be98061b99156241021d95bb3a7a2347cffbf5"
+    },
+    "storm_detection_upset.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/storm_detection_upset.pdf",
+      "sha256": "63340a496c99fc8408ece51e4fabba34fc251ebc5b9862081632bbc8ae93b146"
+    },
+    "storm_detection_upset.png": {
+      "path": "Nooshin/results/notebook_07/figures/storm_detection_upset.png",
+      "sha256": "3f3873171b528dc4f3dfe65c805da8b48afab60894894e776261c7747ab969ce"
+    },
+    "storm_warning_delay_raincloud.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/storm_warning_delay_raincloud.pdf",
+      "sha256": "305ca12923784681795896b8bbcdc8cafde1f96c2a357dcf4292720077b6546d"
+    },
+    "storm_warning_delay_raincloud.png": {
+      "path": "Nooshin/results/notebook_07/figures/storm_warning_delay_raincloud.png",
+      "sha256": "68866538d30f0feb05c6cc164440e320b56b414a21d180c35b194d785a11328f"
+    },
+    "swpc_hss_by_lead_time.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/swpc_hss_by_lead_time.pdf",
+      "sha256": "932724f73f0e2efdfca6c13f4946b80b861c8ee2b8df6bdd6a81113564e949ae"
+    },
+    "swpc_hss_by_lead_time.png": {
+      "path": "Nooshin/results/notebook_07/figures/swpc_hss_by_lead_time.png",
+      "sha256": "12da4d6c8bd04e5aa916191d49c402852399bb4d94c11522bedd372eaa5b7750"
+    },
+    "swpc_rmse_by_lead_time.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/swpc_rmse_by_lead_time.pdf",
+      "sha256": "7e0d6fb7828e3e1a5316975940cdcb7a97ed2456c4d5faab3faa600ee21d342e"
+    },
+    "swpc_rmse_by_lead_time.png": {
+      "path": "Nooshin/results/notebook_07/figures/swpc_rmse_by_lead_time.png",
+      "sha256": "74b57a3f44ce048f12b64825cbaa108b126936b1a0474b4b930a262c6dc5cf37"
+    },
+    "swpc_taylor_diagram.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/swpc_taylor_diagram.pdf",
+      "sha256": "a9bed9016c71f551290948e0539d37a75ec75047f116f24cc51ed95e0fdc840c"
+    },
+    "swpc_taylor_diagram.png": {
+      "path": "Nooshin/results/notebook_07/figures/swpc_taylor_diagram.png",
+      "sha256": "6d343566a61254f00a5cee6e356a2c4117679216b6a31a3fbec23c39fce4c17f"
+    },
+    "test_brier_score.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_brier_score.pdf",
+      "sha256": "b5e9f9c0eea61a0091bc082d352ecfe819ee631cd4606a08707a3a0b1b9b5353"
+    },
+    "test_brier_score.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_brier_score.png",
+      "sha256": "2f150146ec9f504942ec64b7299679e1eb1199fd103894aa8aa1ad47a655b380"
+    },
+    "test_corp_reliability_chronos2.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_corp_reliability_chronos2.pdf",
+      "sha256": "ceb9eb08ff4a00ee6d8be8abf3718107839b2aba41af32003c3ed23df6e0ab8d"
+    },
+    "test_corp_reliability_chronos2.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_corp_reliability_chronos2.png",
+      "sha256": "9ae936f4b011c38c0b3fdc79c0c3812daca70e6808df4a31dba38ee5b1ec9a96"
+    },
+    "test_corp_reliability_gru.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_corp_reliability_gru.pdf",
+      "sha256": "909fe981ab50f17ee36b9f487100774689cdfadb22a045d14c59694b686315a5"
+    },
+    "test_corp_reliability_gru.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_corp_reliability_gru.png",
+      "sha256": "03f777fc505c92b09a729882a5dc6284cc5607327a7da34b51e007bcdddd35b1"
+    },
+    "test_corp_reliability_lightgbm.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_corp_reliability_lightgbm.pdf",
+      "sha256": "98f1ca53bec888fb8b4a89471ac28de356f88bb8db9a1e252541ecd691d700e7"
+    },
+    "test_corp_reliability_lightgbm.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_corp_reliability_lightgbm.png",
+      "sha256": "7a44427b74885ebfa9d3c6ff288c9235778fefcf9ba1b953b0d474d2e39be20b"
+    },
+    "test_corp_reliability_patchtst.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_corp_reliability_patchtst.pdf",
+      "sha256": "032ed9a565b2da5b6df3ec6e6a211858469d5436d8a5f1f8f03a3b16d0e60f1f"
+    },
+    "test_corp_reliability_patchtst.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_corp_reliability_patchtst.png",
+      "sha256": "55bff54729221fa911c41e7c5e1e4d371f558b795a82dc3587c906ae7611cade"
+    },
+    "test_corp_reliability_tabpfn2.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_corp_reliability_tabpfn2.pdf",
+      "sha256": "bed232b23e0efa3b4ee3094c9a4e3be5632d5a46d127a1a1343d78c0dad43554"
+    },
+    "test_corp_reliability_tabpfn2.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_corp_reliability_tabpfn2.png",
+      "sha256": "6fdc9dc18283b98c4713ec850bff7b7430dfb35af4e46669755e9f152f8febb2"
+    },
+    "test_error_correlation_all.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_error_correlation_all.pdf",
+      "sha256": "35057afb7e65070f3fe2411131fa41bbdb6d24f54c4025b784e16d1240831663"
+    },
+    "test_error_correlation_all.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_error_correlation_all.png",
+      "sha256": "b7f14f4b1aca2ff12ca0a6743743a5eb845ddbabfdbb3ca022c75452a4d57e13"
+    },
+    "test_error_correlation_storms.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_error_correlation_storms.pdf",
+      "sha256": "0cbae5708b8f2623ed0d716a146f0e8d5b98d20baa641b9fdaed40cf0950cfa9"
+    },
+    "test_error_correlation_storms.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_error_correlation_storms.png",
+      "sha256": "8600ccad005e2164263564e71daf561591ee9a3585fe01d24e1933cb1ef8c7bb"
+    },
+    "test_hss.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_hss.pdf",
+      "sha256": "caf1cd74dbd5f1ec12bad9d676132b647f1f1c1f7f4e4005d68651d3c5f27c18"
+    },
+    "test_hss.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_hss.png",
+      "sha256": "8f10e6979f405a98247930a147a77494d056f06b9889fdeda1a1584a700ad45c"
+    },
+    "test_interval_score.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_interval_score.pdf",
+      "sha256": "92856beb3f8273e665019873a10eda9b67f78e10c85844f0e18ba35b65c51fbc"
+    },
+    "test_interval_score.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_interval_score.png",
+      "sha256": "1be8826070a309c70dc8598911575725023124fb3a56cda1c1bd4e96e051f1bb"
+    },
+    "test_mcb_dsc_plane.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_mcb_dsc_plane.pdf",
+      "sha256": "0f9efa37cf0c3f8762eeba621abe1ad566670e5145c7b4759326ee0380ef4e87"
+    },
+    "test_mcb_dsc_plane.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_mcb_dsc_plane.png",
+      "sha256": "40a56599753c65e5177e812f6ead181cdbbd3fe405aa60b3d3cb5083c8389548"
+    },
+    "test_minus_lightgbm_hss.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_minus_lightgbm_hss.pdf",
+      "sha256": "d3eec3916399166f6dd09f848fc954630c98b4aca0cc0c70bb9108a0688cbc72"
+    },
+    "test_minus_lightgbm_hss.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_minus_lightgbm_hss.png",
+      "sha256": "c88c471752b58ff1a83cb3efd7be2208b6274c447c4f45a53cca59fe0fa5a6ba"
+    },
+    "test_minus_lightgbm_onset_pod.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_minus_lightgbm_onset_pod.pdf",
+      "sha256": "a08b082a8899e8b1da0f3db61de38c818c51666e725bc9a3fc49814d96bbd4c0"
+    },
+    "test_minus_lightgbm_onset_pod.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_minus_lightgbm_onset_pod.png",
+      "sha256": "d3a12f1c335e2563fe944eb001033cadd02d5f62e740064d112197bf6601a760"
+    },
+    "test_minus_lightgbm_rmse.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_minus_lightgbm_rmse.pdf",
+      "sha256": "8c3b2b99f230ce9637752aecc38d75195b3d253b1374c3b59363c9bd5138b7b0"
+    },
+    "test_minus_lightgbm_rmse.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_minus_lightgbm_rmse.png",
+      "sha256": "5f12830aa51d18d503b3690791830f576698266bb533f427fa9cc45512aaeed8"
+    },
+    "test_minus_lightgbm_rmse_storm.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_minus_lightgbm_rmse_storm.pdf",
+      "sha256": "5a66f4e7d070534f8be3c966ddd7a367a27af374e440f7fca28dadc6f231cab2"
+    },
+    "test_minus_lightgbm_rmse_storm.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_minus_lightgbm_rmse_storm.png",
+      "sha256": "432f074d918e5bfeb434cf81a154f18fad485c8fc71879277ab7a436ffb72c45"
+    },
+    "test_murphy_kp.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_murphy_kp.pdf",
+      "sha256": "333ad829afddbff1cbaba7859cf2cf38fe0b1041724ba66a15777616ec4efa9d"
+    },
+    "test_murphy_kp.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_murphy_kp.png",
+      "sha256": "c186b8cc0687d52f2303b4f1070c1eef8296e7584057dd8d332f8daa0422ba7f"
+    },
+    "test_murphy_kp_minus_lightgbm.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_murphy_kp_minus_lightgbm.pdf",
+      "sha256": "4993c79e2dd23f483e671d25df3f64a997fe461f4e147d6a6c9be3882704b407"
+    },
+    "test_murphy_kp_minus_lightgbm.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_murphy_kp_minus_lightgbm.png",
+      "sha256": "7841035c186052b2bf9e66d4f3db5be5da75a2c29a137af0b828ac9b68579bef"
+    },
+    "test_murphy_storm_probability.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_murphy_storm_probability.pdf",
+      "sha256": "67e232a5da7463b7dfd97d48b6d7e6074bdef989d1a1217da8c6cf37023dbada"
+    },
+    "test_murphy_storm_probability.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_murphy_storm_probability.png",
+      "sha256": "f1cceaea5c19e9dd238d18c97b6bd37bc2d89e072b074558da6bf20841701efb"
+    },
+    "test_murphy_storm_probability_minus_lightgbm.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_murphy_storm_probability_minus_lightgbm.pdf",
+      "sha256": "459d1b4330d6f8fbb20deb0095f77aa8d7f12199688ff4d2f0f86a8da37d2fc7"
+    },
+    "test_murphy_storm_probability_minus_lightgbm.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_murphy_storm_probability_minus_lightgbm.png",
+      "sha256": "3d3a0208c1c7b29f154702f4f04554d6af51d28d4bf4b20debec96acf6510285"
+    },
+    "test_performance_diagram.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_performance_diagram.pdf",
+      "sha256": "7dfc82c6d46e73e68cf656ee897096bb4416937f533e62441556f74f61c61f7d"
+    },
+    "test_performance_diagram.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_performance_diagram.png",
+      "sha256": "acbbb4af239dc7d256d0db00610bc7018e86a58e5e00ff4927cee08376bc5cbc"
+    },
+    "test_primary_H1.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_primary_H1.pdf",
+      "sha256": "3a247dcfe17cac4460018124d40443b62acc4bc874f74bb794466f3dddcf505c"
+    },
+    "test_primary_H1.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_primary_H1.png",
+      "sha256": "6713d31f9713342cc0f0dd1231e4e6cf69b151236f1acd4871253971c9cf635c"
+    },
+    "test_primary_H2.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_primary_H2.pdf",
+      "sha256": "00b5708dcb52494df3954a8d1771faa4a35c88850a091ae7e04f890a9f0e59e4"
+    },
+    "test_primary_H2.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_primary_H2.png",
+      "sha256": "0bd4353f6ebdfdee5b002ad35a18d83bd894b0a41105c46bdeb41420ab4ddfbd"
+    },
+    "test_primary_H3.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_primary_H3.pdf",
+      "sha256": "f8ca9d282275775b28f6f57e772e73cbc00f6690b57c4490e5c625558a25d1e4"
+    },
+    "test_primary_H3.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_primary_H3.png",
+      "sha256": "4f4cf523a219755692ed8ca932327c6af3b6ee7afb279708553450b0d5a69b13"
+    },
+    "test_primary_H4.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_primary_H4.pdf",
+      "sha256": "eaef08addb3a4492f7c4a9821c5a58c62f607c40a605cfa80a0d2a44202d504b"
+    },
+    "test_primary_H4.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_primary_H4.png",
+      "sha256": "3e2bdf3f33b3ff8deda58b2734f327f6e4123bdd2e9b98ff52bb4c8764e0400b"
+    },
+    "test_rank_probabilities_brier.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_rank_probabilities_brier.pdf",
+      "sha256": "950af7cbe0f6745fa3f15c17262722538e0c03506f3fb896dab04e309847f400"
+    },
+    "test_rank_probabilities_brier.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_rank_probabilities_brier.png",
+      "sha256": "79cb0685d7fcd4e9a9d490a43f2b2f70624b4a839db8790b22654cb1f5f6f467"
+    },
+    "test_rank_probabilities_hss.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_rank_probabilities_hss.pdf",
+      "sha256": "d6e67dca4ee1b3d71950f7727638f2eb79558217a66f07eff5d374efded4463a"
+    },
+    "test_rank_probabilities_hss.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_rank_probabilities_hss.png",
+      "sha256": "c3d1d1082ec7ab9b1bc5664772560bfeded0e62ea55fe4454a03b661d42d8631"
+    },
+    "test_rank_probabilities_rmse.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_rank_probabilities_rmse.pdf",
+      "sha256": "161588b324ef48d568e50a884536cc4ff9e97c1969538a7ba97567ff3571bc96"
+    },
+    "test_rank_probabilities_rmse.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_rank_probabilities_rmse.png",
+      "sha256": "20d6b479fc28c550b649a4fe4561ff801884bf46a2743c66cd6bf6d692789a05"
+    },
+    "test_rank_probabilities_rmse_storm.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_rank_probabilities_rmse_storm.pdf",
+      "sha256": "55fb24f9d088b8403f4228d1a9bebc301533f454e2292b7ec8d0c8aa3a96fe4b"
+    },
+    "test_rank_probabilities_rmse_storm.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_rank_probabilities_rmse_storm.png",
+      "sha256": "b314470c186a0c992ee86b3d1fc8e42eb9e97b06292ad23a363cccee5be41604"
+    },
+    "test_rmse_all_forecasts.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_rmse_all_forecasts.pdf",
+      "sha256": "9659a10dadefd28b605239e38d307cec0b8f40f8c42daa319d2b3854ffa2a7d9"
+    },
+    "test_rmse_all_forecasts.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_rmse_all_forecasts.png",
+      "sha256": "6f1833a67c4f81880594867eb7f67432ae495752153f25dd8846b134142e53ab"
+    },
+    "test_rmse_storm_targets.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_rmse_storm_targets.pdf",
+      "sha256": "0966a9fc19971a1b691080c08021adcd44377bcf8c24e9b4ea834084a90ff33b"
+    },
+    "test_rmse_storm_targets.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_rmse_storm_targets.png",
+      "sha256": "d56e1ad8afad86f2d55a33e5683f277a218588e1f0930c9b084d338189276336"
+    },
+    "test_skill_profile_clustered.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/test_skill_profile_clustered.pdf",
+      "sha256": "27e6f3aa7edbf6bd23d6b15bbb1ef302f1832796ff41c2897ee8fcc56f99d290"
+    },
+    "test_skill_profile_clustered.png": {
+      "path": "Nooshin/results/notebook_07/figures/test_skill_profile_clustered.png",
+      "sha256": "7b85ff890fa28fa2ae1c79aee8d3a92a5bbf303c1375281b1b7c48e7101d5bc3"
+    },
+    "years_brier_skill.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/years_brier_skill.pdf",
+      "sha256": "e802f7453e2bf3a0c1bb5c595c6f457812aee17142aeebf43fa4b2e863ad4932"
+    },
+    "years_brier_skill.png": {
+      "path": "Nooshin/results/notebook_07/figures/years_brier_skill.png",
+      "sha256": "9d39cb3622b796cd10ce010ff40ca9cb240cc7a1f80cf05cd9802611114d8088"
+    },
+    "years_hss.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/years_hss.pdf",
+      "sha256": "894b99e1b5bea720175ad70dbd6d5c11cb2bf8e8ade9d985a8eae481e63532cb"
+    },
+    "years_hss.png": {
+      "path": "Nooshin/results/notebook_07/figures/years_hss.png",
+      "sha256": "ec7a690456c8af420a1b043427f81fb0133e38233330cbb84fe256d633d9b2cc"
+    },
+    "years_rmse_skill.pdf": {
+      "path": "Nooshin/results/notebook_07/figures/years_rmse_skill.pdf",
+      "sha256": "ef3957cc86c5197ce62105cb2fd585925a25322d756521509f309b42be4d3225"
+    },
+    "years_rmse_skill.png": {
+      "path": "Nooshin/results/notebook_07/figures/years_rmse_skill.png",
+      "sha256": "1847591888254ac66ec8404bd1683929647e07d1d728b2199b6a213f5f9fc4a4"
+    }
+  },
+  "key_results": {
+    "test_2021_2025": {
+      "best_rmse": {
+        "forecast": "GRU, seed ensemble",
+        "rmse": 0.7706587828853388
+      },
+      "lightgbm_rmse": 0.7870020015272164,
+      "persistence_rmse": 1.1325599517753262,
+      "primary_hypotheses": {
+        "H1": {
+          "difference": -0.01010464727787086,
+          "ci95": [
+            -0.014305432131035672,
+            -0.005693468794732595
+          ],
+          "result": "forecast significantly better"
+        },
+        "H2": {
+          "difference": 0.011435861820271453,
+          "ci95": [
+            -0.005533771290781944,
+            0.031030467023997487
+          ],
+          "result": "no significant difference"
+        },
+        "H3": {
+          "difference": -0.3556625975259914,
+          "ci95": [
+            -0.372657742380052,
+            -0.3412630855206878
+          ],
+          "result": "forecast significantly better"
+        },
+        "H4": {
+          "difference": 0.013849163333021441,
+          "ci95": [
+            0.010002802108327468,
+            0.01805912548168718
+          ],
+          "result": "forecast significantly worse"
+        }
+      },
+      "storm_events": 293,
+      "events_detected_gru_ensemble": 0.5938566552901023,
+      "false_alarm_episodes_gru_ensemble": 68.0
+    },
+    "holdout_2026_rmse_gru_ensemble": 0.7533893354526536,
+    "hp30_minus_kp_onset_detection": {
+      "Kp warning": 0.3447098976109215,
+      "Hp30 warning": 0.3720136518771331,
+      "difference (Hp30 - Kp)": 0.027303754266211566,
+      "95% interval low": -0.0034129692832764458,
+      "95% interval high": 0.05802047781569969,
+      "events only Hp30": 15.0,
+      "events only Kp": 7.0,
+      "McNemar exact p": 0.13380050659179688
+    },
+    "nowcast_input_change_lightgbm_rmse": {
+      "definitive": 0.7870020015272164,
+      "nowcast": 0.7873738137259927,
+      "change": 0.0003718121987762446,
+      "95% low": -0.0005173256792006309,
+      "95% high": 0.0012671762568879944
+    },
+    "swpc_common_blocks_test": 8037,
+    "gru_ensemble_minus_swpc": {
+      "RMSE": {
+        "minus SWPC": -0.6958934187045701,
+        "95% low": -0.7518500249252912,
+        "95% high": -0.6380294650477162
+      },
+      "HSS": {
+        "minus SWPC": 0.3268387013334326,
+        "95% low": 0.272569037729127,
+        "95% high": 0.3839622473038423
+      },
+      "onset POD": {
+        "minus SWPC": 0.19170984455958548,
+        "95% low": 0.11111111111111113,
+        "95% high": 0.2722778087667922
+      }
+    }
+  },
+  "checks_passed": [
+    "handoffs of Notebooks 03-06 and their forecast tables match their checksums",
+    "evaluation protocol written before any test score and unchanged at the end",
+    "all test labels identical to the GFZ definitive Kp",
+    "bootstrap pieces reproduce the score tables exactly",
+    "saved LightGBM models reproduce all 92,987 stored Notebook 04 forecasts exactly",
+    "GFZ nowcast and NOAA SWPC archives parsed with explicit format checks",
+    "SWPC forecasts used only after their later issue time (file name or Issued line)"
+  ],
+  "not_recomputed": "sequence and foundation models under nowcast input (protocol)",
+  "next": "Streamlit app: live forecast with the GRU seed ensemble and LightGBM, and the paper figures"
+}

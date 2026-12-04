@@ -1,0 +1,50 @@
+{
+ "design": {
+  "repo": "amazon/chronos-2",
+  "commit": "29ec3766d36d6f73f0696f85560a422f50e8498c",
+  "context_blocks": 512,
+  "prediction_steps": 2,
+  "covariates": [
+   "newell_max_3h",
+   "newell_mean_3h",
+   "kan_lee_max_3h",
+   "akasofu_max_30min",
+   "vbs_max_30min",
+   "bz_gsm_min_30min",
+   "bz_gsm_mean_3h",
+   "speed_mean_30min",
+   "pressure_max_30min",
+   "b_mag_max_30min",
+   "ut_sin",
+   "ut_cos"
+  ],
+  "quantile_levels": [
+   0.01,
+   0.05,
+   0.1,
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.45,
+   0.5,
+   0.55,
+   0.6,
+   0.65,
+   0.7,
+   0.75,
+   0.8,
+   0.85,
+   0.9,
+   0.95,
+   0.99
+  ],
+  "rows": 92987,
+  "variant": "zero-shot",
+  "with_covariates": true
+ },
+ "minutes": 38.192033243179324,
+ "sha256": "1d4f72cb67bc5d012f8bd9cc3c6a74249514e146510ab2c9cb4dac353d7c4431"
+}

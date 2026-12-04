@@ -1,0 +1,5 @@
+period,blocks,identical to GFZ,"differ, GFZ definitive (label replaced)","differ, GFZ preliminary (label kept)",preliminary at GFZ,storm targets before,storm targets after,onsets before,onsets after
+training,61358,61302,56,0,0,2713,2712,1264,1263
+validation,14614,14614,0,0,0,345,345,186,186
+test_2021_2025,14606,14606,0,0,0,622,622,293,293
+holdout_2026,2409,2409,0,0,0,117,117,55,55

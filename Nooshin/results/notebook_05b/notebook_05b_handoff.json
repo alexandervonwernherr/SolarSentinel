@@ -1,0 +1,1514 @@
+{
+  "source_notebook": "05b_multitask_gru",
+  "created_utc": "2026-12-02T13:31:07+00:00",
+  "software": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "deterministic": "cudnn.deterministic, use_deterministic_algorithms(warn_only)"
+  },
+  "inputs": {
+    "notebook_03_handoff": {
+      "path": "Nooshin/results/notebook_03/notebook_03_handoff.json",
+      "sha256": "bb63aa2945a6a347418f9a74d980b95e907605adfc768160ebefee06b3e0b4ab"
+    },
+    "notebook_03b_handoff": {
+      "path": "Nooshin/results/notebook_03b/notebook_03b_handoff.json",
+      "sha256": "2a99f96af8cbb674ec0804a498f6ce57217ada41f14a775e67344b499aaa8ed9"
+    },
+    "notebook_04_handoff": {
+      "path": "Nooshin/results/notebook_04/notebook_04_handoff.json",
+      "sha256": "1633d57aa829829699d97c0bc2cd9933f8d0fb467e32b06c9516dd1eaae1d788"
+    },
+    "notebook_05_handoff": {
+      "path": "Nooshin/results/notebook_05/notebook_05_handoff.json",
+      "sha256": "3affda9bc5a55cb1a0fd057a52a55cd0c7f5bf902e463b8582db47d286bbcab3"
+    }
+  },
+  "line_endings": {
+    "note": "text outputs of Notebooks 04 and 05 were converted from CRLF to LF by git; accepted when their checksum matches after restoring CRLF",
+    "files": [
+      "Nooshin/results/notebook_04/notebook_04_handoff.json",
+      "Nooshin/results/notebook_05/tables/cv_folds.csv",
+      "Nooshin/results/notebook_05/tables/gru_folds.csv"
+    ]
+  },
+  "design": {
+    "question": "does learning Hp30, Hp60, SYM-H and AE together with Kp improve the Kp forecast?",
+    "inputs": "identical to Notebook 05 (180 min x 15 channels + 5 static inputs)",
+    "policy": "hybrid",
+    "gru_config": {
+      "hidden": 64,
+      "layers": 2,
+      "dropout": 0.1
+    },
+    "training": {
+      "batch_size": 512,
+      "max_epochs": 60,
+      "patience": 8,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "gradient_clip_norm": 1.0
+    },
+    "folds_by_target_year": [
+      [
+        1995,
+        1997
+      ],
+      [
+        1998,
+        2000
+      ],
+      [
+        2001,
+        2003
+      ],
+      [
+        2004,
+        2006
+      ],
+      [
+        2007,
+        2009
+      ],
+      [
+        2010,
+        2012
+      ],
+      [
+        2013,
+        2015
+      ]
+    ],
+    "purge_days": 3,
+    "seed_bases": [
+      43,
+      143,
+      243
+    ],
+    "seed_per_fold": "seed base + fold index (0-6)",
+    "auxiliary_targets": {
+      "hp30_max": {
+        "label": "Hp30 block maximum",
+        "unit": "Hp units",
+        "transform": "none"
+      },
+      "hp60_max": {
+        "label": "Hp60 block maximum",
+        "unit": "Hp units",
+        "transform": "none"
+      },
+      "sym_h_min": {
+        "label": "SYM-H block minimum",
+        "unit": "nT",
+        "transform": "asinh(x / 20 nT)"
+      },
+      "ae_max": {
+        "label": "AE block maximum",
+        "unit": "nT",
+        "transform": "ln(1 + x)"
+      }
+    },
+    "symh_scale_nT": 20.0,
+    "loss": "Kp losses of Notebook 05 + squared error of each standardized auxiliary target, learned uncertainty weights (Kendall et al., 2018)",
+    "early_stopping": "held-out RMSE of Kp for both models",
+    "decision_rule": "multi-task replaces single-target only if its seed-averaged out-of-fold RMSE of Kp is lower and the 95% paired block-bootstrap interval lies entirely below zero",
+    "bootstrap": {
+      "block_forecasts": 216,
+      "samples": 2000,
+      "seed": 43
+    },
+    "parameters": {
+      "single-target": 45317,
+      "multi-task": 45577
+    }
+  },
+  "reproducibility": {
+    "single_target_seed43_equals_notebook_05": true,
+    "max_abs_difference_oof_kp": 0.0,
+    "max_abs_difference_final_forecasts": {
+      "kp": 0.0,
+      "q10": 0.0,
+      "q50": 0.0,
+      "q90": 0.0,
+      "storm_probability": 0.0
+    }
+  },
+  "decision": {
+    "adopt_multitask_for_kp": false,
+    "oof_rmse_difference": -0.0007011090700966838,
+    "oof_rmse_difference_ci95": [
+      -0.0016118313342625811,
+      0.00021933847410481313
+    ],
+    "kp_model_for_final_comparison": "single-target GRU",
+    "auxiliary_forecasts_from": "multi-task GRU"
+  },
+  "training_oof": {
+    "scores_by_seed": [
+      {
+        "model": "single-target",
+        "seed_base": 43,
+        "RMSE of Kp": 0.7470870231572204,
+        "MAE of Kp": 0.5621131532346648,
+        "Brier score": 0.02597100602150498,
+        "RMSE Hp30 block maximum (Hp units)": null,
+        "RMSE Hp60 block maximum (Hp units)": null,
+        "RMSE SYM-H block minimum (nT)": null,
+        "RMSE AE block maximum (nT)": null
+      },
+      {
+        "model": "single-target",
+        "seed_base": 143,
+        "RMSE of Kp": 0.7475235469344258,
+        "MAE of Kp": 0.5617463025181719,
+        "Brier score": 0.026224514424854108,
+        "RMSE Hp30 block maximum (Hp units)": null,
+        "RMSE Hp60 block maximum (Hp units)": null,
+        "RMSE SYM-H block minimum (nT)": null,
+        "RMSE AE block maximum (nT)": null
+      },
+      {
+        "model": "single-target",
+        "seed_base": 243,
+        "RMSE of Kp": 0.7472652957025973,
+        "MAE of Kp": 0.5629711590371917,
+        "Brier score": 0.025836661999293235,
+        "RMSE Hp30 block maximum (Hp units)": null,
+        "RMSE Hp60 block maximum (Hp units)": null,
+        "RMSE SYM-H block minimum (nT)": null,
+        "RMSE AE block maximum (nT)": null
+      },
+      {
+        "model": "multi-task",
+        "seed_base": 43,
+        "RMSE of Kp": 0.7461921590619525,
+        "MAE of Kp": 0.5617650166368107,
+        "Brier score": 0.026064160718327845,
+        "RMSE Hp30 block maximum (Hp units)": 0.8185074146338958,
+        "RMSE Hp60 block maximum (Hp units)": 0.7985458553333612,
+        "RMSE SYM-H block minimum (nT)": 12.603864025267217,
+        "RMSE AE block maximum (nT)": 225.41705862719064
+      },
+      {
+        "model": "multi-task",
+        "seed_base": 143,
+        "RMSE of Kp": 0.747017243960456,
+        "MAE of Kp": 0.5618738932351393,
+        "Brier score": 0.026204645113798875,
+        "RMSE Hp30 block maximum (Hp units)": 0.8199535780825901,
+        "RMSE Hp60 block maximum (Hp units)": 0.7997757640362402,
+        "RMSE SYM-H block minimum (nT)": 12.750800592978267,
+        "RMSE AE block maximum (nT)": 226.0688447714661
+      },
+      {
+        "model": "multi-task",
+        "seed_base": 243,
+        "RMSE of Kp": 0.7465631355615497,
+        "MAE of Kp": 0.5614851720524509,
+        "Brier score": 0.026089530277598062,
+        "RMSE Hp30 block maximum (Hp units)": 0.8183777395518415,
+        "RMSE Hp60 block maximum (Hp units)": 0.7987814693362257,
+        "RMSE SYM-H block minimum (nT)": 12.663098638250053,
+        "RMSE AE block maximum (nT)": 226.64256208330625
+      }
+    ],
+    "differences": [
+      {
+        "metric": "RMSE of Kp, all forecasts",
+        "unit": "Kp units",
+        "single-target (mean of 3 seeds)": 0.7472919552647838,
+        "multi-task (mean of 3 seeds)": 0.7465908461946871,
+        "difference": -0.0007011090700966838,
+        "relative difference %": -0.09381996757188427,
+        "ci95_low": -0.0016118313342625811,
+        "ci95_high": 0.00021933847410481313,
+        "share of resamples with multi-task better": 0.928,
+        "ci_excludes_zero": false
+      },
+      {
+        "metric": "MAE of Kp, all forecasts",
+        "unit": "Kp units",
+        "single-target (mean of 3 seeds)": 0.5622768715966762,
+        "multi-task (mean of 3 seeds)": 0.5617080273081335,
+        "difference": -0.000568844288542647,
+        "relative difference %": -0.1011680041057561,
+        "ci95_low": -0.001334258320745177,
+        "ci95_high": 0.00023095492451122578,
+        "share of resamples with multi-task better": 0.9165,
+        "ci_excludes_zero": false
+      },
+      {
+        "metric": "RMSE of Kp, storm targets (Kp >= 5-)",
+        "unit": "Kp units",
+        "single-target (mean of 3 seeds)": 1.5425506818089423,
+        "multi-task (mean of 3 seeds)": 1.5442867098445905,
+        "difference": 0.0017360280356482072,
+        "relative difference %": 0.11254269024161268,
+        "ci95_low": -0.0044253586673276115,
+        "ci95_high": 0.008356690733234135,
+        "share of resamples with multi-task better": 0.295,
+        "ci_excludes_zero": false
+      },
+      {
+        "metric": "RMSE of Kp, non-storm targets",
+        "unit": "Kp units",
+        "single-target (mean of 3 seeds)": 0.6886211069967839,
+        "multi-task (mean of 3 seeds)": 0.6876469312751022,
+        "difference": -0.0009741757216816804,
+        "relative difference %": -0.14146759542853493,
+        "ci95_low": -0.0018761850300524434,
+        "ci95_high": -6.083479167713087e-05,
+        "share of resamples with multi-task better": 0.9805,
+        "ci_excludes_zero": true
+      },
+      {
+        "metric": "Brier score of the storm probability",
+        "unit": "probability squared",
+        "single-target (mean of 3 seeds)": 0.026010727481884335,
+        "multi-task (mean of 3 seeds)": 0.026119445369908633,
+        "difference": 0.00010871788802429769,
+        "relative difference %": 0.4179732692982885,
+        "ci95_low": -2.123760869970634e-05,
+        "ci95_high": 0.0002400627168760092,
+        "share of resamples with multi-task better": 0.05,
+        "ci_excludes_zero": false
+      }
+    ]
+  },
+  "validation_2016_2020": {
+    "scores_by_seed": [
+      {
+        "model": "single-target",
+        "seed_base": 43,
+        "primary warning": "Upper 90% quantile of Kp >= 5.05",
+        "kept interval": "Conformalized 80%, global",
+        "RMSE of Kp": 0.68567615442517,
+        "MAE of Kp": 0.5242036566336079,
+        "bias of Kp": -0.0017483825455681641,
+        "RMSE of Kp, storm targets": 1.4586314052076934,
+        "Brier score": 0.015129420013961703,
+        "log loss": 0.0541928702046254,
+        "AUC": 0.9668589350989935,
+        "ECE": 0.003825692465597029,
+        "HSS, primary warning": 0.5231249401179372,
+        "POD": 0.5478260869565217,
+        "FAR": 0.47790055248618785,
+        "frequency bias": 1.0492753623188407,
+        "onset POD": 0.2956989247311828,
+        "interval coverage": 0.7880799233611605,
+        "interval width": 1.607382708648838,
+        "mean interval score": 2.2775861812903058
+      },
+      {
+        "model": "single-target",
+        "seed_base": 143,
+        "primary warning": "Upper 90% quantile of Kp >= 5.15",
+        "kept interval": "Conformalized 80%, Mondrian",
+        "RMSE of Kp": 0.6858041704232127,
+        "MAE of Kp": 0.5321960054226836,
+        "bias of Kp": 0.05041714616663335,
+        "RMSE of Kp, storm targets": 1.3750707769435897,
+        "Brier score": 0.014694349953251688,
+        "log loss": 0.05298118908973541,
+        "AUC": 0.9670643058175166,
+        "ECE": 0.001888589941391551,
+        "HSS, primary warning": 0.5148388442300692,
+        "POD": 0.5130434782608696,
+        "FAR": 0.4603658536585366,
+        "frequency bias": 0.9507246376811594,
+        "onset POD": 0.27419354838709675,
+        "interval coverage": 0.7873956480087587,
+        "interval width": 1.65818269522658,
+        "mean interval score": 2.2895138870944596
+      },
+      {
+        "model": "single-target",
+        "seed_base": 243,
+        "primary warning": "Upper 90% quantile of Kp >= 5.25",
+        "kept interval": "Conformalized 80%, Mondrian",
+        "RMSE of Kp": 0.6903275383517672,
+        "MAE of Kp": 0.533096746801188,
+        "bias of Kp": 0.08685871819040591,
+        "RMSE of Kp, storm targets": 1.3491875722459898,
+        "Brier score": 0.014876917198550197,
+        "log loss": 0.053638504815206066,
+        "AUC": 0.9667758523849715,
+        "ECE": 0.002954725356528254,
+        "HSS, primary warning": 0.5187040553923105,
+        "POD": 0.5159420289855072,
+        "FAR": 0.45565749235474007,
+        "frequency bias": 0.9478260869565217,
+        "onset POD": 0.26344086021505375,
+        "interval coverage": 0.8049130970302449,
+        "interval width": 1.6546647043500273,
+        "mean interval score": 2.2850304152956737
+      },
+      {
+        "model": "multi-task",
+        "seed_base": 43,
+        "primary warning": "Upper 90% quantile of Kp >= 5.05",
+        "kept interval": "Conformalized 80%, global",
+        "RMSE of Kp": 0.6871851353015543,
+        "MAE of Kp": 0.5319626337671567,
+        "bias of Kp": 0.08011918349477813,
+        "RMSE of Kp, storm targets": 1.3497469694377282,
+        "Brier score": 0.01484686140118376,
+        "log loss": 0.053595825352110674,
+        "AUC": 0.9669812231034948,
+        "ECE": 0.0024596014255314352,
+        "HSS, primary warning": 0.5211493884097176,
+        "POD": 0.5884057971014492,
+        "FAR": 0.5120192307692307,
+        "frequency bias": 1.2057971014492754,
+        "onset POD": 0.3225806451612903,
+        "interval coverage": 0.7982756261119475,
+        "interval width": 1.6590584554150343,
+        "mean interval score": 2.284304930634141
+      },
+      {
+        "model": "multi-task",
+        "seed_base": 143,
+        "primary warning": "Upper 90% quantile of Kp >= 5.15",
+        "kept interval": "Conformalized 80%, global",
+        "RMSE of Kp": 0.6878765687712795,
+        "MAE of Kp": 0.5279610861733656,
+        "bias of Kp": 0.04988441852345681,
+        "RMSE of Kp, storm targets": 1.3633040342106337,
+        "Brier score": 0.01499464073989298,
+        "log loss": 0.053745235954776725,
+        "AUC": 0.9672942560186722,
+        "ECE": 0.0031655872742982647,
+        "HSS, primary warning": 0.5228647193028246,
+        "POD": 0.5768115942028985,
+        "FAR": 0.5012531328320802,
+        "frequency bias": 1.1565217391304348,
+        "onset POD": 0.3279569892473118,
+        "interval coverage": 0.7993704666757904,
+        "interval width": 1.6376509081490211,
+        "mean interval score": 2.285699618830145
+      },
+      {
+        "model": "multi-task",
+        "seed_base": 243,
+        "primary warning": "Upper 90% quantile of Kp >= 5.1",
+        "kept interval": "Conformalized 80%, global",
+        "RMSE of Kp": 0.6892051950847015,
+        "MAE of Kp": 0.5373124349018576,
+        "bias of Kp": 0.09583221552545564,
+        "RMSE of Kp, storm targets": 1.4170786714229748,
+        "Brier score": 0.014867093725258507,
+        "log loss": 0.05440721892923361,
+        "AUC": 0.9657471705663743,
+        "ECE": 0.004236083551174821,
+        "HSS, primary warning": 0.508525722688171,
+        "POD": 0.4985507246376812,
+        "FAR": 0.45741324921135645,
+        "frequency bias": 0.9188405797101449,
+        "onset POD": 0.1989247311827957,
+        "interval coverage": 0.7914328725879294,
+        "interval width": 1.666272765015045,
+        "mean interval score": 2.29229311944808
+      }
+    ],
+    "summary": [
+      {
+        "forecast": "single-target GRU (mean of 3 seeds)",
+        "RMSE of Kp": 0.6872692877333834,
+        "MAE of Kp": 0.5298321362858265,
+        "bias of Kp": 0.04517582727049036,
+        "RMSE of Kp, storm targets": 1.394296584799091,
+        "Brier score": 0.01490022905525453,
+        "log loss": 0.05360418803652229,
+        "AUC": 0.9668996977671606,
+        "ECE": 0.0028896692545056116,
+        "HSS, primary warning": 0.5188892799134389,
+        "POD": 0.5256038647342995,
+        "FAR": 0.4646412994998215,
+        "frequency bias": 0.982608695652174,
+        "onset POD": 0.27777777777777773,
+        "interval coverage": 0.7934628894667214,
+        "interval width": 1.6400767027418148,
+        "mean interval score": 2.284043494560146
+      },
+      {
+        "forecast": "multi-task GRU (mean of 3 seeds)",
+        "RMSE of Kp": 0.688088966385845,
+        "MAE of Kp": 0.5324120516141266,
+        "bias of Kp": 0.07527860584789686,
+        "RMSE of Kp, storm targets": 1.3767098916904457,
+        "Brier score": 0.014902865288778414,
+        "log loss": 0.05391609341204034,
+        "AUC": 0.966674216562847,
+        "ECE": 0.00328709075033484,
+        "HSS, primary warning": 0.5175132768002377,
+        "POD": 0.5545893719806764,
+        "FAR": 0.4902285376042224,
+        "frequency bias": 1.093719806763285,
+        "onset POD": 0.28315412186379924,
+        "interval coverage": 0.7963596551252223,
+        "interval width": 1.6543273761930335,
+        "mean interval score": 2.287432556304122
+      },
+      {
+        "forecast": "LightGBM",
+        "RMSE of Kp": 0.6978324324997079,
+        "MAE of Kp": 0.5420642777580651,
+        "bias of Kp": 0.08941292980504748,
+        "RMSE of Kp, storm targets": 1.3713760230848424,
+        "Brier score": 0.014909647763744696,
+        "log loss": 0.054348004990026656,
+        "AUC": 0.9647150354320352,
+        "ECE": 0.0025260454301287687,
+        "HSS, primary warning": 0.4973018637905204,
+        "POD": 0.5333333333333333,
+        "FAR": 0.5119363395225465,
+        "frequency bias": 1.0927536231884059,
+        "onset POD": 0.3064516129032258,
+        "interval coverage": 0.7938962638565759,
+        "interval width": 1.7060117923244718,
+        "mean interval score": 2.3330046027356923
+      },
+      {
+        "forecast": "Persistence",
+        "RMSE of Kp": 1.0202435273638466,
+        "MAE of Kp": null,
+        "bias of Kp": null,
+        "RMSE of Kp, storm targets": null,
+        "Brier score": null,
+        "log loss": null,
+        "AUC": null,
+        "ECE": null,
+        "HSS, primary warning": 0.3191402647380482,
+        "POD": null,
+        "FAR": null,
+        "frequency bias": null,
+        "onset POD": null,
+        "interval coverage": null,
+        "interval width": null,
+        "mean interval score": null
+      }
+    ],
+    "differences": [
+      {
+        "metric": "RMSE of Kp, all forecasts",
+        "better is": "lower",
+        "single-target": 0.6872692877333894,
+        "multi-task": 0.6880889663858513,
+        "difference": 0.0008196786524619082,
+        "ci95_low": -0.0006268336631429366,
+        "ci95_high": 0.002384328463391993,
+        "share of resamples with multi-task better": 0.1315,
+        "ci_excludes_zero": false
+      },
+      {
+        "metric": "RMSE of Kp, storm targets",
+        "better is": "lower",
+        "single-target": 1.3942965847990905,
+        "multi-task": 1.376709891690445,
+        "difference": -0.017586693108645468,
+        "ci95_low": -0.029387961511727834,
+        "ci95_high": -0.007309474532776785,
+        "share of resamples with multi-task better": 0.9995,
+        "ci_excludes_zero": true
+      },
+      {
+        "metric": "MAE of Kp",
+        "better is": "lower",
+        "single-target": 0.5298321362858265,
+        "multi-task": 0.5324120516141266,
+        "difference": 0.002579915328300153,
+        "ci95_low": 0.001260634222128776,
+        "ci95_high": 0.004031955292897357,
+        "share of resamples with multi-task better": 0.0005,
+        "ci_excludes_zero": true
+      },
+      {
+        "metric": "Mean interval score (80%)",
+        "better is": "lower",
+        "single-target": 2.284043494560146,
+        "multi-task": 2.2874325563041222,
+        "difference": 0.0033890617439760184,
+        "ci95_low": -0.003820607976378698,
+        "ci95_high": 0.009937121211675998,
+        "share of resamples with multi-task better": 0.1575,
+        "ci_excludes_zero": false
+      },
+      {
+        "metric": "Brier score",
+        "better is": "lower",
+        "single-target": 0.014900229055254522,
+        "multi-task": 0.01490286528877846,
+        "difference": 2.636233523938339e-06,
+        "ci95_low": -0.00015299364077325513,
+        "ci95_high": 0.00015609387472875088,
+        "share of resamples with multi-task better": 0.4545,
+        "ci_excludes_zero": false
+      },
+      {
+        "metric": "HSS, primary warning",
+        "better is": "higher",
+        "single-target": 0.5188892799134389,
+        "multi-task": 0.5175132768002377,
+        "difference": -0.0013760031132011852,
+        "ci95_low": -0.016645855838718145,
+        "ci95_high": 0.016404507031088072,
+        "share of resamples with multi-task better": 0.4575,
+        "ci_excludes_zero": false
+      },
+      {
+        "metric": "POD, primary warning",
+        "better is": "higher",
+        "single-target": 0.5256038647342995,
+        "multi-task": 0.5545893719806764,
+        "difference": 0.02898550724637683,
+        "ci95_low": 0.007070681077371885,
+        "ci95_high": 0.0530334491090306,
+        "share of resamples with multi-task better": 0.996,
+        "ci_excludes_zero": true
+      },
+      {
+        "metric": "Onset POD, primary warning",
+        "better is": "higher",
+        "single-target": 0.27777777777777773,
+        "multi-task": 0.2831541218637993,
+        "difference": 0.005376344086021556,
+        "ci95_low": -0.022099682414402223,
+        "ci95_high": 0.03532443177172751,
+        "share of resamples with multi-task better": 0.6045,
+        "ci_excludes_zero": false
+      }
+    ],
+    "auxiliary_summary": [
+      {
+        "index": "Hp30 block maximum",
+        "forecasts": 14612.0,
+        "RMSE": 0.766207383878858,
+        "MAE": 0.5978245732555838,
+        "bias": 0.05218315370237972,
+        "Pearson r": 0.811482789855945,
+        "RMSE, Kp storm targets": 1.3728653257096675,
+        "persistence RMSE": 1.1302021172160535,
+        "persistence RMSE, Kp storm targets": 1.8474591838648322,
+        "MSE skill vs persistence": 0.5403980729215744,
+        "MSE skill, 95% low": 0.5296613664448301,
+        "MSE skill, 95% high": 0.5526183342029379
+      },
+      {
+        "index": "Hp60 block maximum",
+        "forecasts": 14612.0,
+        "RMSE": 0.7442781554647856,
+        "MAE": 0.5810922553539059,
+        "bias": 0.04966426752270414,
+        "Pearson r": 0.8175401312273035,
+        "RMSE, Kp storm targets": 1.3763318978261208,
+        "persistence RMSE": 1.1053583455131735,
+        "persistence RMSE, Kp storm targets": 1.8668656833449917,
+        "MSE skill vs persistence": 0.5466152729360297,
+        "MSE skill, 95% low": 0.5363353899182366,
+        "MSE skill, 95% high": 0.5578314192915156
+      },
+      {
+        "index": "SYM-H block minimum",
+        "forecasts": 14612.0,
+        "RMSE": 8.141392740109245,
+        "MAE": 5.844349093156542,
+        "bias": -0.44574641682609345,
+        "Pearson r": 0.8185103881486687,
+        "RMSE, Kp storm targets": 21.28044534080004,
+        "persistence RMSE": 9.551329482376776,
+        "persistence RMSE, Kp storm targets": 31.828528595556218,
+        "MSE skill vs persistence": 0.27343609582809897,
+        "MSE skill, 95% low": 0.22031978349725073,
+        "MSE skill, 95% high": 0.3268215476826064
+      },
+      {
+        "index": "AE block maximum",
+        "forecasts": 14612.0,
+        "RMSE": 199.63167458668656,
+        "MAE": 129.96606930114868,
+        "bias": -50.20497075086613,
+        "Pearson r": 0.7838030426350983,
+        "RMSE, Kp storm targets": 542.720607424695,
+        "persistence RMSE": 291.11544931804156,
+        "persistence RMSE, Kp storm targets": 660.6545160179288,
+        "MSE skill vs persistence": 0.529739996084236,
+        "MSE skill, 95% low": 0.5151052377243875,
+        "MSE skill, 95% high": 0.5448987568912518
+      }
+    ],
+    "auxiliary_storm_warnings": [
+      {
+        "storm definition": "Hp30 >= 5-",
+        "forecast": "multi-task GRU, seed 43",
+        "threshold": 4.1,
+        "storm targets": 931,
+        "HSS": 0.5517381460133463,
+        "POD": 0.6058002148227712,
+        "FAR": 0.44103072348860256,
+        "frequency bias": 1.083780880773362,
+        "onset POD (own onsets)": 0.34934497816593885,
+        "Kp onsets warned": 0.7150537634408602
+      },
+      {
+        "storm definition": "Hp30 >= 5-",
+        "forecast": "multi-task GRU, seed 143",
+        "threshold": 4.15,
+        "storm targets": 931,
+        "HSS": 0.5456489958007458,
+        "POD": 0.5843179377013964,
+        "FAR": 0.4339229968782518,
+        "frequency bias": 1.0322234156820622,
+        "onset POD (own onsets)": 0.3318777292576419,
+        "Kp onsets warned": 0.6720430107526881
+      },
+      {
+        "storm definition": "Hp30 >= 5-",
+        "forecast": "multi-task GRU, seed 243",
+        "threshold": 4.1,
+        "storm targets": 931,
+        "HSS": 0.5462485409458077,
+        "POD": 0.5800214822771214,
+        "FAR": 0.42917547568710357,
+        "frequency bias": 1.016111707841031,
+        "onset POD (own onsets)": 0.31222707423580787,
+        "Kp onsets warned": 0.6451612903225806
+      },
+      {
+        "storm definition": "Hp30 >= 5-",
+        "forecast": "persistence",
+        "threshold": null,
+        "storm targets": 931,
+        "HSS": 0.35527514875138483,
+        "POD": 0.3963480128893663,
+        "FAR": 0.6036519871106337,
+        "frequency bias": 1.0,
+        "onset POD (own onsets)": 0.17903930131004367,
+        "Kp onsets warned": 0.3870967741935484
+      },
+      {
+        "storm definition": "Hp60 >= 5-",
+        "forecast": "multi-task GRU, seed 43",
+        "threshold": 4.0,
+        "storm targets": 692,
+        "HSS": 0.5593879127693312,
+        "POD": 0.6315028901734104,
+        "FAR": 0.4604938271604938,
+        "frequency bias": 1.170520231213873,
+        "onset POD (own onsets)": 0.36363636363636365,
+        "Kp onsets warned": 0.5860215053763441
+      },
+      {
+        "storm definition": "Hp60 >= 5-",
+        "forecast": "multi-task GRU, seed 143",
+        "threshold": 4.05,
+        "storm targets": 692,
+        "HSS": 0.5470314905710854,
+        "POD": 0.6098265895953757,
+        "FAR": 0.46514575411913817,
+        "frequency bias": 1.1401734104046244,
+        "onset POD (own onsets)": 0.36070381231671556,
+        "Kp onsets warned": 0.5698924731182796
+      },
+      {
+        "storm definition": "Hp60 >= 5-",
+        "forecast": "multi-task GRU, seed 243",
+        "threshold": 4.05,
+        "storm targets": 692,
+        "HSS": 0.5661075770393397,
+        "POD": 0.5910404624277457,
+        "FAR": 0.41737891737891736,
+        "frequency bias": 1.0144508670520231,
+        "onset POD (own onsets)": 0.31671554252199413,
+        "Kp onsets warned": 0.521505376344086
+      },
+      {
+        "storm definition": "Hp60 >= 5-",
+        "forecast": "persistence",
+        "threshold": null,
+        "storm targets": 692,
+        "HSS": 0.3689631663778292,
+        "POD": 0.3988439306358382,
+        "FAR": 0.6011560693641619,
+        "frequency bias": 1.0,
+        "onset POD (own onsets)": 0.1935483870967742,
+        "Kp onsets warned": 0.3064516129032258
+      },
+      {
+        "storm definition": "SYM-H <= -50 nT",
+        "forecast": "multi-task GRU, seed 43",
+        "threshold": -42.0,
+        "storm targets": 310,
+        "HSS": 0.5494647697573525,
+        "POD": 0.6580645161290323,
+        "FAR": 0.5119617224880383,
+        "frequency bias": 1.3483870967741935,
+        "onset POD (own onsets)": 0.40186915887850466,
+        "Kp onsets warned": 0.25806451612903225
+      },
+      {
+        "storm definition": "SYM-H <= -50 nT",
+        "forecast": "multi-task GRU, seed 143",
+        "threshold": -42.0,
+        "storm targets": 310,
+        "HSS": 0.5391473216431384,
+        "POD": 0.6129032258064516,
+        "FAR": 0.5013123359580053,
+        "frequency bias": 1.229032258064516,
+        "onset POD (own onsets)": 0.32710280373831774,
+        "Kp onsets warned": 0.1989247311827957
+      },
+      {
+        "storm definition": "SYM-H <= -50 nT",
+        "forecast": "multi-task GRU, seed 243",
+        "threshold": -44.0,
+        "storm targets": 310,
+        "HSS": 0.5726001985936893,
+        "POD": 0.5645161290322581,
+        "FAR": 0.4006849315068493,
+        "frequency bias": 0.9419354838709677,
+        "onset POD (own onsets)": 0.2897196261682243,
+        "Kp onsets warned": 0.15591397849462366
+      },
+      {
+        "storm definition": "SYM-H <= -50 nT",
+        "forecast": "persistence",
+        "threshold": null,
+        "storm targets": 310,
+        "HSS": 0.4924595872122393,
+        "POD": 0.5032258064516129,
+        "FAR": 0.4967741935483871,
+        "frequency bias": 1.0,
+        "onset POD (own onsets)": 0.14018691588785046,
+        "Kp onsets warned": 0.12903225806451613
+      }
+    ]
+  },
+  "rules_fixed_on_training_oof": {
+    "single-target_seed43": {
+      "thresholds": {
+        "Storm probability": 0.27,
+        "Predicted Kp": 4.0,
+        "Upper 90% quantile of Kp": 5.05
+      },
+      "primary": "Upper 90% quantile of Kp",
+      "cqr_global": 0.0,
+      "cqr_mondrian": [
+        0.0,
+        0.0039626359939575195,
+        -0.008721351623535156,
+        0.04504585266113281
+      ],
+      "interval_kept": "Conformalized 80%, global"
+    },
+    "single-target_seed143": {
+      "thresholds": {
+        "Storm probability": 0.26,
+        "Predicted Kp": 4.1,
+        "Upper 90% quantile of Kp": 5.15
+      },
+      "primary": "Upper 90% quantile of Kp",
+      "cqr_global": 0.0,
+      "cqr_mondrian": [
+        0.0,
+        -0.001074075698852539,
+        -0.018093585968017578,
+        -0.017021656036376953
+      ],
+      "interval_kept": "Conformalized 80%, Mondrian"
+    },
+    "single-target_seed243": {
+      "thresholds": {
+        "Storm probability": 0.28,
+        "Predicted Kp": 4.0,
+        "Upper 90% quantile of Kp": 5.25
+      },
+      "primary": "Upper 90% quantile of Kp",
+      "cqr_global": 0.0,
+      "cqr_mondrian": [
+        0.0,
+        0.015480756759643555,
+        0.014485836029052734,
+        0.0
+      ],
+      "interval_kept": "Conformalized 80%, Mondrian"
+    },
+    "multi-task_seed43": {
+      "thresholds": {
+        "Storm probability": 0.27,
+        "Predicted Kp": 4.0,
+        "Upper 90% quantile of Kp": 5.05
+      },
+      "primary": "Upper 90% quantile of Kp",
+      "cqr_global": 0.0,
+      "cqr_mondrian": [
+        0.0,
+        0.0021839141845703125,
+        0.006688117980957031,
+        0.017458438873291016
+      ],
+      "interval_kept": "Conformalized 80%, global"
+    },
+    "multi-task_seed143": {
+      "thresholds": {
+        "Storm probability": 0.29,
+        "Predicted Kp": 4.0,
+        "Upper 90% quantile of Kp": 5.15
+      },
+      "primary": "Upper 90% quantile of Kp",
+      "cqr_global": 0.0,
+      "cqr_mondrian": [
+        0.0,
+        -0.012090444564819336,
+        -0.029163599014282227,
+        -0.020753860473632812
+      ],
+      "interval_kept": "Conformalized 80%, global"
+    },
+    "multi-task_seed243": {
+      "thresholds": {
+        "Storm probability": 0.26,
+        "Predicted Kp": 4.0,
+        "Upper 90% quantile of Kp": 5.1
+      },
+      "primary": "Upper 90% quantile of Kp",
+      "cqr_global": 0.0,
+      "cqr_mondrian": [
+        0.0,
+        -0.010891914367675781,
+        -0.02346944808959961,
+        0.0029506683349609375
+      ],
+      "interval_kept": "Conformalized 80%, global"
+    }
+  },
+  "findings": [
+    "Multi-task learning does not improve Kp: out-of-fold RMSE difference -0.0007 with a 95% interval including 0.",
+    "On validation the multi-task model forecasts higher Kp (bias +0.075 vs +0.045): better storm RMSE and POD, worse MAE and FAR, unchanged HSS - a shift, not additional skill.",
+    "The bias of the single-target GRU varies between seeds (-0.002, +0.050, +0.087 on validation); results of neural models are reported over three seeds.",
+    "Auxiliary forecasts beat persistence clearly on validation (MSE skill about 0.54 for Hp30, Hp60 and AE, 0.27 for SYM-H).",
+    "AE forecasts are biased low (about -50 nT on validation) because a squared error on ln(1 + AE) targets the conditional mean of the logarithm; the back-transformed forecast is closer to a geometric mean.",
+    "Hp30 storm warnings catch a much larger share of Kp storm onsets than the Kp warning, but they are issued about 2.8 times as often as Kp storm targets occur; a fair comparison needs an equal false-alarm budget."
+  ],
+  "not_used": "test_2021_2025 and holdout_2026 forecasts are stored but not scored; reserved for Notebook 07.",
+  "files": {
+    "multitask_forecasts": {
+      "path": "Nooshin/results/notebook_05b/multitask_forecasts.parquet",
+      "sha256": "3be46747806cffe6d6eecfe2f0e1d87d3f9cc14f42701f4e08d8105aaae9b633"
+    },
+    "table_auxiliary_persistence_by_split": {
+      "path": "Nooshin/results/notebook_05b/tables/auxiliary_persistence_by_split.csv",
+      "sha256": "c1a5b2a82f727f203732c51b80f7868306ea0b14a6a158428b244b3a01709010"
+    },
+    "table_cv_folds": {
+      "path": "Nooshin/results/notebook_05b/tables/cv_folds.csv",
+      "sha256": "5e4331ce6a0bbd192c5a121728063567fb471c01014e475c5137313dee571883"
+    },
+    "table_cv_runs": {
+      "path": "Nooshin/results/notebook_05b/tables/cv_runs.csv",
+      "sha256": "7dc157766b14bfd99f058ff4512a7ae4eec27831a2f37206ee06c0cd4eb9f007"
+    },
+    "table_cv_training_history": {
+      "path": "Nooshin/results/notebook_05b/tables/cv_training_history.csv",
+      "sha256": "605435486b13277afae67399cefc65ea97e111872996e21ecfa294f6e15b7c49"
+    },
+    "table_reproduction_single_target_seed43": {
+      "path": "Nooshin/results/notebook_05b/tables/reproduction_single_target_seed43.csv",
+      "sha256": "17aec465bba0a9d899be25b199ff1e5dcfab312498c2b45dd90dc63cf6c9a902"
+    },
+    "table_oof_scores_by_seed": {
+      "path": "Nooshin/results/notebook_05b/tables/oof_scores_by_seed.csv",
+      "sha256": "63546eee6fcdadb79dd0223f139acb1895c9722f74eb856dc04f822edf254bec"
+    },
+    "table_oof_differences_multitask_minus_single": {
+      "path": "Nooshin/results/notebook_05b/tables/oof_differences_multitask_minus_single.csv",
+      "sha256": "00694458755e1a4d61b074c401764252a4d342565dfe6dfcba0d236508b16db0"
+    },
+    "table_oof_rmse_by_seed": {
+      "path": "Nooshin/results/notebook_05b/tables/oof_rmse_by_seed.csv",
+      "sha256": "ff9ef2855e0ac198e350305e1de2d44276e03087bb404d82c60a8ac7d5f70622"
+    },
+    "table_oof_rmse_by_fold_and_seed": {
+      "path": "Nooshin/results/notebook_05b/tables/oof_rmse_by_fold_and_seed.csv",
+      "sha256": "36ecbdc9c0391964bc7c1c3b14f6211b58258fd2b8a57010a8333bcbd31fc405"
+    },
+    "table_final_models": {
+      "path": "Nooshin/results/notebook_05b/tables/final_models.csv",
+      "sha256": "f39b2094b5fc8ff8f2f37b64ea3cfae830c4b9a257b786b31ddaf4b7302bb42d"
+    },
+    "table_calibration_training_oof": {
+      "path": "Nooshin/results/notebook_05b/tables/calibration_training_oof.csv",
+      "sha256": "9fc8989face4f6ad5e3a01b9c249e3c20cda45b64e2067ac72acefe82b4e5fa4"
+    },
+    "table_validation_scores_by_seed": {
+      "path": "Nooshin/results/notebook_05b/tables/validation_scores_by_seed.csv",
+      "sha256": "dc20a94bc5a045e6cf8d2fff25ffc1411704e71707cc3158060509a74fa72900"
+    },
+    "table_validation_summary": {
+      "path": "Nooshin/results/notebook_05b/tables/validation_summary.csv",
+      "sha256": "847805fb0df6e065408ba992c5fda61f502cc73a6a9c5f27c17bb55ea25e599c"
+    },
+    "table_validation_differences_multitask_minus_single": {
+      "path": "Nooshin/results/notebook_05b/tables/validation_differences_multitask_minus_single.csv",
+      "sha256": "73f19e175d5257ce8dd2145ae4e196da23ec5e13b5ba9b3d89d16365f34b7a59"
+    },
+    "table_validation_auxiliary_scores_by_seed": {
+      "path": "Nooshin/results/notebook_05b/tables/validation_auxiliary_scores_by_seed.csv",
+      "sha256": "f2ac4928fc8735f6a87ed8659a3713be41f89b76d29b0ca23ad4c90d569e68f6"
+    },
+    "table_validation_auxiliary_summary": {
+      "path": "Nooshin/results/notebook_05b/tables/validation_auxiliary_summary.csv",
+      "sha256": "bd1fa8ce7b310d91fdb70fec516c9d66ad4e73da5e000096a11d3eb570080f34"
+    },
+    "table_validation_auxiliary_storm_warnings": {
+      "path": "Nooshin/results/notebook_05b/tables/validation_auxiliary_storm_warnings.csv",
+      "sha256": "c129053ec44da852f9771086f812a1ec556cc3d088f427fb7bff37a30a75a097"
+    },
+    "table_validation_strongest_storm_auxiliary": {
+      "path": "Nooshin/results/notebook_05b/tables/validation_strongest_storm_auxiliary.csv",
+      "sha256": "3ab2cdce2ae2624f8beb75575aca8ed930e713bb601fa0d2d3373709e0da4c50"
+    },
+    "model_single_target_seed43_fold1": {
+      "path": "Nooshin/results/notebook_05b/models/single_target_seed43_fold1.pt",
+      "sha256": "125531a7ed5f818dd711f52b7705e3cbf6f3fba78ad2a004e0f83899ee1c8b5d"
+    },
+    "cv_forecast_single_target_seed43_fold1": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed43_fold1.npz",
+      "sha256": "9bd3c747f609ef7edb9cd120eb1eff19cbedd9d695d6c96745de6ab51bc87660"
+    },
+    "cv_record_single_target_seed43_fold1": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed43_fold1.json",
+      "sha256": "7e6033f6649ccdde6409a390bf9f29e187e07c793a08de55b2c7f9a58cd8263c"
+    },
+    "model_single_target_seed43_fold2": {
+      "path": "Nooshin/results/notebook_05b/models/single_target_seed43_fold2.pt",
+      "sha256": "644bd44103ba1c09167cc5febbcd207970a23ac3a4fad8f30592c557b30d0872"
+    },
+    "cv_forecast_single_target_seed43_fold2": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed43_fold2.npz",
+      "sha256": "7c978d7dabad7a44f656b0c84ebe9b26baecf8d082bc1ea39eae1a01df154050"
+    },
+    "cv_record_single_target_seed43_fold2": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed43_fold2.json",
+      "sha256": "2425de1d76c5d9f389123495862e995ba4d84ce8200e30986c10efa03575be00"
+    },
+    "model_single_target_seed43_fold3": {
+      "path": "Nooshin/results/notebook_05b/models/single_target_seed43_fold3.pt",
+      "sha256": "2bf4c9b94bbbcd45bc4152db784d2a218a7247161ea5b47050e23d67bff34138"
+    },
+    "cv_forecast_single_target_seed43_fold3": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed43_fold3.npz",
+      "sha256": "593bf10b60a1b12c531c913388d8d7b002f6e2526b2a6f6250d470cfb28816d1"
+    },
+    "cv_record_single_target_seed43_fold3": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed43_fold3.json",
+      "sha256": "0ccabd7f07e7e710ebead35326d7b4ae5a617a08887bd9db298b5e99a36b9f29"
+    },
+    "model_single_target_seed43_fold4": {
+      "path": "Nooshin/results/notebook_05b/models/single_target_seed43_fold4.pt",
+      "sha256": "bad5841086615dc77584948e45108d452e708450d998822bedd67f8d0f9743b7"
+    },
+    "cv_forecast_single_target_seed43_fold4": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed43_fold4.npz",
+      "sha256": "231bd05f4df4083d4cd72d9949ace73eec6d76d463b7c8d5aed93d0b5763c177"
+    },
+    "cv_record_single_target_seed43_fold4": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed43_fold4.json",
+      "sha256": "345c877bdfd21db06f5c8cf441517dbad91fb78cd1609022b628fa4d0d1afd98"
+    },
+    "model_single_target_seed43_fold5": {
+      "path": "Nooshin/results/notebook_05b/models/single_target_seed43_fold5.pt",
+      "sha256": "2992620b10ef0ed8943fcaae6c262fbe3e0ba108940df973cbc143f4596f76a6"
+    },
+    "cv_forecast_single_target_seed43_fold5": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed43_fold5.npz",
+      "sha256": "b62c442eb68f8f786e40b62b2c8bd3c57feeba5d3a6585bd1d22662777dd0123"
+    },
+    "cv_record_single_target_seed43_fold5": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed43_fold5.json",
+      "sha256": "325a34208b6692b13093623f2eebad728910a59b6439e04b37e7f8d4e4209340"
+    },
+    "model_single_target_seed43_fold6": {
+      "path": "Nooshin/results/notebook_05b/models/single_target_seed43_fold6.pt",
+      "sha256": "313f88a54319d159a6399b5700a836fd1360f4b5ee3608c6a965099078a06e47"
+    },
+    "cv_forecast_single_target_seed43_fold6": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed43_fold6.npz",
+      "sha256": "f18b47befeca33e433faceca0ba577b6ffde8fbc71f69fb540a01941e134c0d8"
+    },
+    "cv_record_single_target_seed43_fold6": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed43_fold6.json",
+      "sha256": "d5616f3c9ee5b514c0dbff5cfa31018169b98dacc57e1a96986b4b717222758e"
+    },
+    "model_single_target_seed43_fold7": {
+      "path": "Nooshin/results/notebook_05b/models/single_target_seed43_fold7.pt",
+      "sha256": "07ceb9e1352ae84bd58a5c7db5c3a61b4b224e169175f0d6bfdad85cb1b11f7f"
+    },
+    "cv_forecast_single_target_seed43_fold7": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed43_fold7.npz",
+      "sha256": "5a620a853091a53dbb9a872cacbcdb9e36e592d6d937766a49ccbe367e490d53"
+    },
+    "cv_record_single_target_seed43_fold7": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed43_fold7.json",
+      "sha256": "18c0c0b81a3956fa152bfd8de018d48083871c15cda4794fa9df53a35ee8aad1"
+    },
+    "model_single_target_seed43_final": {
+      "path": "Nooshin/results/notebook_05b/models/single_target_seed43_final.pt",
+      "sha256": "4e91dbb9771b429c5292a3a0ccba988707bf15ed753d736a5ea16a7d396b2010"
+    },
+    "model_single_target_seed143_fold1": {
+      "path": "Nooshin/results/notebook_05b/models/single_target_seed143_fold1.pt",
+      "sha256": "c962355e4ecc6d3c18ec997b0b853586b18c52dc07303803703f1c93a0a0a6de"
+    },
+    "cv_forecast_single_target_seed143_fold1": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed143_fold1.npz",
+      "sha256": "d741bbd0f3e589e4d591e4e47c7eb4bb2f5b29d707f9791ff4a705e1a36f1c63"
+    },
+    "cv_record_single_target_seed143_fold1": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed143_fold1.json",
+      "sha256": "1588a25711f01d12eab4cb4457e01b3b588ef9299ef9ceb037fa4789ff87f8cd"
+    },
+    "model_single_target_seed143_fold2": {
+      "path": "Nooshin/results/notebook_05b/models/single_target_seed143_fold2.pt",
+      "sha256": "75be287a20fffc4c3cdc13dee96888a49dacc55f2fc55bc67236fc9b74ddae66"
+    },
+    "cv_forecast_single_target_seed143_fold2": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed143_fold2.npz",
+      "sha256": "545a5fc8c3c3f24c066c8ff23467072539bcf4fcb35abbc116f4c3611bc5a1f5"
+    },
+    "cv_record_single_target_seed143_fold2": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed143_fold2.json",
+      "sha256": "fb12399ce23c8998a5e7b5fa255686e9f90b01f9073c55add7c0a0304dd0f312"
+    },
+    "model_single_target_seed143_fold3": {
+      "path": "Nooshin/results/notebook_05b/models/single_target_seed143_fold3.pt",
+      "sha256": "6cf0259c62dd8668158951a89ab89dd77c3d087b04769b2e173d28eeb51f7b91"
+    },
+    "cv_forecast_single_target_seed143_fold3": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed143_fold3.npz",
+      "sha256": "a1ac19462581d6eef89ce7b777eddfec442f9315f601b5212470b715818f5cd1"
+    },
+    "cv_record_single_target_seed143_fold3": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed143_fold3.json",
+      "sha256": "9ee6404bcc9235b679c5412a4efdbf2beec36b15c7a3a1efe3bf210ead137138"
+    },
+    "model_single_target_seed143_fold4": {
+      "path": "Nooshin/results/notebook_05b/models/single_target_seed143_fold4.pt",
+      "sha256": "e470a6075f39fe0c2512671e320693a8015ba6964e6dce966a03a6d38f8e7870"
+    },
+    "cv_forecast_single_target_seed143_fold4": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed143_fold4.npz",
+      "sha256": "53f89fa4850c9c7968a6eb88fbb1bf4086a9a07e4c3639a06c2eed14a9fcd289"
+    },
+    "cv_record_single_target_seed143_fold4": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed143_fold4.json",
+      "sha256": "0192d33b7fa7cdf93a820930c4e8b8c73d7e44a3ef439c3ab34c953cb8e3f436"
+    },
+    "model_single_target_seed143_fold5": {
+      "path": "Nooshin/results/notebook_05b/models/single_target_seed143_fold5.pt",
+      "sha256": "c165117664cdfe8de7aab3d226b968e098948b1a084fcad79dfe1ba37aab53b3"
+    },
+    "cv_forecast_single_target_seed143_fold5": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed143_fold5.npz",
+      "sha256": "231a2c2811efcc41e3bf0cbcd0fe1ee4ffbc0b3b599cf6f62c3d082fcad9dcdf"
+    },
+    "cv_record_single_target_seed143_fold5": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed143_fold5.json",
+      "sha256": "3a497c3daf3ccbddf89eda677eaf4c6bae9f3aef1996daef9a6c7aa7a99de696"
+    },
+    "model_single_target_seed143_fold6": {
+      "path": "Nooshin/results/notebook_05b/models/single_target_seed143_fold6.pt",
+      "sha256": "70ad83e535cfdde0d7ad6aede5f524d38d76ea489b0e8a5cd91c4d9eb1d01f5d"
+    },
+    "cv_forecast_single_target_seed143_fold6": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed143_fold6.npz",
+      "sha256": "c54de34bdfa69f24edbad6bd33de48ca13ef0939c2780f3b10932c9d9f8fca21"
+    },
+    "cv_record_single_target_seed143_fold6": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed143_fold6.json",
+      "sha256": "35e7fd523c1726fa279ea8320bcdbb6e07b40df39a9206854c0550c4fc567c89"
+    },
+    "model_single_target_seed143_fold7": {
+      "path": "Nooshin/results/notebook_05b/models/single_target_seed143_fold7.pt",
+      "sha256": "ec13a7a6c93e8a6a008d0b5d687fdf52ad5abd1894f2889caff239f328dea894"
+    },
+    "cv_forecast_single_target_seed143_fold7": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed143_fold7.npz",
+      "sha256": "ef078fa033a1708cb64171a06de982182cf5efe7a66ff652e4c90bbcb33b866f"
+    },
+    "cv_record_single_target_seed143_fold7": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed143_fold7.json",
+      "sha256": "e458ac282b73fe543221b3c2081c8b12603ed4c56213ca0333aa86e95affef5a"
+    },
+    "model_single_target_seed143_final": {
+      "path": "Nooshin/results/notebook_05b/models/single_target_seed143_final.pt",
+      "sha256": "474d76a123f617fe53992c2553fc14401b166d2e71487b1751878c96d5a7f4c8"
+    },
+    "model_single_target_seed243_fold1": {
+      "path": "Nooshin/results/notebook_05b/models/single_target_seed243_fold1.pt",
+      "sha256": "91a555fa9471493fcf06a4b8216c386c96599ca46542d7de52842dd64450db11"
+    },
+    "cv_forecast_single_target_seed243_fold1": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed243_fold1.npz",
+      "sha256": "e262bacb47ccf46446b5c6eb79f4ca2f8e0b5084911f94bf39b152c5584ede11"
+    },
+    "cv_record_single_target_seed243_fold1": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed243_fold1.json",
+      "sha256": "bd3fdf7bcd17d5517033a477d97bb3c8f3f6d437c6347e66a58f81e3507d9f61"
+    },
+    "model_single_target_seed243_fold2": {
+      "path": "Nooshin/results/notebook_05b/models/single_target_seed243_fold2.pt",
+      "sha256": "5b26bb3b29d446def5029eb8a781fec3fb1cc5173f8174963e2bb5e735e18989"
+    },
+    "cv_forecast_single_target_seed243_fold2": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed243_fold2.npz",
+      "sha256": "7129493e7c10958e4792990acbb7ab19cfc468296611ad9e82ed3203848fa292"
+    },
+    "cv_record_single_target_seed243_fold2": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed243_fold2.json",
+      "sha256": "179a8e9c976736871a1de7494bc0285c3feed3b5703aa3fc11156b7e4ecbe77d"
+    },
+    "model_single_target_seed243_fold3": {
+      "path": "Nooshin/results/notebook_05b/models/single_target_seed243_fold3.pt",
+      "sha256": "c4a58c9ac1b43e402aacadf16275c33e51d5a6c07806fa161ee9476f1924d9e7"
+    },
+    "cv_forecast_single_target_seed243_fold3": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed243_fold3.npz",
+      "sha256": "6738891b45a0abbc8ffcb77e9679b6ab2b78a6ac82769956aa3456edcb16f327"
+    },
+    "cv_record_single_target_seed243_fold3": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed243_fold3.json",
+      "sha256": "118fb7c22c78353731102f321e3fe8691966f88f431c18ee813270e0c96f4964"
+    },
+    "model_single_target_seed243_fold4": {
+      "path": "Nooshin/results/notebook_05b/models/single_target_seed243_fold4.pt",
+      "sha256": "0a97b8d36da018988e32ec5f7c2862c7c187b42216b509f4a5cc1d97756eb4ed"
+    },
+    "cv_forecast_single_target_seed243_fold4": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed243_fold4.npz",
+      "sha256": "7a3a8385bd01c0b33188fa887a9bdb289de4adde5b8dfcc6d8da6657e1e553bf"
+    },
+    "cv_record_single_target_seed243_fold4": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed243_fold4.json",
+      "sha256": "346d05641f4c99373ad0fb02a68ee91b247d0ccf79ccaa68e6542c73670a4946"
+    },
+    "model_single_target_seed243_fold5": {
+      "path": "Nooshin/results/notebook_05b/models/single_target_seed243_fold5.pt",
+      "sha256": "2206bfd441bdf95b4928c492b5888aaf3cb006ea01bbd0688b5e6f316a5c4cd6"
+    },
+    "cv_forecast_single_target_seed243_fold5": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed243_fold5.npz",
+      "sha256": "aca1a8e24c3bfce16640da39e3d3e9b09e15f38b688c17cdd979e1ab51676734"
+    },
+    "cv_record_single_target_seed243_fold5": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed243_fold5.json",
+      "sha256": "9d39d67969cc3d3d2a20569b3a0fc60bb665640fdee6863d72f79310405a8d92"
+    },
+    "model_single_target_seed243_fold6": {
+      "path": "Nooshin/results/notebook_05b/models/single_target_seed243_fold6.pt",
+      "sha256": "0eaa4eda80eb5177a35b496bcb68fd1d8c7b272dc521e10b69aefce5baf925d9"
+    },
+    "cv_forecast_single_target_seed243_fold6": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed243_fold6.npz",
+      "sha256": "6a90237f230c0bdf74a18b5b4df5dcbf0ebb0cce8379330e9fb20f0bc5f6408f"
+    },
+    "cv_record_single_target_seed243_fold6": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed243_fold6.json",
+      "sha256": "6288ade0731b6a84c0c76f0be84175fcf98d2a655b394667777f6e570c8b314e"
+    },
+    "model_single_target_seed243_fold7": {
+      "path": "Nooshin/results/notebook_05b/models/single_target_seed243_fold7.pt",
+      "sha256": "8c7eba03060896510e2724025b95ce3ee19986d1b630ac45f6816d08e98625a0"
+    },
+    "cv_forecast_single_target_seed243_fold7": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed243_fold7.npz",
+      "sha256": "ce59713fd21dfa69ff4b55e049c6504251ebd62032f9cfcc8e35086b7d32bef1"
+    },
+    "cv_record_single_target_seed243_fold7": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/single_target_seed243_fold7.json",
+      "sha256": "30bac2cd98620ddb3be724e7b411d393fb04c90cf4dbd1119db602451b76f251"
+    },
+    "model_single_target_seed243_final": {
+      "path": "Nooshin/results/notebook_05b/models/single_target_seed243_final.pt",
+      "sha256": "a48358e2b791b852c35477851573bd1ebc3a9d3280902040dbb769390b5c3520"
+    },
+    "model_multi_task_seed43_fold1": {
+      "path": "Nooshin/results/notebook_05b/models/multi_task_seed43_fold1.pt",
+      "sha256": "8a60d5a7e9209f7e7c8c36a812f67ccfd301642aad3fbb027e369fe7f83ca7e0"
+    },
+    "cv_forecast_multi_task_seed43_fold1": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed43_fold1.npz",
+      "sha256": "5ca28d76c7f25730fd2f0ff081ade42dfafe055c063f979ecbdf37338faeb1a0"
+    },
+    "cv_record_multi_task_seed43_fold1": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed43_fold1.json",
+      "sha256": "2d14cd2b487913a3694755b10dd0699fd7c29251a6be8945ff5e2c270b6c2fea"
+    },
+    "model_multi_task_seed43_fold2": {
+      "path": "Nooshin/results/notebook_05b/models/multi_task_seed43_fold2.pt",
+      "sha256": "74f3a52ccfbf9e4fc9239f05891c2343347903f1f68092ce839b66b9833a22ef"
+    },
+    "cv_forecast_multi_task_seed43_fold2": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed43_fold2.npz",
+      "sha256": "30910298ef6113224a7245741bdba2a1310402943305ad9a91b5a6b572f7735f"
+    },
+    "cv_record_multi_task_seed43_fold2": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed43_fold2.json",
+      "sha256": "a4b5b8c7dd5b598caf54f63fb55b9c37237e9b15d3f823bfc22320a23e9f7742"
+    },
+    "model_multi_task_seed43_fold3": {
+      "path": "Nooshin/results/notebook_05b/models/multi_task_seed43_fold3.pt",
+      "sha256": "a3d7da681b4be77b2c9c0efc0e63cbce647c26049d5e5822fcb3ef444756549c"
+    },
+    "cv_forecast_multi_task_seed43_fold3": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed43_fold3.npz",
+      "sha256": "2b5542f77e876400822854ac11d51b8b6d2065ad48d2bab94a301fa3cf5293d1"
+    },
+    "cv_record_multi_task_seed43_fold3": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed43_fold3.json",
+      "sha256": "57bb2403c7c6ef69830b235b70c4cca5a6b0126fc69094290d320de6753ce3f5"
+    },
+    "model_multi_task_seed43_fold4": {
+      "path": "Nooshin/results/notebook_05b/models/multi_task_seed43_fold4.pt",
+      "sha256": "100d41bcbcaf99c544103ce115df79fd199424037f90949911194442de3073cc"
+    },
+    "cv_forecast_multi_task_seed43_fold4": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed43_fold4.npz",
+      "sha256": "04f0611bf6c39fcd77667e76b3cf85c56329d292fdba8cb131d675e14a07f385"
+    },
+    "cv_record_multi_task_seed43_fold4": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed43_fold4.json",
+      "sha256": "1b23a1efd1c1b0b239c63d8b1a5e5dad371692a634ba02a003c44afea996884f"
+    },
+    "model_multi_task_seed43_fold5": {
+      "path": "Nooshin/results/notebook_05b/models/multi_task_seed43_fold5.pt",
+      "sha256": "d57280e126f7ba9842e11207bd1dcff30a54e893434951e1bb4ff7ae47913a5e"
+    },
+    "cv_forecast_multi_task_seed43_fold5": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed43_fold5.npz",
+      "sha256": "3f97bb21b53c2f42aca2478a64199db6c538d80340071475645537f5403c25e6"
+    },
+    "cv_record_multi_task_seed43_fold5": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed43_fold5.json",
+      "sha256": "4ce118ec9029f6900d7f2cbdb6fd52ddb80421f0c830a28603b7c13e04ddf7f4"
+    },
+    "model_multi_task_seed43_fold6": {
+      "path": "Nooshin/results/notebook_05b/models/multi_task_seed43_fold6.pt",
+      "sha256": "e34cbf84d5b2983bf31162390cdf8e495418f3db735a8fdb8b6b5e1392baa4ee"
+    },
+    "cv_forecast_multi_task_seed43_fold6": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed43_fold6.npz",
+      "sha256": "d3520d7619b7420eee58069342d76a8822dca8c6a3f61bf4c66b81ce8a810bd1"
+    },
+    "cv_record_multi_task_seed43_fold6": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed43_fold6.json",
+      "sha256": "7ea8e924356e0d7e40700b62e5b8224a54ce65c19439ed6d664acc9d2c8acec1"
+    },
+    "model_multi_task_seed43_fold7": {
+      "path": "Nooshin/results/notebook_05b/models/multi_task_seed43_fold7.pt",
+      "sha256": "d4d969d3101b3ba1dfd31d3eabdb75a6c32fca255e2aa7642c97893d698a3f70"
+    },
+    "cv_forecast_multi_task_seed43_fold7": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed43_fold7.npz",
+      "sha256": "4c96d06d951982b5cab6a5b3a927f95daf889a54cffd9efa7c1bd32a597f1543"
+    },
+    "cv_record_multi_task_seed43_fold7": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed43_fold7.json",
+      "sha256": "5a13ba94714b05449514a35ba04e03b509609a224d8b620ac5f3d20bcd1d96bc"
+    },
+    "model_multi_task_seed43_final": {
+      "path": "Nooshin/results/notebook_05b/models/multi_task_seed43_final.pt",
+      "sha256": "4b1676fb2c52e85fac71f4fd3ffd1c88a1b27094b6887d30b80b812cc92d35a1"
+    },
+    "model_multi_task_seed143_fold1": {
+      "path": "Nooshin/results/notebook_05b/models/multi_task_seed143_fold1.pt",
+      "sha256": "ad40f3ae792cb557ed18a18d9ba55659728de1ee01edbbf015ea74c6de7ee3b3"
+    },
+    "cv_forecast_multi_task_seed143_fold1": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed143_fold1.npz",
+      "sha256": "0acb13cb898852471dd376b17df9b61b33d855a66b22cbe865f663f025808311"
+    },
+    "cv_record_multi_task_seed143_fold1": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed143_fold1.json",
+      "sha256": "ad3353c54f7ae9b3a7ca1145dfa7acd4306ab0136f8e8b68b0e7a4142b19eb81"
+    },
+    "model_multi_task_seed143_fold2": {
+      "path": "Nooshin/results/notebook_05b/models/multi_task_seed143_fold2.pt",
+      "sha256": "028d44fbb63e52115e7c153e66d0c0e95429b41f34a54a37b0aebb2d92f1054e"
+    },
+    "cv_forecast_multi_task_seed143_fold2": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed143_fold2.npz",
+      "sha256": "6f2b8726830f7e90898b8f5cd0a4cf98f382ca868359071a50915a2d6df55f72"
+    },
+    "cv_record_multi_task_seed143_fold2": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed143_fold2.json",
+      "sha256": "f670b0e2c09daa74d7fc340095d8af54c5788ed118cc4f52f8ddd4d6cada8074"
+    },
+    "model_multi_task_seed143_fold3": {
+      "path": "Nooshin/results/notebook_05b/models/multi_task_seed143_fold3.pt",
+      "sha256": "d40c88d380e32717e8ff70b84447736333b6d289cba98758baeabfbb815e169a"
+    },
+    "cv_forecast_multi_task_seed143_fold3": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed143_fold3.npz",
+      "sha256": "a50b69079e7d59fe8a0d5998cde3381fc0bff88916512181f422dbece7782944"
+    },
+    "cv_record_multi_task_seed143_fold3": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed143_fold3.json",
+      "sha256": "8dec64f6668a5944020c4cbc08db2ce7255abc11955a2c925b14249c6ba0b808"
+    },
+    "model_multi_task_seed143_fold4": {
+      "path": "Nooshin/results/notebook_05b/models/multi_task_seed143_fold4.pt",
+      "sha256": "a590a11b94b485976ed7e7bcc95e7f297dc199923051e2507e3af27c6444de22"
+    },
+    "cv_forecast_multi_task_seed143_fold4": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed143_fold4.npz",
+      "sha256": "18d8129c80341e491fc77d77c578a43005e320dcab6fb8e1c07d55b07397cf51"
+    },
+    "cv_record_multi_task_seed143_fold4": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed143_fold4.json",
+      "sha256": "1894af55858d70354838a046075e4c3a01bebd9eca5d0b0a26e2241553b2d831"
+    },
+    "model_multi_task_seed143_fold5": {
+      "path": "Nooshin/results/notebook_05b/models/multi_task_seed143_fold5.pt",
+      "sha256": "5e4533ee69ec4aaf2fe85484b9d582a74c0ff90d6539c04d482a1031903bc7fc"
+    },
+    "cv_forecast_multi_task_seed143_fold5": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed143_fold5.npz",
+      "sha256": "ed82af621d0517fdf72da45ddba23d681f5b745d3d9f7119845c2301f36dfca6"
+    },
+    "cv_record_multi_task_seed143_fold5": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed143_fold5.json",
+      "sha256": "08419960521e120fc00dabb2b511c563497d6612891bb5c5fba074b6b58dac63"
+    },
+    "model_multi_task_seed143_fold6": {
+      "path": "Nooshin/results/notebook_05b/models/multi_task_seed143_fold6.pt",
+      "sha256": "6d998bec9075ab558145430076d3f64a9829a2ae3152d8ce72c998a3143a49c3"
+    },
+    "cv_forecast_multi_task_seed143_fold6": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed143_fold6.npz",
+      "sha256": "a7c5719f1a7fd73d75f133b9dcbe1822c8c0d4493b152a9e8cf59310a2f3b36f"
+    },
+    "cv_record_multi_task_seed143_fold6": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed143_fold6.json",
+      "sha256": "e6c53bd5c402b20e01b9d83b55e5f40ecbf0dde86241bbec2f224b81ae7a86fc"
+    },
+    "model_multi_task_seed143_fold7": {
+      "path": "Nooshin/results/notebook_05b/models/multi_task_seed143_fold7.pt",
+      "sha256": "59c615697e5bb59b3ece5c64bfc55d6c6fb2db91003f807bff62bc075f741684"
+    },
+    "cv_forecast_multi_task_seed143_fold7": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed143_fold7.npz",
+      "sha256": "59c5eee7206cbd5755b75b73d48f77191c450972e6ba748b4a36574dce0311e9"
+    },
+    "cv_record_multi_task_seed143_fold7": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed143_fold7.json",
+      "sha256": "a7ee739368d241d19f2f68e1839ef6ac6f7bd351d51658a6d544b14a67be4758"
+    },
+    "model_multi_task_seed143_final": {
+      "path": "Nooshin/results/notebook_05b/models/multi_task_seed143_final.pt",
+      "sha256": "69e9a155908d283ee97a8ccadb8e5ed2fe1a5372d7a1b7b9eae2c3551985bf5d"
+    },
+    "model_multi_task_seed243_fold1": {
+      "path": "Nooshin/results/notebook_05b/models/multi_task_seed243_fold1.pt",
+      "sha256": "0f86d66d55d27220c36545a127a6c89cea355dea0eba132dd8dc6a126977c37a"
+    },
+    "cv_forecast_multi_task_seed243_fold1": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed243_fold1.npz",
+      "sha256": "41612d3c6c6c93eb8bce307d1aff84fc9567b227cf288c6a0a5f05034f061567"
+    },
+    "cv_record_multi_task_seed243_fold1": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed243_fold1.json",
+      "sha256": "f0ff4496fd24f074fd88d7f4ceffa2ff5dff0ccbabbaecb29321b0458026927a"
+    },
+    "model_multi_task_seed243_fold2": {
+      "path": "Nooshin/results/notebook_05b/models/multi_task_seed243_fold2.pt",
+      "sha256": "07314945aad8e98dc8e4b3b3321fd855e6aea69835fd4a1b8cdbc85e4c461813"
+    },
+    "cv_forecast_multi_task_seed243_fold2": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed243_fold2.npz",
+      "sha256": "221be8a3a50c1871ec53966c696224b2c790a8df1ee9a18c934d85cc11757c92"
+    },
+    "cv_record_multi_task_seed243_fold2": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed243_fold2.json",
+      "sha256": "6d1d50d8635420ca606c840da14afc365d12abce6c89963afd2fd3b6d8a20199"
+    },
+    "model_multi_task_seed243_fold3": {
+      "path": "Nooshin/results/notebook_05b/models/multi_task_seed243_fold3.pt",
+      "sha256": "e82eb00c5a78060cd401b5955ea421e53ff4a31f3c8d87d57a03d5c844af0c92"
+    },
+    "cv_forecast_multi_task_seed243_fold3": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed243_fold3.npz",
+      "sha256": "f8c8c3a92f5c9f9abee9060843264a81f08bbec4529d19dfb9261cf8af707d45"
+    },
+    "cv_record_multi_task_seed243_fold3": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed243_fold3.json",
+      "sha256": "3abe55e97ff7df41f49b14a838bc500fe4991df6eef4ce35c3a5cdb846b90d0e"
+    },
+    "model_multi_task_seed243_fold4": {
+      "path": "Nooshin/results/notebook_05b/models/multi_task_seed243_fold4.pt",
+      "sha256": "931958fbbcee3bec85d8f3babf8fcaf3323b88ee6186c83b263b731f1cba0619"
+    },
+    "cv_forecast_multi_task_seed243_fold4": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed243_fold4.npz",
+      "sha256": "1ae838a66c32a3abb57a40c2a2f1580bc0336432ef876de9b273f43ea3b98975"
+    },
+    "cv_record_multi_task_seed243_fold4": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed243_fold4.json",
+      "sha256": "f8a0362acb5d3ae9e0b54cc0dc1a8c005ef0c476549a2f7dac408dce770ce9c8"
+    },
+    "model_multi_task_seed243_fold5": {
+      "path": "Nooshin/results/notebook_05b/models/multi_task_seed243_fold5.pt",
+      "sha256": "1ea878a03867b058de558a0315f5d90b038f8add68ff46e6c6ac8f26e7ebd284"
+    },
+    "cv_forecast_multi_task_seed243_fold5": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed243_fold5.npz",
+      "sha256": "dcd4b7ad8900e12e3167b64ccca8a227f901fe1dc23933c029e0255ef1f590e1"
+    },
+    "cv_record_multi_task_seed243_fold5": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed243_fold5.json",
+      "sha256": "6a02090733585fe357973086b4e95ffae01ea5da8785f35b1114de506a49ed90"
+    },
+    "model_multi_task_seed243_fold6": {
+      "path": "Nooshin/results/notebook_05b/models/multi_task_seed243_fold6.pt",
+      "sha256": "2c69a8901aff83f75024b0fdbd4100150106c892f51ac859b92816cf5d10391b"
+    },
+    "cv_forecast_multi_task_seed243_fold6": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed243_fold6.npz",
+      "sha256": "cd59120e28548e49730476b8a2aaec8968d8ddf80d3be7245b6a8f4434644629"
+    },
+    "cv_record_multi_task_seed243_fold6": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed243_fold6.json",
+      "sha256": "5440903c0a15a299795d82ac52483c5640c9221f6ef683beb3a9bf0e59318dfc"
+    },
+    "model_multi_task_seed243_fold7": {
+      "path": "Nooshin/results/notebook_05b/models/multi_task_seed243_fold7.pt",
+      "sha256": "b19cfa98ea43fab6c0dc834923c1c56cb26ef318db601bb520a3c0828712a69b"
+    },
+    "cv_forecast_multi_task_seed243_fold7": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed243_fold7.npz",
+      "sha256": "8ab968fb5f39c6cb01a904c659f0ff898ce6a2895105f59705424195d9571219"
+    },
+    "cv_record_multi_task_seed243_fold7": {
+      "path": "Nooshin/results/notebook_05b/cv_runs/multi_task_seed243_fold7.json",
+      "sha256": "81e1dc4d0c6ba721fc7d874a86d93829283f202685ff8ee9bf95a96f2c18311a"
+    },
+    "model_multi_task_seed243_final": {
+      "path": "Nooshin/results/notebook_05b/models/multi_task_seed243_final.pt",
+      "sha256": "1f3d4f840a2c6386fe69fbcf39b0ad54b19f5769acbc54e29ec64525483d88f3"
+    }
+  },
+  "figures": [
+    "Nooshin/results/notebook_05b/figures/multitask_minus_single_fold_rmse.png",
+    "Nooshin/results/notebook_05b/figures/multitask_minus_single_oof_forest.png",
+    "Nooshin/results/notebook_05b/figures/validation_auxiliary_skill_vs_persistence.png",
+    "Nooshin/results/notebook_05b/figures/validation_multitask_minus_single_errors.png",
+    "Nooshin/results/notebook_05b/figures/validation_multitask_minus_single_warnings.png",
+    "Nooshin/results/notebook_05b/figures/validation_strongest_storm_hp30.png",
+    "Nooshin/results/notebook_05b/figures/validation_strongest_storm_symh.png"
+  ],
+  "next": "Notebook 06: foundation models (Chronos-2, TabPFN-TS); Notebook 07: final comparison on the test periods with the single-target GRU, LightGBM, the auxiliary forecasts and GFZ."
+}

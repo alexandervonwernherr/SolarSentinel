@@ -1,0 +1,10 @@
+{
+  "source": "https://www.ngdc.noaa.gov/stp/space-weather/swpc-products/daily_reports/3day_forecast/",
+  "listed": 2688,
+  "listed_twice": 2,
+  "on_disk": 2688,
+  "first": "202203250030three_day_forecast.txt",
+  "last": "202612031230three_day_forecast.txt",
+  "sha256_of_sorted_contents": "c59dec314efdf9c20bb207cefff8638a259457c88141582e908f176f5e852a8d",
+  "recorded_utc": "2026-12-04T11:35:31+00:00"
+}

@@ -1,0 +1,384 @@
+{
+  "source_notebook": "03b_additional_targets",
+  "created_utc": "2026-12-02T10:42:49+00:00",
+  "software": {
+    "python": "3.14.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "inputs": {
+    "notebook_03_handoff": {
+      "path": "Nooshin/results/notebook_03/notebook_03_handoff.json",
+      "sha256": "bb63aa2945a6a347418f9a74d980b95e907605adfc768160ebefee06b3e0b4ab"
+    },
+    "omni_minute_archive": {
+      "file": "omni_all.csv",
+      "sha256": "a6b743fa4b0d0e5d93b05ba8ee81d45e598dbf5132dcd867f61e6fddccda8ea3"
+    },
+    "omni2_hourly": {
+      "file": "omni_raw/omni2_all_years.dat",
+      "sha256": "87a4aac42afe1481c9b8a3f9c613a6139dd7b60a66a3f2b71a25d6f1b55bab11"
+    },
+    "omni_raw_check_year": {
+      "file": "omni_raw/omni_min2024.asc",
+      "sha256": "5549f29de521149e401a8b57ecc3e31ef7b01b9ef094916fbac9168a04aecd47"
+    },
+    "gfz_hpo": {
+      "hp60": {
+        "file": "gfz_raw/Hp60_ap60_complete_series.txt",
+        "sha256": "bc4d28ed3a527c4203f93e4696427618f466deb4744bf419be1684ba63199d29"
+      },
+      "hp30": {
+        "file": "gfz_raw/Hp30_ap30_complete_series.txt",
+        "sha256": "7f686d9e4da931dab573cc8c899cc92cb9ded01d108662ee9655090262bb0401"
+      }
+    }
+  },
+  "rows": {
+    "count": 92987,
+    "order": "row order of the Notebook 03 forecast table (issue_utc)",
+    "first_target_block_utc": "1995-01-01T06:00:00+00:00",
+    "last_target_block_utc": "2026-10-29T00:00:00+00:00"
+  },
+  "definitions": {
+    "sym_h_min / sym_h_mean": "minimum / mean of the 180 one-minute SYM-H values of the target block (nT)",
+    "ae_max / ae_mean": "maximum / mean of the 180 one-minute AE values of the target block (nT)",
+    "minute_coverage_rule": "value only if at least 90% of the 180 minutes exist",
+    "dst_min": "minimum of the three hourly Dst values of the target block (all three required, nT)",
+    "hp60_max / hp60_mean": "maximum / mean of the 3 Hp60 values inside the target block",
+    "hp30_max / hp30_mean": "maximum / mean of the 6 Hp30 values inside the target block",
+    "storm_rules": {
+      "symh_moderate": "sym_h_min <= -50",
+      "symh_intense": "sym_h_min <= -100",
+      "symh_super": "sym_h_min <= -250",
+      "dst_moderate": "dst_min <= -50",
+      "dst_intense": "dst_min <= -100",
+      "hp60_g1": "hp60_max >= 4.66667",
+      "hp30_g1": "hp30_max >= 4.66667"
+    },
+    "storm_kp_g1": "Notebook 03 label target_storm_g1_5minus, unchanged",
+    "onset": "storm block whose preceding 3-hour block is known and below the threshold (as Notebook 03)",
+    "ae_storm_label": "none: no standard storm threshold, and AE does not represent extreme storms"
+  },
+  "role": "targets only, never model inputs",
+  "summary": {
+    "symh_dst_correlation_block_minimum": 0.9413041259551191,
+    "storm_labels": [
+      {
+        "definition": "Kp >= 5- (Notebook 03)",
+        "split": "training",
+        "labeled_blocks": 61358,
+        "storm_blocks": 2713,
+        "storm_share": 0.04421591316535741,
+        "onsets": 1264
+      },
+      {
+        "definition": "Kp >= 5- (Notebook 03)",
+        "split": "validation",
+        "labeled_blocks": 14614,
+        "storm_blocks": 345,
+        "storm_share": 0.023607499657862324,
+        "onsets": 186
+      },
+      {
+        "definition": "Kp >= 5- (Notebook 03)",
+        "split": "test",
+        "labeled_blocks": 17015,
+        "storm_blocks": 739,
+        "storm_share": 0.043432265647957685,
+        "onsets": 348
+      },
+      {
+        "definition": "SYM-H minimum <= -50 nT",
+        "split": "training",
+        "labeled_blocks": 61358,
+        "storm_blocks": 3606,
+        "storm_share": 0.058769842563316924,
+        "onsets": 856
+      },
+      {
+        "definition": "SYM-H minimum <= -50 nT",
+        "split": "validation",
+        "labeled_blocks": 14614,
+        "storm_blocks": 310,
+        "storm_share": 0.021212535924456002,
+        "onsets": 107
+      },
+      {
+        "definition": "SYM-H minimum <= -50 nT",
+        "split": "test",
+        "labeled_blocks": 17015,
+        "storm_blocks": 1337,
+        "storm_share": 0.07857772553629151,
+        "onsets": 296
+      },
+      {
+        "definition": "SYM-H minimum <= -100 nT",
+        "split": "training",
+        "labeled_blocks": 61358,
+        "storm_blocks": 580,
+        "storm_share": 0.00945272010169823,
+        "onsets": 145
+      },
+      {
+        "definition": "SYM-H minimum <= -100 nT",
+        "split": "validation",
+        "labeled_blocks": 14614,
+        "storm_blocks": 21,
+        "storm_share": 0.0014369782400437936,
+        "onsets": 7
+      },
+      {
+        "definition": "SYM-H minimum <= -100 nT",
+        "split": "test",
+        "labeled_blocks": 17015,
+        "storm_blocks": 198,
+        "storm_share": 0.011636791066705848,
+        "onsets": 56
+      },
+      {
+        "definition": "SYM-H minimum <= -250 nT",
+        "split": "training",
+        "labeled_blocks": 61358,
+        "storm_blocks": 42,
+        "storm_share": 0.0006845073177091822,
+        "onsets": 13
+      },
+      {
+        "definition": "SYM-H minimum <= -250 nT",
+        "split": "validation",
+        "labeled_blocks": 14614,
+        "storm_blocks": 0,
+        "storm_share": 0.0,
+        "onsets": 0
+      },
+      {
+        "definition": "SYM-H minimum <= -250 nT",
+        "split": "test",
+        "labeled_blocks": 17015,
+        "storm_blocks": 15,
+        "storm_share": 0.000881575080811049,
+        "onsets": 4
+      },
+      {
+        "definition": "Dst minimum <= -50 nT",
+        "split": "training",
+        "labeled_blocks": 61358,
+        "storm_blocks": 3334,
+        "storm_share": 0.05433684279148603,
+        "onsets": 724
+      },
+      {
+        "definition": "Dst minimum <= -50 nT",
+        "split": "validation",
+        "labeled_blocks": 14614,
+        "storm_blocks": 276,
+        "storm_share": 0.01888599972628986,
+        "onsets": 94
+      },
+      {
+        "definition": "Dst minimum <= -50 nT",
+        "split": "test",
+        "labeled_blocks": 17015,
+        "storm_blocks": 864,
+        "storm_share": 0.050778724654716424,
+        "onsets": 176
+      },
+      {
+        "definition": "Dst minimum <= -100 nT",
+        "split": "training",
+        "labeled_blocks": 61358,
+        "storm_blocks": 510,
+        "storm_share": 0.008311874572182926,
+        "onsets": 123
+      },
+      {
+        "definition": "Dst minimum <= -100 nT",
+        "split": "validation",
+        "labeled_blocks": 14614,
+        "storm_blocks": 19,
+        "storm_share": 0.0013001231695634323,
+        "onsets": 6
+      },
+      {
+        "definition": "Dst minimum <= -100 nT",
+        "split": "test",
+        "labeled_blocks": 17015,
+        "storm_blocks": 131,
+        "storm_share": 0.007699089039083162,
+        "onsets": 34
+      },
+      {
+        "definition": "Hp60 maximum >= 5-",
+        "split": "training",
+        "labeled_blocks": 61358,
+        "storm_blocks": 4608,
+        "storm_share": 0.07510023142866457,
+        "onsets": 2011
+      },
+      {
+        "definition": "Hp60 maximum >= 5-",
+        "split": "validation",
+        "labeled_blocks": 14614,
+        "storm_blocks": 692,
+        "storm_share": 0.04735185438620501,
+        "onsets": 341
+      },
+      {
+        "definition": "Hp60 maximum >= 5-",
+        "split": "test",
+        "labeled_blocks": 17015,
+        "storm_blocks": 1431,
+        "storm_share": 0.08410226270937408,
+        "onsets": 654
+      },
+      {
+        "definition": "Hp30 maximum >= 5-",
+        "split": "training",
+        "labeled_blocks": 61358,
+        "storm_blocks": 6070,
+        "storm_share": 0.09892760520225562,
+        "onsets": 2583
+      },
+      {
+        "definition": "Hp30 maximum >= 5-",
+        "split": "validation",
+        "labeled_blocks": 14614,
+        "storm_blocks": 931,
+        "storm_share": 0.06370603530860819,
+        "onsets": 458
+      },
+      {
+        "definition": "Hp30 maximum >= 5-",
+        "split": "test",
+        "labeled_blocks": 17015,
+        "storm_blocks": 1897,
+        "storm_share": 0.11148986188657067,
+        "onsets": 821
+      }
+    ],
+    "hpo_consistency_with_kp": {
+      "hp60": {
+        "pearson_r_with_kp": 0.9757982903036733,
+        "spearman_rho_with_kp": 0.972001740658328,
+        "mean_block_max_minus_kp": 0.4620069292840218,
+        "share_block_max_at_least_kp": 0.9369911923172056,
+        "share_within_one_third": 0.41882198586899244,
+        "storm_blocks_kp": 3797,
+        "storm_blocks_hp_max": 6731,
+        "storm_blocks_both": 3768,
+        "blocks_above_9": 38,
+        "blocks_compared": 92987
+      },
+      "hp30": {
+        "pearson_r_with_kp": 0.9709519782892565,
+        "spearman_rho_with_kp": 0.9673101284796369,
+        "mean_block_max_minus_kp": 0.6926016790877578,
+        "share_block_max_at_least_kp": 0.9807822598857905,
+        "share_within_one_third": 0.20426511232752964,
+        "storm_blocks_kp": 3797,
+        "storm_blocks_hp_max": 8898,
+        "storm_blocks_both": 3795,
+        "blocks_above_9": 44,
+        "blocks_compared": 92987
+      }
+    },
+    "hp30_blocks_above_9": 44,
+    "kp_onsets_preceded_by_storm_training": {
+      "Hp60 max \u2265 5\u2212": 0.3235759493670886,
+      "Hp30 max \u2265 5\u2212": 0.46044303797468356,
+      "SYM-H \u2264 \u221250 nT": 0.20569620253164558,
+      "Dst \u2264 \u221250 nT": 0.17405063291139242,
+      "SYM-H \u2264 \u2212100 nT": 0.015031645569620253,
+      "Dst \u2264 \u2212100 nT": 0.01740506329113924
+    },
+    "symh_minus_dst_offset_by_period": {
+      "training": {
+        "hours": 184074,
+        "median_offset_nT": 0.9333333333333336,
+        "mean_offset_nT": 1.2952773522242866,
+        "iqr_nT": 8.733333333333334,
+        "pearson_r_hourly": 0.938232629419518
+      },
+      "validation": {
+        "hours": 43842,
+        "median_offset_nT": 0.9833333333333338,
+        "mean_offset_nT": 1.2655037787205572,
+        "iqr_nT": 6.683333333333334,
+        "pearson_r_hourly": 0.912896006013521
+      },
+      "test": {
+        "hours": 51045,
+        "median_offset_nT": -3.216666666666667,
+        "mean_offset_nT": -3.343632089332942,
+        "iqr_nT": 5.666666666666667,
+        "pearson_r_hourly": 0.9769510609453285
+      }
+    }
+  },
+  "caveats": [
+    "Dst from 2021 on is the provisional WDC Kyoto version (final Dst covers 1957-2020), whose baseline is determined differently; the hourly SYM-H minus Dst offset changes from about +1 nT (1995-2020) to about -3 nT (2021-2026). Dst labels in the test period are therefore not comparable with earlier years; SYM-H is the primary ring-current target.",
+    "AE is incomplete in 2026 (0.15% of test blocks missing).",
+    "Hpo storm labels use the block maximum and are broader than the Kp label (about 1.7-2.2 times as many storm blocks)."
+  ],
+  "checks_passed": [
+    "Notebook 03 forecast table and both OMNI files verified by SHA-256",
+    "GFZ Hpo v3.0 files: 30-line header, continuous intervals, midpoints, D flag, grid of thirds",
+    "SYM-H and AE in omni_all.csv equal omni_min2024.asc minute by minute",
+    "no residual fill values; SYM-H and AE whole nT; AE non-negative",
+    "preceding-block values equal the target values wherever both exist",
+    "every onset is a storm block",
+    "parquet round trip"
+  ],
+  "files": {
+    "additional_targets": {
+      "path": "Nooshin/results/notebook_03b/additional_targets.parquet",
+      "sha256": "f46f1fba2312f4714eb73dca2bc0e573e308a806bbfb1722f4625de0f9568485"
+    },
+    "table_availability_symh_ae_dst": {
+      "path": "Nooshin/results/notebook_03b/tables/availability_symh_ae_dst.csv",
+      "sha256": "ea1f4f9cf64e904f4109033eb61fcdca78ecff113a1f00cb08a621d75b227e02"
+    },
+    "table_strongest_symh_blocks": {
+      "path": "Nooshin/results/notebook_03b/tables/strongest_symh_blocks.csv",
+      "sha256": "034314042ab3361ca81dd183d9bde8a524387b0e2926d58ea58a6895e5ee8ae5"
+    },
+    "table_hpo_consistency_with_kp": {
+      "path": "Nooshin/results/notebook_03b/tables/hpo_consistency_with_kp.csv",
+      "sha256": "e785e85ef1906e8707ddb9fcecf3001d5fae9cc1385838ae43cd9d4dc0dc1235"
+    },
+    "table_hpo_blocks_above_9": {
+      "path": "Nooshin/results/notebook_03b/tables/hpo_blocks_above_9.csv",
+      "sha256": "b0548fec281f64e8432888f4c736da74af059abf2aa5acc9245a86e32befb747"
+    },
+    "table_storm_labels_and_onsets": {
+      "path": "Nooshin/results/notebook_03b/tables/storm_labels_and_onsets.csv",
+      "sha256": "5ddea7e2dbff3b1c7269675f8a4029970b4662e2c5f562e88e8903f60d418940"
+    },
+    "table_storm_definition_agreement": {
+      "path": "Nooshin/results/notebook_03b/tables/storm_definition_agreement.csv",
+      "sha256": "88f607efb4a19c6898f68f9f02e056617216758647c6372339df275b0eb5a09b"
+    },
+    "table_kp_onsets_preceded_by_other_definitions": {
+      "path": "Nooshin/results/notebook_03b/tables/kp_onsets_preceded_by_other_definitions.csv",
+      "sha256": "eb176a55904e0477754fd2bbff729dfef6ceb2049939a408cb889e429238eb65"
+    },
+    "table_symh_minus_dst_offset_by_period": {
+      "path": "Nooshin/results/notebook_03b/tables/symh_minus_dst_offset_by_period.csv",
+      "sha256": "0d0ebec596b8789384197f3ca3c6ae2f3dea8bbb9b4a8b075e0a9a6a55869984"
+    },
+    "table_symh_minus_dst_offset_by_year": {
+      "path": "Nooshin/results/notebook_03b/tables/symh_minus_dst_offset_by_year.csv",
+      "sha256": "e4849f450616ec6117d06f72a4c3592a33f0d8c80197b91a41c9bbac8dce24b6"
+    }
+  },
+  "figures": [
+    "Nooshin/results/notebook_03b/figures/availability_additional_targets.png",
+    "Nooshin/results/notebook_03b/figures/hp60_block_max_vs_kp.png",
+    "Nooshin/results/notebook_03b/figures/storm_definition_agreement_training.png",
+    "Nooshin/results/notebook_03b/figures/storm_onsets_per_year_by_definition.png",
+    "Nooshin/results/notebook_03b/figures/symh_minus_dst_offset_per_year.png"
+  ],
+  "next": "Multi-task sequence models (GRU) with Kp, Hp30, Hp60, SYM-H and AE targets, compared with the single-target models of Notebook 05; final comparison on the test periods in Notebook 07."
+}

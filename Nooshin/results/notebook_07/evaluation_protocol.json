@@ -1,0 +1,99 @@
+{
+  "title": "SolarSentinel final test: pre-registered evaluation protocol",
+  "written_utc": "2026-12-03T11:55:11+00:00",
+  "statement": "Written in Notebook 07, Section 2, before any score on 2021-2026 was computed. Nothing below is changed after test scores are seen.",
+  "forecasts": {
+    "Persistence": "Notebook 03",
+    "Climatology (month x UT)": "Notebook 03",
+    "Newell regression": "Notebook 03 (persistence where solar wind is missing)",
+    "LightGBM": "Notebook 04",
+    "TCN": "Notebook 05",
+    "PatchTST": "Notebook 05",
+    "GRU, mean of 3 seeds": "Notebook 05b",
+    "GRU, seed ensemble": "Notebook 07 (mean of the three Notebook 05b seeds; rules from training and validation)",
+    "Multi-task GRU, mean of 3 seeds": "Notebook 05b",
+    "Chronos-2, Kp only, zero-shot": "Notebook 06",
+    "Chronos-2, with covariates, zero-shot": "Notebook 06",
+    "Chronos-2, with covariates, fine-tuned": "Notebook 06",
+    "TabPFN-2, tabular features": "Notebook 06"
+  },
+  "target": "Kp of the 3-hour block starting 59 min after availability (Notebook 03); storm = Kp >= 5- (G1); sensitivity: Kp >= 5o",
+  "labels": "Targets are compared with the official GFZ Kp (Section 3). Where a GFZ definitive value differs from the label, the GFZ value is used. Blocks still preliminary at GFZ are scored, their share is reported, and results on definitive blocks only are reported as a sensitivity check.",
+  "periods": {
+    "primary": "test_2021_2025 (14,606 forecasts)",
+    "secondary": "holdout_2026 (2,409 forecasts)"
+  },
+  "primary_comparisons": [
+    "H1: RMSE of Kp, GRU (mean of 3 seeds) minus LightGBM, test 2021-2025",
+    "H2: HSS of the primary warning, GRU (mean of 3 seeds) minus LightGBM, test 2021-2025",
+    "H3: RMSE of Kp, GRU (mean of 3 seeds) minus persistence, test 2021-2025",
+    "H4: RMSE of Kp, TabPFN-2 minus LightGBM, test 2021-2025 (foundation model against trained model)"
+  ],
+  "secondary": "all other forecasts, metrics, periods and subgroups are exploratory; 95% intervals are reported without correction for multiple comparisons",
+  "metrics": [
+    "RMSE, MAE, bias of Kp",
+    "RMSE of Kp on storm targets",
+    "mean pinball loss of the 10/50/90% quantiles",
+    "Brier score, log loss, AUC, ECE (10 bins) of the storm probability",
+    "HSS, POD, FAR, frequency bias and onset POD of the primary warning",
+    "coverage, width and interval score (alpha = 0.2) of the 80% interval"
+  ],
+  "bootstrap": {
+    "block_forecasts": 216,
+    "samples": 2000,
+    "seed": 43,
+    "type": "paired moving-block bootstrap, 95% percentile intervals"
+  },
+  "subgroups": [
+    "each calendar year",
+    "forecasts with fresh solar wind (eligible, Notebook 03)",
+    "observed Kp level"
+  ],
+  "events": {
+    "storm_event": "maximal run of consecutive 3-hour target blocks with Kp >= 5-",
+    "event_detected": "at least one warning for a block of the event",
+    "onset_detected": "warning for the first block of the event",
+    "false_alarm_episode": "maximal run of consecutive warned blocks with no storm block in the run or in the blocks directly before and after it"
+  },
+  "case_studies": {
+    "fixed": {
+      "May 2024": [
+        "2024-05-10T00:00:00Z",
+        "2024-05-12T21:00:00Z"
+      ]
+    },
+    "selected_from_labels_only": "the three other storm events in 2021-2026 with the highest maximum Kp (ties: longer event first)"
+  },
+  "seed_ensemble": {
+    "name": "GRU, seed ensemble",
+    "primary": "Upper 90% quantile of Kp",
+    "thresholds": {
+      "Storm probability": 0.28,
+      "Predicted Kp": 3.95,
+      "Upper 90% quantile of Kp": 5.15
+    },
+    "training_hss": {
+      "Storm probability": 0.5501906644013363,
+      "Predicted Kp": 0.5494011988155072,
+      "Upper 90% quantile of Kp": 0.5567302825302322
+    },
+    "cqr_global": 0.0,
+    "cqr_mondrian": [
+      0.0,
+      -0.00604891777038552,
+      -0.018058697382609346,
+      -0.008703231811523438
+    ],
+    "interval_kept": "Conformalized 80%, global",
+    "rule": "rules of Notebooks 04-06; interval variant chosen on validation"
+  },
+  "hp30_early_warning": {
+    "forecast": "maximum Hp30 of the target block, multi-task GRU, mean of 3 seeds",
+    "threshold": 4.7161000569661455,
+    "training_warning_rate": 0.046481306431109225,
+    "matched_kp_warning_rate": 0.046481306431109225,
+    "evaluation": "onset POD and event detection of Kp storms against the Kp warning of the GRU seed ensemble, with the same number of training warnings"
+  },
+  "operational_conditions": "persistence and LightGBM recomputed with the GFZ nowcast Kp (archive since 2019) as the last known Kp instead of the definitive value; sequence and foundation models are not recomputed",
+  "operational_forecasts": "NOAA SWPC 3-day forecasts (archived since March 2022) at their shortest lead time, scored on common blocks with a stated lead-time difference; GFZ forecasts are not archived and are not scored"
+}

@@ -1,0 +1,10 @@
+,value
+test forecasts with a nowcast,14606.0
+share of test forecasts,1.0
+nowcast equals definitive,0.6166643844995208
+differs by one third,0.36909489250992744
+differs by two thirds or more,0.014240722990551829
+mean difference (nowcast - definitive),0.010383860513944042
+mean absolute difference,0.1326167328495139
+storm level only in definitive,43.0
+storm level only in nowcast,49.0

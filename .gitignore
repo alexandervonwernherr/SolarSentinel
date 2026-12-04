@@ -238,3 +238,12 @@ mlruns
 
 # Karl: issue drafts not yet discussed with the team stay local (backup)
 Karl/issues/
+
+# Nooshin: large or re-downloadable files
+.venv-*/
+gfz_raw/
+Nooshin/results/notebook_06/models/
+Nooshin/results/notebook_07/swpc/*.txt
+Nooshin/results/notebook_07/gfz/*.wdc
+Nooshin/results/notebook_07/gfz/*.txt
+*.zip

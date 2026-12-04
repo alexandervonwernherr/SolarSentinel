@@ -1,0 +1,2448 @@
+{
+  "source_notebook": "06_foundation_models",
+  "created_utc": "2026-12-02T19:11:10+00:00",
+  "environment": {
+    "python": "3.11.18",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "packages": {
+      "torch": "2.15.0+cu132",
+      "chronos-forecasting": "2.3.2",
+      "tabpfn": "10.3.0",
+      "numpy": "2.4.6",
+      "pandas": "3.1.1",
+      "transformers": "5.25.0"
+    },
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_memory_gib": 8.0,
+    "kernel": ".venv-foundation"
+  },
+  "inputs": {
+    "notebook_03_handoff": {
+      "path": "Nooshin/results/notebook_03/notebook_03_handoff.json",
+      "sha256": "bb63aa2945a6a347418f9a74d980b95e907605adfc768160ebefee06b3e0b4ab"
+    },
+    "notebook_04_handoff": {
+      "path": "Nooshin/results/notebook_04/notebook_04_handoff.json",
+      "sha256": "1633d57aa829829699d97c0bc2cd9933f8d0fb467e32b06c9516dd1eaae1d788"
+    },
+    "notebook_05_handoff": {
+      "path": "Nooshin/results/notebook_05/notebook_05_handoff.json",
+      "sha256": "3affda9bc5a55cb1a0fd057a52a55cd0c7f5bf902e463b8582db47d286bbcab3"
+    },
+    "notebook_05b_handoff": {
+      "path": "Nooshin/results/notebook_05b/notebook_05b_handoff.json",
+      "sha256": "8e97b712d79d9139159d06a48c4e2536f5374588346f47a1554b9847524ad339"
+    }
+  },
+  "line_endings": {
+    "note": "text outputs of Notebooks 04 and 05 were converted from CRLF to LF by git; accepted when their checksum matches after restoring CRLF",
+    "files": [
+      "Nooshin/results/notebook_05/tables/cv_folds.csv"
+    ]
+  },
+  "design": {
+    "question": "can pretrained foundation models (time series: Chronos-2; tabular: TabPFN-2) match models trained on our data (LightGBM, GRU) for the 1-hour-ahead Kp forecast?",
+    "grid": {
+      "step_hours": 3,
+      "blocks": 101,
+      "first": "2.0",
+      "last": "7.0"
+    },
+    "chronos2": {
+      "repo": "amazon/chronos-2",
+      "commit": "29ec3766d36d6f73f0696f85560a422f50e8498c",
+      "parameters": 119477664,
+      "context_blocks": 512,
+      "prediction_steps": 2,
+      "target_step": "second step (the block starting one hour after issue)",
+      "covariates": [
+        "newell_max_3h",
+        "newell_mean_3h",
+        "kan_lee_max_3h",
+        "akasofu_max_30min",
+        "vbs_max_30min",
+        "bz_gsm_min_30min",
+        "bz_gsm_mean_3h",
+        "speed_mean_30min",
+        "pressure_max_30min",
+        "b_mag_max_30min",
+        "ut_sin",
+        "ut_cos"
+      ],
+      "quantile_levels": [
+        0.01,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95,
+        0.99
+      ],
+      "covariate_timing": "covariates of block t are the features of the window ending at the issue time of t; nothing after issue time enters",
+      "finetune": {
+        "finetune_mode": "full",
+        "learning_rate": 1e-06,
+        "num_steps": 1000,
+        "batch_size": 64,
+        "context_length": 512,
+        "prediction_length": 2,
+        "note": "package defaults of chronos-forecasting 2.3.2 except the batch size (64 instead of 256 series), chosen to fit into the GPU memory; not tuned"
+      },
+      "timing_ms_per_forecast": {
+        "False": 0.001776178483851254,
+        "True": 0.02356355683878064
+      }
+    },
+    "tabpfn2": {
+      "model": "TabPFN-2 regressor (ModelVersion.V2)",
+      "tabpfn": "10.3.0",
+      "features": [
+        "bz_gsm_mean_30min",
+        "bz_gsm_min_30min",
+        "bz_gsm_std_30min",
+        "bz_gsm_minutes_south_30min",
+        "bz_gsm_longest_south_run_30min",
+        "speed_mean_30min",
+        "speed_max_30min",
+        "speed_std_30min",
+        "density_mean_30min",
+        "density_max_30min",
+        "density_std_30min",
+        "pressure_mean_30min",
+        "pressure_max_30min",
+        "b_mag_mean_30min",
+        "b_mag_max_30min",
+        "newell_mean_30min",
+        "newell_max_30min",
+        "newell_sum_30min",
+        "coverage_share_30min",
+        "bz_gsm_mean_3h",
+        "bz_gsm_min_3h",
+        "bz_gsm_std_3h",
+        "bz_gsm_minutes_south_3h",
+        "bz_gsm_longest_south_run_3h",
+        "speed_mean_3h",
+        "speed_max_3h",
+        "speed_std_3h",
+        "density_mean_3h",
+        "density_max_3h",
+        "density_std_3h",
+        "pressure_mean_3h",
+        "pressure_max_3h",
+        "b_mag_mean_3h",
+        "b_mag_max_3h",
+        "newell_mean_3h",
+        "newell_max_3h",
+        "newell_sum_3h",
+        "coverage_share_3h",
+        "kp_last_completed_block",
+        "by_gsm_mean_30min",
+        "by_gsm_std_30min",
+        "bt_mean_30min",
+        "kan_lee_mean_30min",
+        "kan_lee_max_30min",
+        "akasofu_mean_30min",
+        "akasofu_max_30min",
+        "vbs_mean_30min",
+        "vbs_max_30min",
+        "plasma_coverage_share_30min",
+        "by_gsm_mean_3h",
+        "by_gsm_std_3h",
+        "bt_mean_3h",
+        "kan_lee_mean_3h",
+        "kan_lee_max_3h",
+        "akasofu_mean_3h",
+        "akasofu_max_3h",
+        "vbs_mean_3h",
+        "vbs_max_3h",
+        "plasma_coverage_share_3h",
+        "season_sin",
+        "season_cos",
+        "ut_sin",
+        "ut_cos",
+        "joint_observed_minutes",
+        "joint_age_minutes",
+        "age_minutes_bz_gsm",
+        "age_minutes_speed",
+        "age_minutes_density"
+      ],
+      "context_rows": 10000,
+      "quantile_levels": [
+        0.01,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95,
+        0.99
+      ],
+      "settings": "TabPFN-2 defaults (n_estimators='auto')",
+      "checkpoint": {
+        "file": "tabpfn-v2-regressor.ckpt",
+        "sha256": "2ab5a07d5c41dfe6db9aa7ae106fc6de898326c2765be66505a07e2868c10736"
+      },
+      "point_forecast": "mean",
+      "license_note": "TabPFN-2 weights (ModelVersion.V2), Apache-2.0 with attribution; no login"
+    },
+    "storm_probability": "1 - F(4.5), F interpolated linearly between the 21 quantile levels",
+    "folds_by_target_year": [
+      [
+        1995,
+        1997
+      ],
+      [
+        1998,
+        2000
+      ],
+      [
+        2001,
+        2003
+      ],
+      [
+        2004,
+        2006
+      ],
+      [
+        2007,
+        2009
+      ],
+      [
+        2010,
+        2012
+      ],
+      [
+        2013,
+        2015
+      ]
+    ],
+    "purge_days": 3,
+    "seeds": "43 + fold index; final 43",
+    "rules": "thresholds and conformal margins fixed on training-year forecasts (zero-shot: out of sample; fine-tuned and TabPFN-2: out of fold), as in Notebooks 04-05b",
+    "bootstrap": {
+      "block_forecasts": 216,
+      "samples": 2000,
+      "seed": 43
+    }
+  },
+  "rules_fixed_on_training": {
+    "chronos_zero_shot_kp_only": {
+      "label": "Chronos-2, Kp only, zero-shot",
+      "thresholds": {
+        "Storm probability": 0.22,
+        "Predicted Kp": 3.7,
+        "Upper 90% quantile of Kp": 5.2
+      },
+      "primary": "Upper 90% quantile of Kp",
+      "training_hss": {
+        "Storm probability": 0.3699147272886117,
+        "Predicted Kp": 0.36208524184039026,
+        "Upper 90% quantile of Kp": 0.37168667116626
+      },
+      "cqr_global": 0.03996622562408447,
+      "cqr_mondrian": [
+        0.045026302337646484,
+        0.034850676854451645,
+        -0.030528227488200166,
+        0.029387315114338897
+      ],
+      "interval_kept": "Conformalized 80%, Mondrian",
+      "raw_coverage_training": 0.768669122200854,
+      "raw_width_training": 2.3508050467921824
+    },
+    "chronos_zero_shot_covariates": {
+      "label": "Chronos-2, with covariates, zero-shot",
+      "thresholds": {
+        "Storm probability": 0.25,
+        "Predicted Kp": 3.95,
+        "Upper 90% quantile of Kp": 5.0
+      },
+      "primary": "Upper 90% quantile of Kp",
+      "training_hss": {
+        "Storm probability": 0.48342410723494045,
+        "Predicted Kp": 0.4793080185708107,
+        "Upper 90% quantile of Kp": 0.48464990509747563
+      },
+      "cqr_global": 0.1581787268320718,
+      "cqr_mondrian": [
+        0.11679848035176599,
+        0.23824858665466309,
+        0.23802288373311375,
+        0.33725595474243164
+      ],
+      "interval_kept": "Conformalized 80%, Mondrian",
+      "raw_coverage_training": 0.710991231787216,
+      "raw_width_training": 1.6448934104828719
+    },
+    "chronos_finetuned_covariates": {
+      "label": "Chronos-2, with covariates, fine-tuned",
+      "thresholds": {
+        "Storm probability": 0.24,
+        "Predicted Kp": 3.95,
+        "Upper 90% quantile of Kp": 4.85
+      },
+      "primary": "Storm probability",
+      "training_hss": {
+        "Storm probability": 0.5030785127792162,
+        "Predicted Kp": 0.4972603447313399,
+        "Upper 90% quantile of Kp": 0.5022047556215556
+      },
+      "cqr_global": 0.15209197998046875,
+      "cqr_mondrian": [
+        0.12085308631261193,
+        0.22344970703125,
+        0.22042020161946585,
+        0.2596766153971357
+      ],
+      "interval_kept": "Conformalized 80%, Mondrian",
+      "raw_coverage_training": 0.7037550115714333,
+      "raw_width_training": 1.58349333999268
+    },
+    "tabpfn2": {
+      "label": "TabPFN-2, tabular features",
+      "thresholds": {
+        "Storm probability": 0.33,
+        "Predicted Kp": 4.15,
+        "Upper 90% quantile of Kp": 5.3
+      },
+      "primary": "Upper 90% quantile of Kp",
+      "training_hss": {
+        "Storm probability": 0.5419722493267326,
+        "Predicted Kp": 0.5408714821836201,
+        "Upper 90% quantile of Kp": 0.5424536215447922
+      },
+      "cqr_global": 0.00854624311129254,
+      "cqr_mondrian": [
+        0.006219625473022461,
+        0.011035283406575669,
+        0.04178492228190134,
+        0.0681769847869873
+      ],
+      "interval_kept": "Conformalized 80%, global",
+      "raw_coverage_training": 0.7786596694807523,
+      "raw_width_training": 1.6663871576349847
+    }
+  },
+  "training_oof": [
+    {
+      "forecast": "Chronos-2, Kp only, zero-shot",
+      "RMSE of Kp": 1.0046030274041575,
+      "MAE of Kp": 0.7542433708791869,
+      "bias of Kp": -0.10090633185043718,
+      "RMSE, storm targets": 2.2575240226959545,
+      "Brier score": 0.03420263097648122
+    },
+    {
+      "forecast": "Chronos-2, with covariates, zero-shot",
+      "RMSE of Kp": 0.856299197437765,
+      "MAE of Kp": 0.6402694904381789,
+      "bias of Kp": -0.08996693042545188,
+      "RMSE, storm targets": 1.7821663124828955,
+      "Brier score": 0.029822011213690342
+    },
+    {
+      "forecast": "Persistence",
+      "RMSE of Kp": 1.0862855841020425,
+      "MAE of Kp": 0.8104729619609505,
+      "bias of Kp": -0.00015754533502830375,
+      "RMSE, storm targets": 1.9174938251585676,
+      "Brier score": null
+    },
+    {
+      "forecast": "LightGBM (out of fold)",
+      "RMSE of Kp": 0.7594234822138736,
+      "MAE of Kp": 0.573962641233626,
+      "bias of Kp": 0.0011147507088205542,
+      "RMSE, storm targets": 1.5528990089297046,
+      "Brier score": 0.026429782148633625
+    },
+    {
+      "forecast": "GRU, mean of 3 seeds (out of fold)",
+      "RMSE of Kp": 0.7430238958729541,
+      "MAE of Kp": 0.5590529159527619,
+      "bias of Kp": -0.009188001092209672,
+      "RMSE, storm targets": 1.536476525013293,
+      "Brier score": 0.0257590152323246
+    },
+    {
+      "forecast": "Chronos-2, with covariates, fine-tuned (out of fold)",
+      "RMSE of Kp": 0.8143559410251179,
+      "MAE of Kp": 0.6113340544689225,
+      "bias of Kp": -0.07270384548932778,
+      "RMSE, storm targets": 1.742219511338428,
+      "Brier score": 0.028673421727576167
+    },
+    {
+      "forecast": "TabPFN-2, tabular features (out of fold)",
+      "RMSE of Kp": 0.7750830639597471,
+      "MAE of Kp": 0.5878625923696661,
+      "bias of Kp": 0.0027707498134623724,
+      "RMSE, storm targets": 1.5956677499769132,
+      "Brier score": 0.026452461762815786
+    }
+  ],
+  "quantile_calibration_training": [
+    {
+      "variant": "Chronos-2, Kp only, zero-shot",
+      "nominal level": 0.01,
+      "observed share": 0.04457446461749079
+    },
+    {
+      "variant": "Chronos-2, Kp only, zero-shot",
+      "nominal level": 0.05,
+      "observed share": 0.0894422895139998
+    },
+    {
+      "variant": "Chronos-2, Kp only, zero-shot",
+      "nominal level": 0.1,
+      "observed share": 0.13314482219107532
+    },
+    {
+      "variant": "Chronos-2, Kp only, zero-shot",
+      "nominal level": 0.15,
+      "observed share": 0.17614654975716287
+    },
+    {
+      "variant": "Chronos-2, Kp only, zero-shot",
+      "nominal level": 0.2,
+      "observed share": 0.22011799602333845
+    },
+    {
+      "variant": "Chronos-2, Kp only, zero-shot",
+      "nominal level": 0.25,
+      "observed share": 0.2648391407803384
+    },
+    {
+      "variant": "Chronos-2, Kp only, zero-shot",
+      "nominal level": 0.3,
+      "observed share": 0.3112960005215294
+    },
+    {
+      "variant": "Chronos-2, Kp only, zero-shot",
+      "nominal level": 0.35,
+      "observed share": 0.35740245770722645
+    },
+    {
+      "variant": "Chronos-2, Kp only, zero-shot",
+      "nominal level": 0.4,
+      "observed share": 0.40535871443006616
+    },
+    {
+      "variant": "Chronos-2, Kp only, zero-shot",
+      "nominal level": 0.45,
+      "observed share": 0.4531682910133968
+    },
+    {
+      "variant": "Chronos-2, Kp only, zero-shot",
+      "nominal level": 0.5,
+      "observed share": 0.5035610678314156
+    },
+    {
+      "variant": "Chronos-2, Kp only, zero-shot",
+      "nominal level": 0.55,
+      "observed share": 0.552870041396395
+    },
+    {
+      "variant": "Chronos-2, Kp only, zero-shot",
+      "nominal level": 0.6,
+      "observed share": 0.6014863587470256
+    },
+    {
+      "variant": "Chronos-2, Kp only, zero-shot",
+      "nominal level": 0.65,
+      "observed share": 0.6472016688940317
+    },
+    {
+      "variant": "Chronos-2, Kp only, zero-shot",
+      "nominal level": 0.7,
+      "observed share": 0.6990286515205841
+    },
+    {
+      "variant": "Chronos-2, Kp only, zero-shot",
+      "nominal level": 0.75,
+      "observed share": 0.749877766550409
+    },
+    {
+      "variant": "Chronos-2, Kp only, zero-shot",
+      "nominal level": 0.8,
+      "observed share": 0.8006290948205613
+    },
+    {
+      "variant": "Chronos-2, Kp only, zero-shot",
+      "nominal level": 0.85,
+      "observed share": 0.8499788128687376
+    },
+    {
+      "variant": "Chronos-2, Kp only, zero-shot",
+      "nominal level": 0.9,
+      "observed share": 0.8970142442713257
+    },
+    {
+      "variant": "Chronos-2, Kp only, zero-shot",
+      "nominal level": 0.95,
+      "observed share": 0.9475862968154112
+    },
+    {
+      "variant": "Chronos-2, Kp only, zero-shot",
+      "nominal level": 0.99,
+      "observed share": 0.987434401382053
+    },
+    {
+      "variant": "Chronos-2, with covariates, zero-shot",
+      "nominal level": 0.01,
+      "observed share": 0.04536490759151211
+    },
+    {
+      "variant": "Chronos-2, with covariates, zero-shot",
+      "nominal level": 0.05,
+      "observed share": 0.09424198963460348
+    },
+    {
+      "variant": "Chronos-2, with covariates, zero-shot",
+      "nominal level": 0.1,
+      "observed share": 0.14921444636396233
+    },
+    {
+      "variant": "Chronos-2, with covariates, zero-shot",
+      "nominal level": 0.15,
+      "observed share": 0.19932201179960235
+    },
+    {
+      "variant": "Chronos-2, with covariates, zero-shot",
+      "nominal level": 0.2,
+      "observed share": 0.246740441344242
+    },
+    {
+      "variant": "Chronos-2, with covariates, zero-shot",
+      "nominal level": 0.25,
+      "observed share": 0.291567521757554
+    },
+    {
+      "variant": "Chronos-2, with covariates, zero-shot",
+      "nominal level": 0.3,
+      "observed share": 0.33603605071873266
+    },
+    {
+      "variant": "Chronos-2, with covariates, zero-shot",
+      "nominal level": 0.35,
+      "observed share": 0.3765197692232472
+    },
+    {
+      "variant": "Chronos-2, with covariates, zero-shot",
+      "nominal level": 0.4,
+      "observed share": 0.4156915153688191
+    },
+    {
+      "variant": "Chronos-2, with covariates, zero-shot",
+      "nominal level": 0.45,
+      "observed share": 0.4548877082043092
+    },
+    {
+      "variant": "Chronos-2, with covariates, zero-shot",
+      "nominal level": 0.5,
+      "observed share": 0.4972701196258027
+    },
+    {
+      "variant": "Chronos-2, with covariates, zero-shot",
+      "nominal level": 0.55,
+      "observed share": 0.5363848234948988
+    },
+    {
+      "variant": "Chronos-2, with covariates, zero-shot",
+      "nominal level": 0.6,
+      "observed share": 0.576901137585971
+    },
+    {
+      "variant": "Chronos-2, with covariates, zero-shot",
+      "nominal level": 0.65,
+      "observed share": 0.6156654388995729
+    },
+    {
+      "variant": "Chronos-2, with covariates, zero-shot",
+      "nominal level": 0.7,
+      "observed share": 0.6584552951530362
+    },
+    {
+      "variant": "Chronos-2, with covariates, zero-shot",
+      "nominal level": 0.75,
+      "observed share": 0.7027852928713452
+    },
+    {
+      "variant": "Chronos-2, with covariates, zero-shot",
+      "nominal level": 0.8,
+      "observed share": 0.7471152905896541
+    },
+    {
+      "variant": "Chronos-2, with covariates, zero-shot",
+      "nominal level": 0.85,
+      "observed share": 0.7952589719351999
+    },
+    {
+      "variant": "Chronos-2, with covariates, zero-shot",
+      "nominal level": 0.9,
+      "observed share": 0.8436471201799276
+    },
+    {
+      "variant": "Chronos-2, with covariates, zero-shot",
+      "nominal level": 0.95,
+      "observed share": 0.9059372860914632
+    },
+    {
+      "variant": "Chronos-2, with covariates, zero-shot",
+      "nominal level": 0.99,
+      "observed share": 0.968333387659311
+    },
+    {
+      "variant": "Chronos-2, with covariates, fine-tuned",
+      "nominal level": 0.01,
+      "observed share": 0.048681508523745885
+    },
+    {
+      "variant": "Chronos-2, with covariates, fine-tuned",
+      "nominal level": 0.05,
+      "observed share": 0.10213827047817725
+    },
+    {
+      "variant": "Chronos-2, with covariates, fine-tuned",
+      "nominal level": 0.1,
+      "observed share": 0.15903386681443335
+    },
+    {
+      "variant": "Chronos-2, with covariates, fine-tuned",
+      "nominal level": 0.15,
+      "observed share": 0.21011929984680075
+    },
+    {
+      "variant": "Chronos-2, with covariates, fine-tuned",
+      "nominal level": 0.2,
+      "observed share": 0.25790442974021316
+    },
+    {
+      "variant": "Chronos-2, with covariates, fine-tuned",
+      "nominal level": 0.25,
+      "observed share": 0.3025359366341797
+    },
+    {
+      "variant": "Chronos-2, with covariates, fine-tuned",
+      "nominal level": 0.3,
+      "observed share": 0.34609178917174616
+    },
+    {
+      "variant": "Chronos-2, with covariates, fine-tuned",
+      "nominal level": 0.35,
+      "observed share": 0.3868770168519183
+    },
+    {
+      "variant": "Chronos-2, with covariates, fine-tuned",
+      "nominal level": 0.4,
+      "observed share": 0.42696143942110243
+    },
+    {
+      "variant": "Chronos-2, with covariates, fine-tuned",
+      "nominal level": 0.45,
+      "observed share": 0.4651879135565044
+    },
+    {
+      "variant": "Chronos-2, with covariates, fine-tuned",
+      "nominal level": 0.5,
+      "observed share": 0.5067472864174191
+    },
+    {
+      "variant": "Chronos-2, with covariates, fine-tuned",
+      "nominal level": 0.55,
+      "observed share": 0.5467502200202092
+    },
+    {
+      "variant": "Chronos-2, with covariates, fine-tuned",
+      "nominal level": 0.6,
+      "observed share": 0.5893526516509665
+    },
+    {
+      "variant": "Chronos-2, with covariates, fine-tuned",
+      "nominal level": 0.65,
+      "observed share": 0.6278480393754685
+    },
+    {
+      "variant": "Chronos-2, with covariates, fine-tuned",
+      "nominal level": 0.7,
+      "observed share": 0.6705238110759804
+    },
+    {
+      "variant": "Chronos-2, with covariates, fine-tuned",
+      "nominal level": 0.75,
+      "observed share": 0.71363147429838
+    },
+    {
+      "variant": "Chronos-2, with covariates, fine-tuned",
+      "nominal level": 0.8,
+      "observed share": 0.7590615730630073
+    },
+    {
+      "variant": "Chronos-2, with covariates, fine-tuned",
+      "nominal level": 0.85,
+      "observed share": 0.8044835229309951
+    },
+    {
+      "variant": "Chronos-2, with covariates, fine-tuned",
+      "nominal level": 0.9,
+      "observed share": 0.8498891750057042
+    },
+    {
+      "variant": "Chronos-2, with covariates, fine-tuned",
+      "nominal level": 0.95,
+      "observed share": 0.9073063007268816
+    },
+    {
+      "variant": "Chronos-2, with covariates, fine-tuned",
+      "nominal level": 0.99,
+      "observed share": 0.9642670882362528
+    },
+    {
+      "variant": "TabPFN-2, tabular features",
+      "nominal level": 0.01,
+      "observed share": 0.04221128459206623
+    },
+    {
+      "variant": "TabPFN-2, tabular features",
+      "nominal level": 0.05,
+      "observed share": 0.08281723654617165
+    },
+    {
+      "variant": "TabPFN-2, tabular features",
+      "nominal level": 0.1,
+      "observed share": 0.1328596108086965
+    },
+    {
+      "variant": "TabPFN-2, tabular features",
+      "nominal level": 0.15,
+      "observed share": 0.18224192444343038
+    },
+    {
+      "variant": "TabPFN-2, tabular features",
+      "nominal level": 0.2,
+      "observed share": 0.23177906711431273
+    },
+    {
+      "variant": "TabPFN-2, tabular features",
+      "nominal level": 0.25,
+      "observed share": 0.27973532383715244
+    },
+    {
+      "variant": "TabPFN-2, tabular features",
+      "nominal level": 0.3,
+      "observed share": 0.32866944815671956
+    },
+    {
+      "variant": "TabPFN-2, tabular features",
+      "nominal level": 0.35,
+      "observed share": 0.3785732911763747
+    },
+    {
+      "variant": "TabPFN-2, tabular features",
+      "nominal level": 0.4,
+      "observed share": 0.42661103686560836
+    },
+    {
+      "variant": "TabPFN-2, tabular features",
+      "nominal level": 0.45,
+      "observed share": 0.47462433586492386
+    },
+    {
+      "variant": "TabPFN-2, tabular features",
+      "nominal level": 0.5,
+      "observed share": 0.5211545356758696
+    },
+    {
+      "variant": "TabPFN-2, tabular features",
+      "nominal level": 0.55,
+      "observed share": 0.5670735682388605
+    },
+    {
+      "variant": "TabPFN-2, tabular features",
+      "nominal level": 0.6,
+      "observed share": 0.6128133250757848
+    },
+    {
+      "variant": "TabPFN-2, tabular features",
+      "nominal level": 0.65,
+      "observed share": 0.659995436617882
+    },
+    {
+      "variant": "TabPFN-2, tabular features",
+      "nominal level": 0.7,
+      "observed share": 0.7064930408422699
+    },
+    {
+      "variant": "TabPFN-2, tabular features",
+      "nominal level": 0.75,
+      "observed share": 0.751132696632876
+    },
+    {
+      "variant": "TabPFN-2, tabular features",
+      "nominal level": 0.8,
+      "observed share": 0.7962938818084031
+    },
+    {
+      "variant": "TabPFN-2, tabular features",
+      "nominal level": 0.85,
+      "observed share": 0.8427833371361517
+    },
+    {
+      "variant": "TabPFN-2, tabular features",
+      "nominal level": 0.9,
+      "observed share": 0.8902751067505459
+    },
+    {
+      "variant": "TabPFN-2, tabular features",
+      "nominal level": 0.95,
+      "observed share": 0.9393803578995403
+    },
+    {
+      "variant": "TabPFN-2, tabular features",
+      "nominal level": 0.99,
+      "observed share": 0.9830421460934189
+    }
+  ],
+  "validation_2016_2020": {
+    "summary": [
+      {
+        "forecast": "Persistence",
+        "primary warning": "Kp of the last completed block >= 5-",
+        "kept interval": "none",
+        "RMSE of Kp": 1.0202435282300077,
+        "MAE of Kp": 0.7709730395511154,
+        "bias of Kp": 0.0007527028876419869,
+        "RMSE of Kp, storm targets": 1.8725063933767263,
+        "Brier score": null,
+        "log loss": null,
+        "AUC": null,
+        "ECE": null,
+        "HSS, primary warning": 0.3191402647380482,
+        "POD": 0.336231884057971,
+        "FAR": 0.6657060518731989,
+        "frequency bias": 1.0057971014492753,
+        "onset POD": 0.17204301075268819,
+        "interval coverage": null,
+        "interval width": null,
+        "mean interval score": null
+      },
+      {
+        "forecast": "Chronos-2, Kp only, zero-shot",
+        "primary warning": "Upper 90% quantile of Kp >= 5.2",
+        "kept interval": "Conformalized 80%, Mondrian",
+        "RMSE of Kp": 0.9307884050313749,
+        "MAE of Kp": 0.7036455335126708,
+        "bias of Kp": -0.11139190666505676,
+        "RMSE of Kp, storm targets": 2.3192615857844694,
+        "Brier score": 0.019695185516637317,
+        "log loss": 0.09743053169689928,
+        "AUC": 0.8796107097477963,
+        "ECE": 0.0027047825770993516,
+        "HSS, primary warning": 0.3014264989152618,
+        "POD": 0.30434782608695654,
+        "FAR": 0.668769716088328,
+        "frequency bias": 0.9188405797101449,
+        "onset POD": 0.17204301075268819,
+        "interval coverage": 0.8002600246339127,
+        "interval width": 2.251066680837355,
+        "mean interval score": 3.0740028239790367
+      },
+      {
+        "forecast": "Chronos-2, with covariates, zero-shot",
+        "primary warning": "Upper 90% quantile of Kp >= 5",
+        "kept interval": "Conformalized 80%, Mondrian",
+        "RMSE of Kp": 0.7877062323526715,
+        "MAE of Kp": 0.5975037942104361,
+        "bias of Kp": -0.1017370478306464,
+        "RMSE of Kp, storm targets": 1.7345697028497402,
+        "Brier score": 0.01699491852382899,
+        "log loss": 0.08494949614628564,
+        "AUC": 0.9159844844555086,
+        "ECE": 0.007392573153935533,
+        "HSS, primary warning": 0.4441674423963648,
+        "POD": 0.4579710144927536,
+        "FAR": 0.5433526011560693,
+        "frequency bias": 1.0028985507246377,
+        "onset POD": 0.23118279569892472,
+        "interval coverage": 0.800396879704393,
+        "interval width": 1.8262885107983098,
+        "mean interval score": 2.6191540865258935
+      },
+      {
+        "forecast": "Chronos-2, with covariates, fine-tuned",
+        "primary warning": "Storm probability >= 0.24",
+        "kept interval": "Conformalized 80%, Mondrian",
+        "RMSE of Kp": 0.7527724426668844,
+        "MAE of Kp": 0.5685803448876284,
+        "bias of Kp": -0.09680333669184764,
+        "RMSE of Kp, storm targets": 1.745702730539185,
+        "Brier score": 0.01655088841349759,
+        "log loss": 0.08994711224403391,
+        "AUC": 0.9072647606395134,
+        "ECE": 0.010224803999483561,
+        "HSS, primary warning": 0.44532021680837053,
+        "POD": 0.4057971014492754,
+        "FAR": 0.47761194029850745,
+        "frequency bias": 0.7768115942028986,
+        "onset POD": 0.16666666666666666,
+        "interval coverage": 0.7984124811824278,
+        "interval width": 1.7451536636664475,
+        "mean interval score": 2.5120961668826247
+      },
+      {
+        "forecast": "TabPFN-2, tabular features",
+        "primary warning": "Upper 90% quantile of Kp >= 5.3",
+        "kept interval": "Conformalized 80%, global",
+        "RMSE of Kp": 0.7195269855200392,
+        "MAE of Kp": 0.564436458069261,
+        "bias of Kp": 0.10430475773569273,
+        "RMSE of Kp, storm targets": 1.4248074842647538,
+        "Brier score": 0.015395247551627831,
+        "log loss": 0.06250849227571482,
+        "AUC": 0.952898804644913,
+        "ECE": 0.002289763660933906,
+        "HSS, primary warning": 0.4697091943633524,
+        "POD": 0.4463768115942029,
+        "FAR": 0.47796610169491527,
+        "frequency bias": 0.855072463768116,
+        "onset POD": 0.1935483870967742,
+        "interval coverage": 0.7811687423019023,
+        "interval width": 1.5455240317413053,
+        "mean interval score": 2.426303235877109
+      },
+      {
+        "forecast": "LightGBM",
+        "primary warning": "rule of Notebook 04",
+        "kept interval": "Conformalized 80%, global",
+        "RMSE of Kp": 0.6978324348210457,
+        "MAE of Kp": 0.5420642803092288,
+        "bias of Kp": 0.08941293354852158,
+        "RMSE of Kp, storm targets": 1.3713760608840182,
+        "Brier score": 0.014909647763744696,
+        "log loss": 0.054348004990026656,
+        "AUC": 0.9647150354320352,
+        "ECE": 0.0025260454301287687,
+        "HSS, primary warning": 0.4973018637905204,
+        "POD": 0.5333333333333333,
+        "FAR": 0.5119363395225465,
+        "frequency bias": 1.0927536231884059,
+        "onset POD": 0.3064516129032258,
+        "interval coverage": 0.7938962638565759,
+        "interval width": 1.7060117923244718,
+        "mean interval score": 2.3330046090235323
+      },
+      {
+        "forecast": "GRU, mean of 3 seeds",
+        "primary warning": "seed 43: Upper 90% quantile of Kp >= 5.05; seed 143: Upper 90% quantile of Kp >= 5.15; seed 243: Upper 90% quantile of Kp >= 5.25",
+        "kept interval": "Conformalized 80%, Mondrian, Conformalized 80%, global",
+        "RMSE of Kp": 0.6872692897656901,
+        "MAE of Kp": 0.5298321386366857,
+        "bias of Kp": 0.04517583101396446,
+        "RMSE of Kp, storm targets": 1.3942966214073416,
+        "Brier score": 0.01490022905525453,
+        "log loss": 0.05360418803652229,
+        "AUC": 0.9668996977671606,
+        "ECE": 0.0028896692545056116,
+        "HSS, primary warning": 0.5188892799134389,
+        "POD": 0.5256038647342995,
+        "FAR": 0.4646412994998215,
+        "frequency bias": 0.982608695652174,
+        "onset POD": 0.27777777777777773,
+        "interval coverage": 0.7934628894667214,
+        "interval width": 1.6400767032067753,
+        "mean interval score": 2.28404350197232
+      }
+    ],
+    "score_intervals": [
+      {
+        "forecast": "Persistence",
+        "metric": "RMSE of Kp, all forecasts",
+        "value": 1.0202435282300528,
+        "ci95_low": 0.9874596704782409,
+        "ci95_high": 1.0517223457283984
+      },
+      {
+        "forecast": "Persistence",
+        "metric": "RMSE of Kp, storm targets",
+        "value": 1.8725063933767254,
+        "ci95_low": 1.6951731727456758,
+        "ci95_high": 2.05762533906055
+      },
+      {
+        "forecast": "Persistence",
+        "metric": "MAE of Kp",
+        "value": 0.7709730395511261,
+        "ci95_low": 0.7443729756854244,
+        "ci95_high": 0.7970005930386482
+      },
+      {
+        "forecast": "Persistence",
+        "metric": "HSS, primary warning",
+        "value": 0.31914026473804824,
+        "ci95_low": 0.2581255627405712,
+        "ci95_high": 0.37729489502662533
+      },
+      {
+        "forecast": "Persistence",
+        "metric": "POD, primary warning",
+        "value": 0.336231884057971,
+        "ci95_low": 0.273235018969908,
+        "ci95_high": 0.3945353346539072
+      },
+      {
+        "forecast": "Persistence",
+        "metric": "Onset POD, primary warning",
+        "value": 0.17204301075268819,
+        "ci95_low": 0.1237099545504933,
+        "ci95_high": 0.2236045276234063
+      },
+      {
+        "forecast": "Chronos-2, Kp only, zero-shot",
+        "metric": "RMSE of Kp, all forecasts",
+        "value": 0.930788405031381,
+        "ci95_low": 0.8977385226085378,
+        "ci95_high": 0.9622730682771392
+      },
+      {
+        "forecast": "Chronos-2, Kp only, zero-shot",
+        "metric": "RMSE of Kp, storm targets",
+        "value": 2.3192615857844676,
+        "ci95_low": 2.1277660387336264,
+        "ci95_high": 2.5277704646495054
+      },
+      {
+        "forecast": "Chronos-2, Kp only, zero-shot",
+        "metric": "MAE of Kp",
+        "value": 0.703645533512662,
+        "ci95_low": 0.6769208697239749,
+        "ci95_high": 0.728483474720413
+      },
+      {
+        "forecast": "Chronos-2, Kp only, zero-shot",
+        "metric": "Mean interval score (80%)",
+        "value": 3.074002823979025,
+        "ci95_low": 2.959763117144027,
+        "ci95_high": 3.180807327762289
+      },
+      {
+        "forecast": "Chronos-2, Kp only, zero-shot",
+        "metric": "Brier score",
+        "value": 0.019695185516637386,
+        "ci95_low": 0.015260629574001807,
+        "ci95_high": 0.024468868002701937
+      },
+      {
+        "forecast": "Chronos-2, Kp only, zero-shot",
+        "metric": "HSS, primary warning",
+        "value": 0.30142649891526185,
+        "ci95_low": 0.23356246718592402,
+        "ci95_high": 0.3665772124028355
+      },
+      {
+        "forecast": "Chronos-2, Kp only, zero-shot",
+        "metric": "POD, primary warning",
+        "value": 0.3043478260869565,
+        "ci95_low": 0.22840765556642995,
+        "ci95_high": 0.37426942355889725
+      },
+      {
+        "forecast": "Chronos-2, Kp only, zero-shot",
+        "metric": "Onset POD, primary warning",
+        "value": 0.17204301075268819,
+        "ci95_low": 0.12056523968213279,
+        "ci95_high": 0.22632087816225646
+      },
+      {
+        "forecast": "Chronos-2, with covariates, zero-shot",
+        "metric": "RMSE of Kp, all forecasts",
+        "value": 0.7877062323526758,
+        "ci95_low": 0.760367026737168,
+        "ci95_high": 0.8143681268263497
+      },
+      {
+        "forecast": "Chronos-2, with covariates, zero-shot",
+        "metric": "RMSE of Kp, storm targets",
+        "value": 1.734569702849741,
+        "ci95_low": 1.5482610483945458,
+        "ci95_high": 1.9143357897874247
+      },
+      {
+        "forecast": "Chronos-2, with covariates, zero-shot",
+        "metric": "MAE of Kp",
+        "value": 0.5975037942104455,
+        "ci95_low": 0.5759636839905582,
+        "ci95_high": 0.6175717070022746
+      },
+      {
+        "forecast": "Chronos-2, with covariates, zero-shot",
+        "metric": "Mean interval score (80%)",
+        "value": 2.619154086525891,
+        "ci95_low": 2.523633649204025,
+        "ci95_high": 2.7090887327503497
+      },
+      {
+        "forecast": "Chronos-2, with covariates, zero-shot",
+        "metric": "Brier score",
+        "value": 0.016994918523828974,
+        "ci95_low": 0.01319701554011462,
+        "ci95_high": 0.021203867496751797
+      },
+      {
+        "forecast": "Chronos-2, with covariates, zero-shot",
+        "metric": "HSS, primary warning",
+        "value": 0.4441674423963648,
+        "ci95_low": 0.3809963690876191,
+        "ci95_high": 0.501454718074668
+      },
+      {
+        "forecast": "Chronos-2, with covariates, zero-shot",
+        "metric": "POD, primary warning",
+        "value": 0.45797101449275357,
+        "ci95_low": 0.38460820895522385,
+        "ci95_high": 0.5250024131274131
+      },
+      {
+        "forecast": "Chronos-2, with covariates, zero-shot",
+        "metric": "Onset POD, primary warning",
+        "value": 0.23118279569892472,
+        "ci95_low": 0.16864564858418443,
+        "ci95_high": 0.2945325342465752
+      },
+      {
+        "forecast": "Chronos-2, with covariates, fine-tuned",
+        "metric": "RMSE of Kp, all forecasts",
+        "value": 0.7527724426668881,
+        "ci95_low": 0.7262953317917841,
+        "ci95_high": 0.7793693652690831
+      },
+      {
+        "forecast": "Chronos-2, with covariates, fine-tuned",
+        "metric": "RMSE of Kp, storm targets",
+        "value": 1.7457027305391855,
+        "ci95_low": 1.5634874171078212,
+        "ci95_high": 1.9232802951044268
+      },
+      {
+        "forecast": "Chronos-2, with covariates, fine-tuned",
+        "metric": "MAE of Kp",
+        "value": 0.5685803448876372,
+        "ci95_low": 0.5485609434383648,
+        "ci95_high": 0.5877279673332175
+      },
+      {
+        "forecast": "Chronos-2, with covariates, fine-tuned",
+        "metric": "Mean interval score (80%)",
+        "value": 2.5120961668826705,
+        "ci95_low": 2.4210416915457684,
+        "ci95_high": 2.6035129750708346
+      },
+      {
+        "forecast": "Chronos-2, with covariates, fine-tuned",
+        "metric": "Brier score",
+        "value": 0.016550888413497587,
+        "ci95_low": 0.01274325121373358,
+        "ci95_high": 0.020732699962123485
+      },
+      {
+        "forecast": "Chronos-2, with covariates, fine-tuned",
+        "metric": "HSS, primary warning",
+        "value": 0.4453202168083704,
+        "ci95_low": 0.37098192206100283,
+        "ci95_high": 0.5033257317921247
+      },
+      {
+        "forecast": "Chronos-2, with covariates, fine-tuned",
+        "metric": "POD, primary warning",
+        "value": 0.40579710144927533,
+        "ci95_low": 0.321758111762055,
+        "ci95_high": 0.47619379228014325
+      },
+      {
+        "forecast": "Chronos-2, with covariates, fine-tuned",
+        "metric": "Onset POD, primary warning",
+        "value": 0.16666666666666666,
+        "ci95_low": 0.10134416331224841,
+        "ci95_high": 0.22929936305732482
+      },
+      {
+        "forecast": "TabPFN-2, tabular features",
+        "metric": "RMSE of Kp, all forecasts",
+        "value": 0.7195269855200445,
+        "ci95_low": 0.698449896783611,
+        "ci95_high": 0.7404078484971915
+      },
+      {
+        "forecast": "TabPFN-2, tabular features",
+        "metric": "RMSE of Kp, storm targets",
+        "value": 1.4248074842647542,
+        "ci95_low": 1.2658719352299517,
+        "ci95_high": 1.5731283673961158
+      },
+      {
+        "forecast": "TabPFN-2, tabular features",
+        "metric": "MAE of Kp",
+        "value": 0.5644364580692678,
+        "ci95_low": 0.5492774174129291,
+        "ci95_high": 0.5793756601856704
+      },
+      {
+        "forecast": "TabPFN-2, tabular features",
+        "metric": "Mean interval score (80%)",
+        "value": 2.426303235876923,
+        "ci95_low": 2.345594524351349,
+        "ci95_high": 2.5051059332344936
+      },
+      {
+        "forecast": "TabPFN-2, tabular features",
+        "metric": "Brier score",
+        "value": 0.01539524755162784,
+        "ci95_low": 0.0120828285368791,
+        "ci95_high": 0.01889719651507191
+      },
+      {
+        "forecast": "TabPFN-2, tabular features",
+        "metric": "HSS, primary warning",
+        "value": 0.46970919436335234,
+        "ci95_low": 0.40802089537180225,
+        "ci95_high": 0.5209083898650319
+      },
+      {
+        "forecast": "TabPFN-2, tabular features",
+        "metric": "POD, primary warning",
+        "value": 0.4463768115942029,
+        "ci95_low": 0.3815770459385458,
+        "ci95_high": 0.5040021798365123
+      },
+      {
+        "forecast": "TabPFN-2, tabular features",
+        "metric": "Onset POD, primary warning",
+        "value": 0.1935483870967742,
+        "ci95_low": 0.13660581222056634,
+        "ci95_high": 0.24841132506166927
+      },
+      {
+        "forecast": "LightGBM",
+        "metric": "RMSE of Kp, all forecasts",
+        "value": 0.6978324348210462,
+        "ci95_low": 0.6766212391752717,
+        "ci95_high": 0.7187881595621259
+      },
+      {
+        "forecast": "LightGBM",
+        "metric": "RMSE of Kp, storm targets",
+        "value": 1.3713760608840186,
+        "ci95_low": 1.2168512042285886,
+        "ci95_high": 1.5186579592372622
+      },
+      {
+        "forecast": "LightGBM",
+        "metric": "MAE of Kp",
+        "value": 0.5420642803092295,
+        "ci95_low": 0.5259802218554763,
+        "ci95_high": 0.5566087572352322
+      },
+      {
+        "forecast": "LightGBM",
+        "metric": "Mean interval score (80%)",
+        "value": 2.3330046090235257,
+        "ci95_low": 2.2577373525180526,
+        "ci95_high": 2.4093943018983985
+      },
+      {
+        "forecast": "LightGBM",
+        "metric": "Brier score",
+        "value": 0.014909647763744666,
+        "ci95_low": 0.011620055821460236,
+        "ci95_high": 0.01840963350020298
+      },
+      {
+        "forecast": "LightGBM",
+        "metric": "HSS, primary warning",
+        "value": 0.4973018637905204,
+        "ci95_low": 0.43239947824217945,
+        "ci95_high": 0.5541400239384423
+      },
+      {
+        "forecast": "LightGBM",
+        "metric": "POD, primary warning",
+        "value": 0.5333333333333333,
+        "ci95_low": 0.46024950621587085,
+        "ci95_high": 0.6
+      },
+      {
+        "forecast": "LightGBM",
+        "metric": "Onset POD, primary warning",
+        "value": 0.3064516129032258,
+        "ci95_low": 0.23019572577232333,
+        "ci95_high": 0.3822028025870034
+      },
+      {
+        "forecast": "GRU, mean of 3 seeds",
+        "metric": "RMSE of Kp, all forecasts",
+        "value": 0.6872692897656947,
+        "ci95_low": 0.6660291554830208,
+        "ci95_high": 0.707834491149935
+      },
+      {
+        "forecast": "GRU, mean of 3 seeds",
+        "metric": "RMSE of Kp, storm targets",
+        "value": 1.3942966214073416,
+        "ci95_low": 1.2381522319694804,
+        "ci95_high": 1.5382426192114886
+      },
+      {
+        "forecast": "GRU, mean of 3 seeds",
+        "metric": "MAE of Kp",
+        "value": 0.5298321386366938,
+        "ci95_low": 0.5133913648408102,
+        "ci95_high": 0.5451952563703066
+      },
+      {
+        "forecast": "GRU, mean of 3 seeds",
+        "metric": "Mean interval score (80%)",
+        "value": 2.284043501972332,
+        "ci95_low": 2.2062670051016924,
+        "ci95_high": 2.3596464485006274
+      },
+      {
+        "forecast": "GRU, mean of 3 seeds",
+        "metric": "Brier score",
+        "value": 0.014900229055254522,
+        "ci95_low": 0.011682349977339246,
+        "ci95_high": 0.018356892912469842
+      },
+      {
+        "forecast": "GRU, mean of 3 seeds",
+        "metric": "HSS, primary warning",
+        "value": 0.5188892799134389,
+        "ci95_low": 0.46022161478695645,
+        "ci95_high": 0.5682320890207542
+      },
+      {
+        "forecast": "GRU, mean of 3 seeds",
+        "metric": "POD, primary warning",
+        "value": 0.5256038647342995,
+        "ci95_low": 0.4602136055899496,
+        "ci95_high": 0.5857431256003841
+      },
+      {
+        "forecast": "GRU, mean of 3 seeds",
+        "metric": "Onset POD, primary warning",
+        "value": 0.27777777777777773,
+        "ci95_low": 0.20951253874330797,
+        "ci95_high": 0.3498687158661251
+      }
+    ],
+    "differences": [
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "Chronos-2, Kp only, zero-shot",
+        "metric": "RMSE of Kp, all forecasts",
+        "better is": "lower",
+        "foundation model value": 0.930788405031381,
+        "reference value": 0.6872692897656947,
+        "difference": 0.24351911526568637,
+        "ci95_low": 0.22900628309628976,
+        "ci95_high": 0.25878410729557827,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "Chronos-2, Kp only, zero-shot",
+        "metric": "RMSE of Kp, storm targets",
+        "better is": "lower",
+        "foundation model value": 2.3192615857844676,
+        "reference value": 1.3942966214073416,
+        "difference": 0.924964964377126,
+        "ci95_low": 0.8041552741760244,
+        "ci95_high": 1.086638913015434,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "Chronos-2, Kp only, zero-shot",
+        "metric": "MAE of Kp",
+        "better is": "lower",
+        "foundation model value": 0.703645533512662,
+        "reference value": 0.5298321386366938,
+        "difference": 0.17381339487596825,
+        "ci95_low": 0.16110828061356197,
+        "ci95_high": 0.18604112124733838,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "Chronos-2, Kp only, zero-shot",
+        "metric": "Mean interval score (80%)",
+        "better is": "lower",
+        "foundation model value": 3.074002823979025,
+        "reference value": 2.284043501972332,
+        "difference": 0.7899593220066929,
+        "ci95_low": 0.7377173389757439,
+        "ci95_high": 0.8424322994621104,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "Chronos-2, Kp only, zero-shot",
+        "metric": "Brier score",
+        "better is": "lower",
+        "foundation model value": 0.019695185516637386,
+        "reference value": 0.014900229055254522,
+        "difference": 0.004794956461382864,
+        "ci95_low": 0.0032840632097611345,
+        "ci95_high": 0.006360659709273062,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "Chronos-2, Kp only, zero-shot",
+        "metric": "HSS, primary warning",
+        "better is": "higher",
+        "foundation model value": 0.30142649891526185,
+        "reference value": 0.5188892799134389,
+        "difference": -0.21746278099817706,
+        "ci95_low": -0.2654063865031067,
+        "ci95_high": -0.16666002508397504,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "Chronos-2, Kp only, zero-shot",
+        "metric": "POD, primary warning",
+        "better is": "higher",
+        "foundation model value": 0.3043478260869565,
+        "reference value": 0.5256038647342995,
+        "difference": -0.22125603864734306,
+        "ci95_low": -0.2822410071942446,
+        "ci95_high": -0.16274060183357456,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "Chronos-2, Kp only, zero-shot",
+        "metric": "Onset POD, primary warning",
+        "better is": "higher",
+        "foundation model value": 0.17204301075268819,
+        "reference value": 0.27777777777777773,
+        "difference": -0.10573476702508955,
+        "ci95_low": -0.17799525627195528,
+        "ci95_high": -0.0374279522607382,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "Chronos-2, with covariates, zero-shot",
+        "metric": "RMSE of Kp, all forecasts",
+        "better is": "lower",
+        "foundation model value": 0.7877062323526758,
+        "reference value": 0.6872692897656947,
+        "difference": 0.1004369425869811,
+        "ci95_low": 0.09127352688022221,
+        "ci95_high": 0.10937202818260901,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "Chronos-2, with covariates, zero-shot",
+        "metric": "RMSE of Kp, storm targets",
+        "better is": "lower",
+        "foundation model value": 1.734569702849741,
+        "reference value": 1.3942966214073416,
+        "difference": 0.34027308144239954,
+        "ci95_low": 0.2487823682217922,
+        "ci95_high": 0.4331872578363172,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "Chronos-2, with covariates, zero-shot",
+        "metric": "MAE of Kp",
+        "better is": "lower",
+        "foundation model value": 0.5975037942104455,
+        "reference value": 0.5298321386366938,
+        "difference": 0.06767165557375177,
+        "ci95_low": 0.05985363530100285,
+        "ci95_high": 0.0754407315881228,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "Chronos-2, with covariates, zero-shot",
+        "metric": "Mean interval score (80%)",
+        "better is": "lower",
+        "foundation model value": 2.619154086525891,
+        "reference value": 2.284043501972332,
+        "difference": 0.3351105845535587,
+        "ci95_low": 0.3011289762381171,
+        "ci95_high": 0.36750658415514303,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "Chronos-2, with covariates, zero-shot",
+        "metric": "Brier score",
+        "better is": "lower",
+        "foundation model value": 0.016994918523828974,
+        "reference value": 0.014900229055254522,
+        "difference": 0.002094689468574452,
+        "ci95_low": 0.001065919397745939,
+        "ci95_high": 0.003212021313003284,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "Chronos-2, with covariates, zero-shot",
+        "metric": "HSS, primary warning",
+        "better is": "higher",
+        "foundation model value": 0.4441674423963648,
+        "reference value": 0.5188892799134389,
+        "difference": -0.07472183751707412,
+        "ci95_low": -0.12393182417574265,
+        "ci95_high": -0.02577150210721501,
+        "share of resamples with foundation model better": 0.0005,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "Chronos-2, with covariates, zero-shot",
+        "metric": "POD, primary warning",
+        "better is": "higher",
+        "foundation model value": 0.45797101449275357,
+        "reference value": 0.5256038647342995,
+        "difference": -0.06763285024154597,
+        "ci95_low": -0.13670508659970748,
+        "ci95_high": -0.0028963370650354993,
+        "share of resamples with foundation model better": 0.021,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "Chronos-2, with covariates, zero-shot",
+        "metric": "Onset POD, primary warning",
+        "better is": "higher",
+        "foundation model value": 0.23118279569892472,
+        "reference value": 0.27777777777777773,
+        "difference": -0.046594982078853014,
+        "ci95_low": -0.11587053616134915,
+        "ci95_high": 0.024126800859765277,
+        "share of resamples with foundation model better": 0.0865,
+        "ci_excludes_zero": false
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "Chronos-2, with covariates, fine-tuned",
+        "metric": "RMSE of Kp, all forecasts",
+        "better is": "lower",
+        "foundation model value": 0.7527724426668881,
+        "reference value": 0.6872692897656947,
+        "difference": 0.06550315290119346,
+        "ci95_low": 0.0574168760210003,
+        "ci95_high": 0.07401722293014906,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "Chronos-2, with covariates, fine-tuned",
+        "metric": "RMSE of Kp, storm targets",
+        "better is": "lower",
+        "foundation model value": 1.7457027305391855,
+        "reference value": 1.3942966214073416,
+        "difference": 0.3514061091318439,
+        "ci95_low": 0.2691616252248878,
+        "ci95_high": 0.43120283104802626,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "Chronos-2, with covariates, fine-tuned",
+        "metric": "MAE of Kp",
+        "better is": "lower",
+        "foundation model value": 0.5685803448876372,
+        "reference value": 0.5298321386366938,
+        "difference": 0.03874820625094344,
+        "ci95_low": 0.03219361806466699,
+        "ci95_high": 0.04515061665149447,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "Chronos-2, with covariates, fine-tuned",
+        "metric": "Mean interval score (80%)",
+        "better is": "lower",
+        "foundation model value": 2.5120961668826705,
+        "reference value": 2.284043501972332,
+        "difference": 0.22805266491033827,
+        "ci95_low": 0.1998629801285919,
+        "ci95_high": 0.25694402102894826,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "Chronos-2, with covariates, fine-tuned",
+        "metric": "Brier score",
+        "better is": "lower",
+        "foundation model value": 0.016550888413497587,
+        "reference value": 0.014900229055254522,
+        "difference": 0.0016506593582430642,
+        "ci95_low": 0.00063044842657971,
+        "ci95_high": 0.0027617259117025,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "Chronos-2, with covariates, fine-tuned",
+        "metric": "HSS, primary warning",
+        "better is": "higher",
+        "foundation model value": 0.4453202168083704,
+        "reference value": 0.5188892799134389,
+        "difference": -0.0735690631050685,
+        "ci95_low": -0.13357244806446486,
+        "ci95_high": -0.018434481690564698,
+        "share of resamples with foundation model better": 0.0035,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "Chronos-2, with covariates, fine-tuned",
+        "metric": "POD, primary warning",
+        "better is": "higher",
+        "foundation model value": 0.40579710144927533,
+        "reference value": 0.5256038647342995,
+        "difference": -0.11980676328502421,
+        "ci95_low": -0.20418771043771047,
+        "ci95_high": -0.043781326494929475,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "Chronos-2, with covariates, fine-tuned",
+        "metric": "Onset POD, primary warning",
+        "better is": "higher",
+        "foundation model value": 0.16666666666666666,
+        "reference value": 0.27777777777777773,
+        "difference": -0.11111111111111108,
+        "ci95_low": -0.1818362193362194,
+        "ci95_high": -0.052076586787564785,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "TabPFN-2, tabular features",
+        "metric": "RMSE of Kp, all forecasts",
+        "better is": "lower",
+        "foundation model value": 0.7195269855200445,
+        "reference value": 0.6872692897656947,
+        "difference": 0.03225769575434978,
+        "ci95_low": 0.02852366416698658,
+        "ci95_high": 0.03684098424813937,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "TabPFN-2, tabular features",
+        "metric": "RMSE of Kp, storm targets",
+        "better is": "lower",
+        "foundation model value": 1.4248074842647542,
+        "reference value": 1.3942966214073416,
+        "difference": 0.03051086285741267,
+        "ci95_low": -0.010701352062482888,
+        "ci95_high": 0.07540304952146662,
+        "share of resamples with foundation model better": 0.0855,
+        "ci_excludes_zero": false
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "TabPFN-2, tabular features",
+        "metric": "MAE of Kp",
+        "better is": "lower",
+        "foundation model value": 0.5644364580692678,
+        "reference value": 0.5298321386366938,
+        "difference": 0.03460431943257403,
+        "ci95_low": 0.031081316084955558,
+        "ci95_high": 0.03900747232313424,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "TabPFN-2, tabular features",
+        "metric": "Mean interval score (80%)",
+        "better is": "lower",
+        "foundation model value": 2.426303235876923,
+        "reference value": 2.284043501972332,
+        "difference": 0.142259733904591,
+        "ci95_low": 0.12600069873299347,
+        "ci95_high": 0.1623706306949337,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "TabPFN-2, tabular features",
+        "metric": "Brier score",
+        "better is": "lower",
+        "foundation model value": 0.01539524755162784,
+        "reference value": 0.014900229055254522,
+        "difference": 0.0004950184963733173,
+        "ci95_low": 4.251046744901871e-05,
+        "ci95_high": 0.0009428068043451975,
+        "share of resamples with foundation model better": 0.017,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "TabPFN-2, tabular features",
+        "metric": "HSS, primary warning",
+        "better is": "higher",
+        "foundation model value": 0.46970919436335234,
+        "reference value": 0.5188892799134389,
+        "difference": -0.04918008555008657,
+        "ci95_low": -0.08087469313590956,
+        "ci95_high": -0.016861748116741557,
+        "share of resamples with foundation model better": 0.0025,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "TabPFN-2, tabular features",
+        "metric": "POD, primary warning",
+        "better is": "higher",
+        "foundation model value": 0.4463768115942029,
+        "reference value": 0.5256038647342995,
+        "difference": -0.07922705314009665,
+        "ci95_low": -0.12467090477107824,
+        "ci95_high": -0.035485986341499666,
+        "share of resamples with foundation model better": 0.001,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "GRU, mean of 3 seeds",
+        "foundation model": "TabPFN-2, tabular features",
+        "metric": "Onset POD, primary warning",
+        "better is": "higher",
+        "foundation model value": 0.1935483870967742,
+        "reference value": 0.27777777777777773,
+        "difference": -0.08422939068100355,
+        "ci95_low": -0.13080267360700348,
+        "ci95_high": -0.04355666035353534,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "Chronos-2, Kp only, zero-shot",
+        "metric": "RMSE of Kp, all forecasts",
+        "better is": "lower",
+        "foundation model value": 0.930788405031381,
+        "reference value": 0.6978324348210462,
+        "difference": 0.23295597021033487,
+        "ci95_low": 0.21770558834133313,
+        "ci95_high": 0.2486601564616954,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "Chronos-2, Kp only, zero-shot",
+        "metric": "RMSE of Kp, storm targets",
+        "better is": "lower",
+        "foundation model value": 2.3192615857844676,
+        "reference value": 1.3713760608840186,
+        "difference": 0.947885524900449,
+        "ci95_low": 0.8281077906627701,
+        "ci95_high": 1.1038432544486831,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "Chronos-2, Kp only, zero-shot",
+        "metric": "MAE of Kp",
+        "better is": "lower",
+        "foundation model value": 0.703645533512662,
+        "reference value": 0.5420642803092295,
+        "difference": 0.16158125320343253,
+        "ci95_low": 0.14832628220274474,
+        "ci95_high": 0.17385901450953942,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "Chronos-2, Kp only, zero-shot",
+        "metric": "Mean interval score (80%)",
+        "better is": "lower",
+        "foundation model value": 3.074002823979025,
+        "reference value": 2.3330046090235257,
+        "difference": 0.7409982149554994,
+        "ci95_low": 0.6879243548221526,
+        "ci95_high": 0.7939242540344612,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "Chronos-2, Kp only, zero-shot",
+        "metric": "Brier score",
+        "better is": "lower",
+        "foundation model value": 0.019695185516637386,
+        "reference value": 0.014909647763744666,
+        "difference": 0.00478553775289272,
+        "ci95_low": 0.003281773113975578,
+        "ci95_high": 0.006401809333522412,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "Chronos-2, Kp only, zero-shot",
+        "metric": "HSS, primary warning",
+        "better is": "higher",
+        "foundation model value": 0.30142649891526185,
+        "reference value": 0.4973018637905204,
+        "difference": -0.19587536487525853,
+        "ci95_low": -0.24107154506457862,
+        "ci95_high": -0.14852492122666705,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "Chronos-2, Kp only, zero-shot",
+        "metric": "POD, primary warning",
+        "better is": "higher",
+        "foundation model value": 0.3043478260869565,
+        "reference value": 0.5333333333333333,
+        "difference": -0.22898550724637684,
+        "ci95_low": -0.2913252801120449,
+        "ci95_high": -0.17078563309381734,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "Chronos-2, Kp only, zero-shot",
+        "metric": "Onset POD, primary warning",
+        "better is": "higher",
+        "foundation model value": 0.17204301075268819,
+        "reference value": 0.3064516129032258,
+        "difference": -0.13440860215053763,
+        "ci95_low": -0.20731933152664858,
+        "ci95_high": -0.056958429228998866,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "Chronos-2, with covariates, zero-shot",
+        "metric": "RMSE of Kp, all forecasts",
+        "better is": "lower",
+        "foundation model value": 0.7877062323526758,
+        "reference value": 0.6978324348210462,
+        "difference": 0.0898737975316296,
+        "ci95_low": 0.07959862398465328,
+        "ci95_high": 0.09921248006805922,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "Chronos-2, with covariates, zero-shot",
+        "metric": "RMSE of Kp, storm targets",
+        "better is": "lower",
+        "foundation model value": 1.734569702849741,
+        "reference value": 1.3713760608840186,
+        "difference": 0.36319364196572246,
+        "ci95_low": 0.27241755391794203,
+        "ci95_high": 0.4479502543390715,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "Chronos-2, with covariates, zero-shot",
+        "metric": "MAE of Kp",
+        "better is": "lower",
+        "foundation model value": 0.5975037942104455,
+        "reference value": 0.5420642803092295,
+        "difference": 0.05543951390121604,
+        "ci95_low": 0.046671288623193224,
+        "ci95_high": 0.06333143122348199,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "Chronos-2, with covariates, zero-shot",
+        "metric": "Mean interval score (80%)",
+        "better is": "lower",
+        "foundation model value": 2.619154086525891,
+        "reference value": 2.3330046090235257,
+        "difference": 0.2861494775023652,
+        "ci95_low": 0.25223194195924775,
+        "ci95_high": 0.3176391323875255,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "Chronos-2, with covariates, zero-shot",
+        "metric": "Brier score",
+        "better is": "lower",
+        "foundation model value": 0.016994918523828974,
+        "reference value": 0.014909647763744666,
+        "difference": 0.002085270760084308,
+        "ci95_low": 0.00115665472740216,
+        "ci95_high": 0.0031271296154218218,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "Chronos-2, with covariates, zero-shot",
+        "metric": "HSS, primary warning",
+        "better is": "higher",
+        "foundation model value": 0.4441674423963648,
+        "reference value": 0.4973018637905204,
+        "difference": -0.053134421394155584,
+        "ci95_low": -0.09316285018608376,
+        "ci95_high": -0.008348657561373,
+        "share of resamples with foundation model better": 0.011,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "Chronos-2, with covariates, zero-shot",
+        "metric": "POD, primary warning",
+        "better is": "higher",
+        "foundation model value": 0.45797101449275357,
+        "reference value": 0.5333333333333333,
+        "difference": -0.07536231884057976,
+        "ci95_low": -0.13390269284135878,
+        "ci95_high": -0.01408204471584753,
+        "share of resamples with foundation model better": 0.0075,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "Chronos-2, with covariates, zero-shot",
+        "metric": "Onset POD, primary warning",
+        "better is": "higher",
+        "foundation model value": 0.23118279569892472,
+        "reference value": 0.3064516129032258,
+        "difference": -0.07526881720430109,
+        "ci95_low": -0.13775033664727962,
+        "ci95_high": -0.009161404344890654,
+        "share of resamples with foundation model better": 0.0115,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "Chronos-2, with covariates, fine-tuned",
+        "metric": "RMSE of Kp, all forecasts",
+        "better is": "lower",
+        "foundation model value": 0.7527724426668881,
+        "reference value": 0.6978324348210462,
+        "difference": 0.054940007845841965,
+        "ci95_low": 0.046143311742242316,
+        "ci95_high": 0.06395479261551547,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "Chronos-2, with covariates, fine-tuned",
+        "metric": "RMSE of Kp, storm targets",
+        "better is": "lower",
+        "foundation model value": 1.7457027305391855,
+        "reference value": 1.3713760608840186,
+        "difference": 0.3743266696551668,
+        "ci95_low": 0.29168588501000736,
+        "ci95_high": 0.4534232394753918,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "Chronos-2, with covariates, fine-tuned",
+        "metric": "MAE of Kp",
+        "better is": "lower",
+        "foundation model value": 0.5685803448876372,
+        "reference value": 0.5420642803092295,
+        "difference": 0.026516064578407716,
+        "ci95_low": 0.019458994835647142,
+        "ci95_high": 0.032915650817315206,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "Chronos-2, with covariates, fine-tuned",
+        "metric": "Mean interval score (80%)",
+        "better is": "lower",
+        "foundation model value": 2.5120961668826705,
+        "reference value": 2.3330046090235257,
+        "difference": 0.17909155785914477,
+        "ci95_low": 0.151120647259951,
+        "ci95_high": 0.2082002167601241,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "Chronos-2, with covariates, fine-tuned",
+        "metric": "Brier score",
+        "better is": "lower",
+        "foundation model value": 0.016550888413497587,
+        "reference value": 0.014909647763744666,
+        "difference": 0.0016412406497529203,
+        "ci95_low": 0.0006967496152657307,
+        "ci95_high": 0.0027040886229425004,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "Chronos-2, with covariates, fine-tuned",
+        "metric": "HSS, primary warning",
+        "better is": "higher",
+        "foundation model value": 0.4453202168083704,
+        "reference value": 0.4973018637905204,
+        "difference": -0.051981646982149965,
+        "ci95_low": -0.10232743803705747,
+        "ci95_high": -0.002428923521573704,
+        "share of resamples with foundation model better": 0.0205,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "Chronos-2, with covariates, fine-tuned",
+        "metric": "POD, primary warning",
+        "better is": "higher",
+        "foundation model value": 0.40579710144927533,
+        "reference value": 0.5333333333333333,
+        "difference": -0.127536231884058,
+        "ci95_low": -0.19705936024044657,
+        "ci95_high": -0.06051918199112239,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "Chronos-2, with covariates, fine-tuned",
+        "metric": "Onset POD, primary warning",
+        "better is": "higher",
+        "foundation model value": 0.16666666666666666,
+        "reference value": 0.3064516129032258,
+        "difference": -0.13978494623655915,
+        "ci95_low": -0.2105334281650071,
+        "ci95_high": -0.07999999999999999,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "TabPFN-2, tabular features",
+        "metric": "RMSE of Kp, all forecasts",
+        "better is": "lower",
+        "foundation model value": 0.7195269855200445,
+        "reference value": 0.6978324348210462,
+        "difference": 0.021694550698998283,
+        "ci95_low": 0.018008829704174327,
+        "ci95_high": 0.025585752697349657,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "TabPFN-2, tabular features",
+        "metric": "RMSE of Kp, storm targets",
+        "better is": "lower",
+        "foundation model value": 1.4248074842647542,
+        "reference value": 1.3713760608840186,
+        "difference": 0.05343142338073559,
+        "ci95_low": 0.01656631305873445,
+        "ci95_high": 0.08535896764638455,
+        "share of resamples with foundation model better": 0.0025,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "TabPFN-2, tabular features",
+        "metric": "MAE of Kp",
+        "better is": "lower",
+        "foundation model value": 0.5644364580692678,
+        "reference value": 0.5420642803092295,
+        "difference": 0.022372177760038303,
+        "ci95_low": 0.01904185268810862,
+        "ci95_high": 0.026028224736120986,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "TabPFN-2, tabular features",
+        "metric": "Mean interval score (80%)",
+        "better is": "lower",
+        "foundation model value": 2.426303235876923,
+        "reference value": 2.3330046090235257,
+        "difference": 0.09329862685339751,
+        "ci95_low": 0.07809257012712996,
+        "ci95_high": 0.10914860608206843,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "TabPFN-2, tabular features",
+        "metric": "Brier score",
+        "better is": "lower",
+        "foundation model value": 0.01539524755162784,
+        "reference value": 0.014909647763744666,
+        "difference": 0.0004855997878831734,
+        "ci95_low": 0.00014840801144949388,
+        "ci95_high": 0.0008343815980220832,
+        "share of resamples with foundation model better": 0.002,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "TabPFN-2, tabular features",
+        "metric": "HSS, primary warning",
+        "better is": "higher",
+        "foundation model value": 0.46970919436335234,
+        "reference value": 0.4973018637905204,
+        "difference": -0.027592669427168037,
+        "ci95_low": -0.05794851720227606,
+        "ci95_high": 0.003879722644292222,
+        "share of resamples with foundation model better": 0.039,
+        "ci_excludes_zero": false
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "TabPFN-2, tabular features",
+        "metric": "POD, primary warning",
+        "better is": "higher",
+        "foundation model value": 0.4463768115942029,
+        "reference value": 0.5333333333333333,
+        "difference": -0.08695652173913043,
+        "ci95_low": -0.12571912832929782,
+        "ci95_high": -0.04804492991393949,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference": "LightGBM",
+        "foundation model": "TabPFN-2, tabular features",
+        "metric": "Onset POD, primary warning",
+        "better is": "higher",
+        "foundation model value": 0.1935483870967742,
+        "reference value": 0.3064516129032258,
+        "difference": -0.11290322580645162,
+        "ci95_low": -0.16293922369765068,
+        "ci95_high": -0.0633451656524679,
+        "share of resamples with foundation model better": 0.0,
+        "ci_excludes_zero": true
+      }
+    ]
+  },
+  "findings": [
+    "No foundation model reaches the trained models on validation: RMSE GRU 0.687, LightGBM 0.698, TabPFN-2 0.720, fine-tuned Chronos-2 0.753; every RMSE difference has a 95% interval excluding zero.",
+    "TabPFN-2 without any training comes closest: HSS 0.470 against 0.497 for LightGBM (difference not significant), and storm-target RMSE not significantly different from the GRU; the engineered solar-wind features carry most of the skill.",
+    "TabPFN-2 warns too rarely (frequency bias 0.86) and detects fewer storm onsets (0.19 against 0.31 for LightGBM).",
+    "Chronos-2 underestimates Kp (bias about -0.10) and is overconfident in both tails (raw 10-90% interval covers about 70% on the training years); conformal calibration restores 78-80% coverage.",
+    "Fine-tuning Chronos-2 with the package defaults lowers RMSE (0.788 -> 0.753) but not the storm-target RMSE (1.735 -> 1.746) or the HSS.",
+    "Chronos-2 on Kp alone is worse than persistence on storm targets; solar-wind covariates are essential."
+  ],
+  "ideas": [
+    "longer or tuned fine-tuning of Chronos-2 (training loss still falling after 1,000 steps)",
+    "TabPFN-2 ensemble over several 10,000-row contexts, or newer TabPFN versions with larger contexts"
+  ],
+  "not_used": "test_2021_2025 and holdout_2026 forecasts are stored but not scored; reserved for Notebook 07.",
+  "files": {
+    "foundation_forecasts": {
+      "path": "Nooshin/results/notebook_06/foundation_forecasts.parquet",
+      "sha256": "8495aac153e792b4dd7edf54ab5a02c0d1fb680a4ede0e5f5d78100869b2dc87"
+    },
+    "table_split_summary": {
+      "path": "Nooshin/results/notebook_06/tables/split_summary.csv",
+      "sha256": "a21b891c56c376b1c15a49a9a8b232776bafb0b52297ae3b21f4da03f1b309d6"
+    },
+    "table_covariate_missing_shares": {
+      "path": "Nooshin/results/notebook_06/tables/covariate_missing_shares.csv",
+      "sha256": "8b37daf388d24dacef2d029f9a7a63610a9570e134c962b72a92d38d58882716"
+    },
+    "table_chronos_lookahead_pilot": {
+      "path": "Nooshin/results/notebook_06/tables/chronos_lookahead_pilot.csv",
+      "sha256": "9b7e707f16c613f8cfe3db3e172e615ad2b9d930a5f1fc111e0642b10a8f268c"
+    },
+    "table_zero_shot_point_choice": {
+      "path": "Nooshin/results/notebook_06/tables/zero_shot_point_choice.csv",
+      "sha256": "9452656303c32336fe63b82f31d78731a28dac6d9c7ba0ac309b0c4fbb0c24dd"
+    },
+    "table_cv_folds": {
+      "path": "Nooshin/results/notebook_06/tables/cv_folds.csv",
+      "sha256": "ba788888a35c48d4fbbf44bff188bc4ce8ee359bbd3eb9fdb1956f1e7cc1ba02"
+    },
+    "table_finetune_timing_pilot": {
+      "path": "Nooshin/results/notebook_06/tables/finetune_timing_pilot.csv",
+      "sha256": "34d2136e966c2e69b48b26fb790aee6c67488c6f5227db75ee65ed462683fb4a"
+    },
+    "table_finetune_runs": {
+      "path": "Nooshin/results/notebook_06/tables/finetune_runs.csv",
+      "sha256": "58e28bdeef245052561cf5ab9101fbc67a85d1c0ec021c64a33576a904eef2b6"
+    },
+    "table_tabpfn_runs": {
+      "path": "Nooshin/results/notebook_06/tables/tabpfn_runs.csv",
+      "sha256": "7328476a2c41f2d598e925bab6dd70abe2bd29ee5cf55ac664e8d5ae4b89ddd8"
+    },
+    "table_training_oof_scores": {
+      "path": "Nooshin/results/notebook_06/tables/training_oof_scores.csv",
+      "sha256": "843e31afa548d6d1cc9361629496d2f8e692991ce79809f2df7501d487a9916d"
+    },
+    "table_rules_fixed_on_training": {
+      "path": "Nooshin/results/notebook_06/tables/rules_fixed_on_training.csv",
+      "sha256": "7e2e63f391cafdd327a0f66fe8f33728cc39deba60708e7e8462958863f58ce5"
+    },
+    "table_quantile_calibration_training": {
+      "path": "Nooshin/results/notebook_06/tables/quantile_calibration_training.csv",
+      "sha256": "3bca36c62580f285fc3317e8956e6afbc5ed24fcaad0d30991b4892048496f3e"
+    },
+    "table_validation_summary": {
+      "path": "Nooshin/results/notebook_06/tables/validation_summary.csv",
+      "sha256": "85a731a79dbdb472572c2b80f5c5d555c5ba13026467e5e0bf19666dfcfcd437"
+    },
+    "table_validation_scores_by_member": {
+      "path": "Nooshin/results/notebook_06/tables/validation_scores_by_member.csv",
+      "sha256": "1c180d899cd4f72c11cf36a5743243ad6ff368484050ef241548f62acc952102"
+    },
+    "table_validation_score_intervals": {
+      "path": "Nooshin/results/notebook_06/tables/validation_score_intervals.csv",
+      "sha256": "37b0871eba6bd97f0c44d0a8522222a0c0c35a86c9cbce1d517bec275c0b8e2b"
+    },
+    "table_validation_differences": {
+      "path": "Nooshin/results/notebook_06/tables/validation_differences.csv",
+      "sha256": "d55ec4f501ffc5c5ea33f8138b73a8fa5ab6e70de53978204d5cb1506b68a051"
+    },
+    "run_chronos_finetuned_final.npz": {
+      "path": "Nooshin/results/notebook_06/runs/chronos_finetuned_final.npz",
+      "sha256": "ae09330f00988a403fa4f3500cf8a09100e9ed34e9ebdd2f03d5ba7027718d86"
+    },
+    "run_chronos_finetuned_fold1.npz": {
+      "path": "Nooshin/results/notebook_06/runs/chronos_finetuned_fold1.npz",
+      "sha256": "52d43b9c51727dd7924a0d6c387b11abef9fb8fe996a8fbd90ade3c75554174b"
+    },
+    "run_chronos_finetuned_fold2.npz": {
+      "path": "Nooshin/results/notebook_06/runs/chronos_finetuned_fold2.npz",
+      "sha256": "71fedc67ccb16bedbcc5e2ad3860abf3d1e3c6596478438f8c69637b6e132065"
+    },
+    "run_chronos_finetuned_fold3.npz": {
+      "path": "Nooshin/results/notebook_06/runs/chronos_finetuned_fold3.npz",
+      "sha256": "afeb5258fd3b3945ff67baebe9360c321c5422806443eaf7e0be80540a39a09c"
+    },
+    "run_chronos_finetuned_fold4.npz": {
+      "path": "Nooshin/results/notebook_06/runs/chronos_finetuned_fold4.npz",
+      "sha256": "5deaf4f20ca58b077547d43662780396132671768e6c2c94b23a6883889c0968"
+    },
+    "run_chronos_finetuned_fold5.npz": {
+      "path": "Nooshin/results/notebook_06/runs/chronos_finetuned_fold5.npz",
+      "sha256": "12a7a0a2d7b4ea84723a0cc4c2250404d6938e8eabcd8f86fcec15697e6c2be5"
+    },
+    "run_chronos_finetuned_fold6.npz": {
+      "path": "Nooshin/results/notebook_06/runs/chronos_finetuned_fold6.npz",
+      "sha256": "7e17fc4eeda3039e7f7d78e5a917613d188236722a09b6722ca180fe5b63b033"
+    },
+    "run_chronos_finetuned_fold7.npz": {
+      "path": "Nooshin/results/notebook_06/runs/chronos_finetuned_fold7.npz",
+      "sha256": "473f3e4398db55b94667c9b79e450dc3e4f89d412ef32e355f03c0bb5cc35e8e"
+    },
+    "run_chronos_zero_shot_covariates.npz": {
+      "path": "Nooshin/results/notebook_06/runs/chronos_zero_shot_covariates.npz",
+      "sha256": "1d4f72cb67bc5d012f8bd9cc3c6a74249514e146510ab2c9cb4dac353d7c4431"
+    },
+    "run_chronos_zero_shot_kp_only.npz": {
+      "path": "Nooshin/results/notebook_06/runs/chronos_zero_shot_kp_only.npz",
+      "sha256": "9302ca7848423bdf06dab0ba5fd0dce4daaa1952888c0407d11e406f8c8cfaeb"
+    },
+    "run_tabpfn_final.npz": {
+      "path": "Nooshin/results/notebook_06/runs/tabpfn_final.npz",
+      "sha256": "5b35ba2a5277d01eb2e3bd5adb2ce412b53857bf8c6d4f55535929903aecbf02"
+    },
+    "run_tabpfn_fold1.npz": {
+      "path": "Nooshin/results/notebook_06/runs/tabpfn_fold1.npz",
+      "sha256": "07f7df367a8e7553d3d2b675190cc0ad38980ba2acdd41bab8f7947a464beca7"
+    },
+    "run_tabpfn_fold2.npz": {
+      "path": "Nooshin/results/notebook_06/runs/tabpfn_fold2.npz",
+      "sha256": "882f6ae3900505a89f87bc86c7de0c15352bbd67c01164bb019887cf49ca0aa1"
+    },
+    "run_tabpfn_fold3.npz": {
+      "path": "Nooshin/results/notebook_06/runs/tabpfn_fold3.npz",
+      "sha256": "487d890b3b89bd9ff2be46f2376b32d9f9d6bee1a19fde8ebedcc4eb2c90b1f9"
+    },
+    "run_tabpfn_fold4.npz": {
+      "path": "Nooshin/results/notebook_06/runs/tabpfn_fold4.npz",
+      "sha256": "ccc23d30f80a1b20ddb9ec4bdd82090e02dc86540b6347cfadecaad9108d6713"
+    },
+    "run_tabpfn_fold5.npz": {
+      "path": "Nooshin/results/notebook_06/runs/tabpfn_fold5.npz",
+      "sha256": "24c9ba25731e46c8841a6b488bb1ca7845447b7716c65c2d6fd0f8edc9816f24"
+    },
+    "run_tabpfn_fold6.npz": {
+      "path": "Nooshin/results/notebook_06/runs/tabpfn_fold6.npz",
+      "sha256": "90148c2a2876f7649f8dd540e9b408edc00cf7981f5a1f506718ad96f90d2348"
+    },
+    "run_tabpfn_fold7.npz": {
+      "path": "Nooshin/results/notebook_06/runs/tabpfn_fold7.npz",
+      "sha256": "88aa81fed11011c40c47d48f3a8afbe4de70f2e3ed45cf68412745133222c6ef"
+    },
+    "run_chronos_finetuned_final.json": {
+      "path": "Nooshin/results/notebook_06/runs/chronos_finetuned_final.json",
+      "sha256": "7fa7e712e553fe95172c68ecb37f870a118cad544bf8d36881985f6abfc5e5bb"
+    },
+    "run_chronos_finetuned_fold1.json": {
+      "path": "Nooshin/results/notebook_06/runs/chronos_finetuned_fold1.json",
+      "sha256": "4d41f6c00372a9deb4407060be4958e0fd9ce21eaa33dda24d58f1137d1f3dbd"
+    },
+    "run_chronos_finetuned_fold2.json": {
+      "path": "Nooshin/results/notebook_06/runs/chronos_finetuned_fold2.json",
+      "sha256": "a214dbfc01b77c558a76c4e0bb05b37a2c1ec801a9a7d292e0a3303e0ab848b5"
+    },
+    "run_chronos_finetuned_fold3.json": {
+      "path": "Nooshin/results/notebook_06/runs/chronos_finetuned_fold3.json",
+      "sha256": "cfc2cc82f1e5c9c200e60b892c2e30c18beda295b3d0287599f345da09f848b6"
+    },
+    "run_chronos_finetuned_fold4.json": {
+      "path": "Nooshin/results/notebook_06/runs/chronos_finetuned_fold4.json",
+      "sha256": "7f42ce8fa36a1891f3464d9dad36a2763be51a2bbba6fedf2cfe2c00a40bc7de"
+    },
+    "run_chronos_finetuned_fold5.json": {
+      "path": "Nooshin/results/notebook_06/runs/chronos_finetuned_fold5.json",
+      "sha256": "05b1e4d336b4aee946c6ffadae9aa00a5b927dbb65182b42510b05bd32b360b6"
+    },
+    "run_chronos_finetuned_fold6.json": {
+      "path": "Nooshin/results/notebook_06/runs/chronos_finetuned_fold6.json",
+      "sha256": "3fca7dc3b6793f67b6de8d3e7190d41648a7bfb4218f1fac5272e85482200826"
+    },
+    "run_chronos_finetuned_fold7.json": {
+      "path": "Nooshin/results/notebook_06/runs/chronos_finetuned_fold7.json",
+      "sha256": "e76d826ef88d1b21408af42f18877342e497ac9b6aa7677aa8018f061c0c4b0e"
+    },
+    "run_chronos_zero_shot_covariates.json": {
+      "path": "Nooshin/results/notebook_06/runs/chronos_zero_shot_covariates.json",
+      "sha256": "e170185838e005a9dda290b06c7ef520b4cd4cd6f84e88bf8a34d145a627bfa7"
+    },
+    "run_chronos_zero_shot_kp_only.json": {
+      "path": "Nooshin/results/notebook_06/runs/chronos_zero_shot_kp_only.json",
+      "sha256": "25696dc9217cf9e55823c71506eeaba7876d2485ddb122dfde30ebf5ab875506"
+    },
+    "run_tabpfn_final.json": {
+      "path": "Nooshin/results/notebook_06/runs/tabpfn_final.json",
+      "sha256": "b4c138333ebbd489b90924f143afb9a3bc22599ec1908a1d257aec57970b7dd9"
+    },
+    "run_tabpfn_fold1.json": {
+      "path": "Nooshin/results/notebook_06/runs/tabpfn_fold1.json",
+      "sha256": "a7200251ad85a76cadf66f852140a8816aaa8012d68b5d67ab6b4c79656fc77b"
+    },
+    "run_tabpfn_fold2.json": {
+      "path": "Nooshin/results/notebook_06/runs/tabpfn_fold2.json",
+      "sha256": "9c568a540b70ccb4b34691b7254363ee4862121e174c573886bdc9841c475521"
+    },
+    "run_tabpfn_fold3.json": {
+      "path": "Nooshin/results/notebook_06/runs/tabpfn_fold3.json",
+      "sha256": "53e80c36012c601a4244d5277f74fd24d13e0cdf247560bf4bfbce9642f9d3f5"
+    },
+    "run_tabpfn_fold4.json": {
+      "path": "Nooshin/results/notebook_06/runs/tabpfn_fold4.json",
+      "sha256": "f0bc1136e1eff1ee5a5c692f1ba91d99915737b2572b235aeaee02c70881818f"
+    },
+    "run_tabpfn_fold5.json": {
+      "path": "Nooshin/results/notebook_06/runs/tabpfn_fold5.json",
+      "sha256": "1308bffec7940d5f0dcb971c1b47fe4f219adc04b67b6efb09d9028f79e047c8"
+    },
+    "run_tabpfn_fold6.json": {
+      "path": "Nooshin/results/notebook_06/runs/tabpfn_fold6.json",
+      "sha256": "eae95d3387aee0c0a922e7be8f3656c538abc6690f721c8488f289abcd800d60"
+    },
+    "run_tabpfn_fold7.json": {
+      "path": "Nooshin/results/notebook_06/runs/tabpfn_fold7.json",
+      "sha256": "4acba432b4d2780c267f7ee2bc1e04b1c7fb714760e7c4d5e78994fe8656d935"
+    }
+  },
+  "finetuned_checkpoint": {
+    "folder": "Nooshin/results/notebook_06/models/chronos2_finetuned_final/finetuned-ckpt",
+    "note": "kept locally, not in git (size)",
+    "files": {
+      "config.json": {
+        "sha256": "7d7d6a318b9d8e5526fe60ac7bd950e22c809b7601c0eef0601d344f8e816b74",
+        "bytes": 1120
+      },
+      "model.safetensors": {
+        "sha256": "3e1df819f9ab4691dd21553295120c4cd29c217611a5db9e9da37721f592945f",
+        "bytes": 477930472
+      }
+    }
+  },
+  "figures": [
+    "Nooshin/results/notebook_06/figures/quantile_calibration_training.png",
+    "Nooshin/results/notebook_06/figures/validation_brier_score.png",
+    "Nooshin/results/notebook_06/figures/validation_foundation_minus_gru_errors.png",
+    "Nooshin/results/notebook_06/figures/validation_foundation_minus_gru_warnings.png",
+    "Nooshin/results/notebook_06/figures/validation_foundation_minus_lightgbm_errors.png",
+    "Nooshin/results/notebook_06/figures/validation_foundation_minus_lightgbm_warnings.png",
+    "Nooshin/results/notebook_06/figures/validation_hss_primary_warning.png",
+    "Nooshin/results/notebook_06/figures/validation_interval_score.png",
+    "Nooshin/results/notebook_06/figures/validation_rmse_all_forecasts.png",
+    "Nooshin/results/notebook_06/figures/validation_rmse_storm_targets.png"
+  ],
+  "next": "Notebook 07: final comparison on the test years 2021-2026 (including May 2024) with persistence, LightGBM, the GRU, the foundation models and the GFZ forecasts."
+}

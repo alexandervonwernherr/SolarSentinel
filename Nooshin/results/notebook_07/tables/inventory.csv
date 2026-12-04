@@ -1,0 +1,13 @@
+forecast,source,members,products
+Persistence,Notebook 03,1,"Kp, warning"
+Climatology (month x UT),Notebook 03,1,"Kp, storm probability"
+Newell regression,Notebook 03 (persistence where solar wind is missing),1,"Kp, warning"
+LightGBM,Notebook 04,1,"Kp, 10/50/90% quantiles, storm probability, warning, 80% interval"
+TCN,Notebook 05,1,"Kp, 10/50/90% quantiles, storm probability, warning, 80% interval"
+PatchTST,Notebook 05,1,"Kp, 10/50/90% quantiles, storm probability, warning, 80% interval"
+"GRU, mean of 3 seeds",Notebook 05b,3,"Kp, 10/50/90% quantiles, storm probability, warning, 80% interval"
+"Multi-task GRU, mean of 3 seeds",Notebook 05b,3,"Kp, 10/50/90% quantiles, storm probability, warning, 80% interval"
+"Chronos-2, Kp only, zero-shot",Notebook 06,1,"Kp, 10/50/90% quantiles, storm probability, warning, 80% interval"
+"Chronos-2, with covariates, zero-shot",Notebook 06,1,"Kp, 10/50/90% quantiles, storm probability, warning, 80% interval"
+"Chronos-2, with covariates, fine-tuned",Notebook 06,1,"Kp, 10/50/90% quantiles, storm probability, warning, 80% interval"
+"TabPFN-2, tabular features",Notebook 06,1,"Kp, 10/50/90% quantiles, storm probability, warning, 80% interval"

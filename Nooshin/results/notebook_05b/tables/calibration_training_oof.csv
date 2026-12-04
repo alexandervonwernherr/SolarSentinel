@@ -1,0 +1,7 @@
+model,seed_base,primary warning,threshold: Storm probability,threshold: Predicted Kp,threshold: Upper 90% quantile of Kp,out-of-fold HSS of primary,"CQR margin, global"
+single-target,43,Upper 90% quantile of Kp,0.27,4.0,5.05,0.5490554278155064,0.0
+single-target,143,Upper 90% quantile of Kp,0.26,4.1,5.15,0.5496217693901365,0.0
+single-target,243,Upper 90% quantile of Kp,0.28,4.0,5.25,0.5467006604186895,0.0
+multi-task,43,Upper 90% quantile of Kp,0.27,4.0,5.05,0.5490988942754698,0.0
+multi-task,143,Upper 90% quantile of Kp,0.29,4.0,5.15,0.5507009004782972,0.0
+multi-task,243,Upper 90% quantile of Kp,0.26,4.0,5.1,0.5522884931452245,0.0

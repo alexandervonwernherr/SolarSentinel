@@ -1,0 +1,5 @@
+subset,metric,forecast,reference,better is,forecast value,reference value,difference,ci95_low,ci95_high,share of resamples with forecast better,ci_excludes_zero
+fresh solar wind,"RMSE of Kp, all forecasts","GRU, seed ensemble",LightGBM,lower,0.7606518979010605,0.7772651275124008,-0.016613229611340374,-0.022902448293979,-0.009478453584717684,1.0,True
+fresh solar wind,"HSS, primary warning","GRU, seed ensemble",LightGBM,higher,0.5393578436790709,0.5360742569317707,0.0032835867473002267,-0.03316464671535979,0.03888880782671259,0.5595,False
+gap-filled or older solar wind,"RMSE of Kp, all forecasts","GRU, seed ensemble",LightGBM,lower,0.7766648254093347,0.7928488483548086,-0.01618402294547394,-0.021762183930881234,-0.009786447016898217,1.0,True
+gap-filled or older solar wind,"HSS, primary warning","GRU, seed ensemble",LightGBM,higher,0.5460996188865489,0.5177824995939312,0.02831711929261771,0.0053623500368786825,0.05723191893245647,0.99,True

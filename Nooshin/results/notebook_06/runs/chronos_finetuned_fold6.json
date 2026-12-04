@@ -1,0 +1,62 @@
+{
+ "design": {
+  "repo": "amazon/chronos-2",
+  "commit": "29ec3766d36d6f73f0696f85560a422f50e8498c",
+  "context_blocks": 512,
+  "prediction_steps": 2,
+  "covariates": [
+   "newell_max_3h",
+   "newell_mean_3h",
+   "kan_lee_max_3h",
+   "akasofu_max_30min",
+   "vbs_max_30min",
+   "bz_gsm_min_30min",
+   "bz_gsm_mean_3h",
+   "speed_mean_30min",
+   "pressure_max_30min",
+   "b_mag_max_30min",
+   "ut_sin",
+   "ut_cos"
+  ],
+  "quantile_levels": [
+   0.01,
+   0.05,
+   0.1,
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.45,
+   0.5,
+   0.55,
+   0.6,
+   0.65,
+   0.7,
+   0.75,
+   0.8,
+   0.85,
+   0.9,
+   0.95,
+   0.99
+  ],
+  "rows": 92987,
+  "variant": "fine-tuned",
+  "fold": "fold6",
+  "seed": 48,
+  "finetune": {
+   "finetune_mode": "full",
+   "learning_rate": 1e-06,
+   "num_steps": 1000,
+   "batch_size": 64,
+   "context_length": 512,
+   "prediction_length": 2,
+   "note": "package defaults of chronos-forecasting 2.3.2 except the batch size (64 instead of 256 series), chosen to fit into the GPU memory; not tuned"
+  },
+  "fit_rows": 52542,
+  "forecast_rows": 8768
+ },
+ "minutes": 4.978474672635397,
+ "sha256": "7e17fc4eeda3039e7f7d78e5a917613d188236722a09b6722ca180fe5b63b033"
+}
