@@ -119,5 +119,5 @@ Both files have the same content. If you add a term, add it in both.
 | **`.gitkeep`** | Empty file so Git keeps an empty folder (`_data/`, `_models/`) |
 | **nbdime** | Shows differences in notebooks readably and helps with merge conflicts |
 | **Merge conflict** | Two people changed the same spot. Git doesn't know which version is right. |
-| **Streamlit** | Python package for simple web dashboards. Our dashboard: `_visuals/dashboard.py` |
+| **Streamlit** | Python package for simple web dashboards. Our dashboard: `_visuals/dashboard/app.py` |
 | **API / JSON** | Interface on the web that delivers data, usually in the text format JSON (e.g. NOAA live data) |
