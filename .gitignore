@@ -247,3 +247,5 @@ Nooshin/results/notebook_07/swpc/*.txt
 Nooshin/results/notebook_07/gfz/*.wdc
 Nooshin/results/notebook_07/gfz/*.txt
 *.zip
+# Nooshin: the web app needs its own data files
+!Nooshin/app/**/*.parquet
