@@ -1,0 +1,34 @@
+[
+  {
+    "name": "May 2024",
+    "onset_utc": "2024-05-10T15:00:00+00:00",
+    "storm_blocks": 16,
+    "observed_max_kp": 9.0,
+    "window_start_utc": "2024-05-09T15:00:00+00:00",
+    "window_end_utc": "2024-05-13T15:00:00+00:00"
+  },
+  {
+    "name": "19 Jan 2026",
+    "onset_utc": "2026-01-19T18:00:00+00:00",
+    "storm_blocks": 14,
+    "observed_max_kp": 8.666666666666666,
+    "window_start_utc": "2026-01-18T18:00:00+00:00",
+    "window_end_utc": "2026-01-22T12:00:00+00:00"
+  },
+  {
+    "name": "10 Oct 2024",
+    "onset_utc": "2024-10-10T15:00:00+00:00",
+    "storm_blocks": 8,
+    "observed_max_kp": 8.666666666666666,
+    "window_start_utc": "2024-10-09T15:00:00+00:00",
+    "window_end_utc": "2024-10-12T15:00:00+00:00"
+  },
+  {
+    "name": "12 Nov 2025",
+    "onset_utc": "2025-11-12T00:00:00+00:00",
+    "storm_blocks": 5,
+    "observed_max_kp": 8.666666666666666,
+    "window_start_utc": "2025-11-11T00:00:00+00:00",
+    "window_end_utc": "2025-11-13T15:00:00+00:00"
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "name": "Bastille Day storm, July 2000",
+    "window_start_utc": "2000-07-14T00:00:00+00:00",
+    "window_end_utc": "2000-07-18T00:00:00+00:00",
+    "period": "training",
+    "forecast_kind": "out-of-fold",
+    "held_out_fold_years": "1998-2000",
+    "observed_max_kp": 9.0,
+    "storm_blocks": 12,
+    "share_with_fresh_solar_wind": 0.875,
+    "gru_rmse_in_window": 1.6529474824296813
+  },
+  {
+    "name": "March 2001 storm",
+    "window_start_utc": "2001-03-30T00:00:00+00:00",
+    "window_end_utc": "2001-04-03T00:00:00+00:00",
+    "period": "training",
+    "forecast_kind": "out-of-fold",
+    "held_out_fold_years": "2001-2003",
+    "observed_max_kp": 8.666666666666666,
+    "storm_blocks": 14,
+    "share_with_fresh_solar_wind": 1.0,
+    "gru_rmse_in_window": 1.384506022084024
+  },
+  {
+    "name": "Halloween storms, October 2003",
+    "window_start_utc": "2003-10-28T00:00:00+00:00",
+    "window_end_utc": "2003-11-01T00:00:00+00:00",
+    "period": "training",
+    "forecast_kind": "out-of-fold",
+    "held_out_fold_years": "2001-2003",
+    "observed_max_kp": 9.0,
+    "storm_blocks": 23,
+    "share_with_fresh_solar_wind": 0.40625,
+    "gru_rmse_in_window": 2.925540512407603
+  },
+  {
+    "name": "November 2003 storm",
+    "window_start_utc": "2003-11-19T00:00:00+00:00",
+    "window_end_utc": "2003-11-23T00:00:00+00:00",
+    "period": "training",
+    "forecast_kind": "out-of-fold",
+    "held_out_fold_years": "2001-2003",
+    "observed_max_kp": 8.666666666666666,
+    "storm_blocks": 12,
+    "share_with_fresh_solar_wind": 0.8125,
+    "gru_rmse_in_window": 1.1750365815070005
+  },
+  {
+    "name": "November 2004 storms",
+    "window_start_utc": "2004-11-07T00:00:00+00:00",
+    "window_end_utc": "2004-11-11T00:00:00+00:00",
+    "period": "training",
+    "forecast_kind": "out-of-fold",
+    "held_out_fold_years": "2004-2006",
+    "observed_max_kp": 8.666666666666666,
+    "storm_blocks": 24,
+    "share_with_fresh_solar_wind": 0.8125,
+    "gru_rmse_in_window": 1.4768274984821415
+  },
+  {
+    "name": "St. Patrick's Day storm, March 2015",
+    "window_start_utc": "2015-03-16T00:00:00+00:00",
+    "window_end_utc": "2015-03-20T00:00:00+00:00",
+    "period": "training",
+    "forecast_kind": "out-of-fold",
+    "held_out_fold_years": "2013-2015",
+    "observed_max_kp": 7.666666666666667,
+    "storm_blocks": 14,
+    "share_with_fresh_solar_wind": 0.4375,
+    "gru_rmse_in_window": 1.1385098868721002
+  },
+  {
+    "name": "June 2015 storm",
+    "window_start_utc": "2015-06-21T00:00:00+00:00",
+    "window_end_utc": "2015-06-25T00:00:00+00:00",
+    "period": "training",
+    "forecast_kind": "out-of-fold",
+    "held_out_fold_years": "2013-2015",
+    "observed_max_kp": 8.333333333333334,
+    "storm_blocks": 9,
+    "share_with_fresh_solar_wind": 0.75,
+    "gru_rmse_in_window": 1.5352574433416577
+  },
+  {
+    "name": "September 2017 storm",
+    "window_start_utc": "2017-09-06T00:00:00+00:00",
+    "window_end_utc": "2017-09-10T00:00:00+00:00",
+    "period": "validation",
+    "forecast_kind": "final model",
+    "held_out_fold_years": null,
+    "observed_max_kp": 8.333333333333334,
+    "storm_blocks": 8,
+    "share_with_fresh_solar_wind": 0.5,
+    "gru_rmse_in_window": 1.6511631971171756
+  }
+]

@@ -1,0 +1,145 @@
+{
+  "source_notebook": "08_app_preparation",
+  "created_utc": "2026-12-07T12:09:28+00:00",
+  "software": {
+    "python": "3.14.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "lightgbm": "4.7.0",
+    "requests": "2.34.2"
+  },
+  "inputs": {
+    "notebook_03_handoff": {
+      "path": "Nooshin/results/notebook_03/notebook_03_handoff.json",
+      "sha256": "bb63aa2945a6a347418f9a74d980b95e907605adfc768160ebefee06b3e0b4ab"
+    },
+    "notebook_05_handoff": {
+      "path": "Nooshin/results/notebook_05/notebook_05_handoff.json",
+      "sha256": "3affda9bc5a55cb1a0fd057a52a55cd0c7f5bf902e463b8582db47d286bbcab3"
+    },
+    "notebook_05b_handoff": {
+      "path": "Nooshin/results/notebook_05b/notebook_05b_handoff.json",
+      "sha256": "8e97b712d79d9139159d06a48c4e2536f5374588346f47a1554b9847524ad339"
+    },
+    "notebook_07_handoff": {
+      "path": "Nooshin/results/notebook_07/notebook_07_handoff.json",
+      "sha256": "6200668b350f3688c7dd4412a72f5004407f829a419a076de04679ae71c5ee25"
+    },
+    "notebook_04_handoff": {
+      "path": "Nooshin/results/notebook_04/notebook_04_handoff.json",
+      "sha256": "1633d57aa829829699d97c0bc2cd9933f8d0fb467e32b06c9516dd1eaae1d788"
+    },
+    "notebook_03b_handoff": {
+      "path": "Nooshin/results/notebook_03b/notebook_03b_handoff.json",
+      "sha256": "2a99f96af8cbb674ec0804a498f6ce57217ada41f14a775e67344b499aaa8ed9"
+    }
+  },
+  "app": {
+    "folder": "Nooshin/app",
+    "manifest": {
+      "path": "Nooshin/app/manifest.json",
+      "sha256": "d0cea604305da02702cf5be801f3a8f40b43efd9a8c6e815a9f52c2cb6921dd8",
+      "files": 34
+    },
+    "code": {
+      "__init__.py": "66b71be0e3f0093f93353bfe57b525ffb7a5634f8f5d12d9dd240879f32ada4b",
+      "lgbm.py": "f7e279dd646df69cc030a3945021a3d6f517777e2bc0c57b12699388ca426a01",
+      "live.py": "90bd6cb18b702d044327f398071bb65b6fff36f10a3e726593328b1c38ba929b",
+      "model.py": "8d59b48bb266cd0d47452db72797c3173be134c811a499152081bcc5c4f35eb5"
+    }
+  },
+  "decisions": {
+    "kp_forecast": "GRU seed ensemble (mean of single-target GRUs, seeds 43, 143, 243), the best forecast of Notebook 07",
+    "auxiliary_indices": "multi-task GRU ensemble (Hp30, Hp60, SYM-H, AE), as kept in Notebook 05b",
+    "second_opinion": "LightGBM of Notebook 04 with its own interval and warning",
+    "runtime": "NumPy only for the GRUs (no PyTorch); LightGBM for the second opinion",
+    "live_gap_filling": "carry-forward with the Notebook 03 limits instead of SAITS (measured in step 6)",
+    "live_propagation": "flat-front ballistic shift from L1 to the bow shock nose (13 Earth radii), 15-min running median of the speed",
+    "live_kp_input": "GFZ Kp nowcast of the last completed block (6 h before the target block)",
+    "historic_storms": "out-of-fold forecasts for training years, final model for validation years"
+  },
+  "checks_passed": [
+    "export of all GRU weights identical to their checkpoints (single-target and multi-task)",
+    "app GRU code reproduces all 255,225 single-target and 204,180 multi-task member test forecasts within 0.002",
+    "app RMSE equals Notebook 07 within 0.0001 (test 2021-2025 and holdout 2026)",
+    "rebuilt warning rule and interval reproduce every Notebook 07 score to 1e-9; no warning changes",
+    "static inputs, carry-forward filling, availability and eligibility equal Notebook 03",
+    "LightGBM boosters reproduce all 92,987 Notebook 04 forecasts exactly; app features equal Notebook 03",
+    "replay solar wind tiles the test period without gap or overlap",
+    "Notebook 07 tables copied byte for byte; manifest matches every app file",
+    "live pipeline ran end to end on NOAA SWPC and GFZ data"
+  ],
+  "key_results": {
+    "rmse_app_model": {
+      "test_2021_2025": 0.7706574080782929,
+      "holdout_2026": 0.7533873227219102
+    },
+    "primary_warning": {
+      "source": "Upper 90% quantile of Kp",
+      "threshold": 5.15
+    },
+    "interval": {
+      "kept": "Conformalized 80%, global",
+      "margin_global": 0.0
+    },
+    "gap_policy_rmse_change": {
+      "test_2021_2025": -0.00020823772493672177,
+      "holdout_2026": 0.0008419977575382376
+    },
+    "gap_policy_warnings_changed": {
+      "test_2021_2025": 2,
+      "holdout_2026": 0
+    },
+    "auxiliary_mse_skill_test_2021_2025": {
+      "Hp30, block maximum": 0.5156677446470352,
+      "Hp60, block maximum": 0.5225532065861651,
+      "SYM-H, block minimum (nT)": 0.12912796962741957,
+      "AE, block maximum (nT)": 0.5072851366159877
+    },
+    "ae_bias_test_2021_2025_nT": -60.487043490066746,
+    "live_test": {
+      "fetched_utc": "2026-12-07T12:03:59Z",
+      "spacecraft": "SOLAR1",
+      "x_gse_km": 1390515.0,
+      "delay_min_median": 50.94629110176094,
+      "blocks_forecast": 6,
+      "blocks_in_last_24h": 7
+    }
+  },
+  "tables": {
+    "reproduction_single_target": {
+      "path": "Nooshin/results/notebook_08/tables/reproduction_single_target.csv",
+      "sha256": "5460e67d1abcd62d5409613ffea986446ddf676d24534dad399d86521547dff8"
+    },
+    "scores_app_model_vs_notebook_07": {
+      "path": "Nooshin/results/notebook_08/tables/scores_app_model_vs_notebook_07.csv",
+      "sha256": "008c3dd906ed1d290225dc3c2c94bab70c05ce021156c68217539aaac99e0d7b"
+    },
+    "ensemble_rules_check": {
+      "path": "Nooshin/results/notebook_08/tables/ensemble_rules_check.csv",
+      "sha256": "5d3a9d192d178a10bba1fe07ca84a846093f84a40ecb0dcf1695d0e6dc4124fe"
+    },
+    "gap_policy_effect": {
+      "path": "Nooshin/results/notebook_08/tables/gap_policy_effect.csv",
+      "sha256": "3d618b0b35a7713b8791456e7ef796a87f980a9532f7a9741d8b25fd2c588a59"
+    },
+    "reproduction_multi_task": {
+      "path": "Nooshin/results/notebook_08/tables/reproduction_multi_task.csv",
+      "sha256": "4abb644a5aa3d001ea3955b008937a2b85bd48fd361102072ef457d849c4fcb2"
+    },
+    "auxiliary_index_scores": {
+      "path": "Nooshin/results/notebook_08/tables/auxiliary_index_scores.csv",
+      "sha256": "7ca56b1ac52b8cda05fa3d46afd39dcf1c6bf8780de665573b6cc7d771e835d0"
+    },
+    "historic_storms": {
+      "path": "Nooshin/results/notebook_08/tables/historic_storms.csv",
+      "sha256": "36f1aca8e3d617ce05dc52a52dc1b2bee844c7a151e91097204ac2c353e694bd"
+    },
+    "live_test_today": {
+      "path": "Nooshin/results/notebook_08/tables/live_test_today.csv",
+      "sha256": "bbbdc08465fd1a89240fb3119a8e655f3049bdaf3cb7c0f6e5a8c4ff355ccbc0"
+    }
+  },
+  "next": "Streamlit app in Nooshin/app: live forecast, scenario lab, storm replay, key findings, method"
+}

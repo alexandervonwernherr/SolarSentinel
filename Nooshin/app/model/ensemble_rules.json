@@ -1,0 +1,66 @@
+{
+  "name": "GRU seed ensemble: warning rule and 80% interval",
+  "created_utc": "2026-12-07T09:57:25+00:00",
+  "source_notebook": "08_app_preparation",
+  "fixed_on": "averaged out-of-fold training forecasts 1995-2015 (thresholds, margins); validation 2016-2020 (choice of interval); identical to Notebook 07, Section 2.2",
+  "storm_level": "Kp >= 5- (4.667, NOAA G1)",
+  "warning": {
+    "source": "Upper 90% quantile of Kp",
+    "field": "q90",
+    "threshold": 5.15,
+    "rule": "warn when q90 >= 5.15",
+    "training_hss_by_source": {
+      "Storm probability": 0.5501906644013363,
+      "Predicted Kp": 0.5494011988155072,
+      "Upper 90% quantile of Kp": 0.5567302825302322
+    },
+    "thresholds_by_source": {
+      "Storm probability": 0.28,
+      "Predicted Kp": 3.95,
+      "Upper 90% quantile of Kp": 5.15
+    }
+  },
+  "interval": {
+    "level": 0.8,
+    "kept": "Conformalized 80%, global",
+    "margin_global": 0.0,
+    "margins_mondrian": {
+      "median < 2": 0.0,
+      "2 <= median < 3": -0.00604891777038552,
+      "3 <= median < 4": -0.018058697382609346,
+      "median >= 4": -0.008703231811523438
+    },
+    "mondrian_edges_q50": [
+      2.0,
+      3.0,
+      4.0
+    ],
+    "validation_mean_interval_score": {
+      "Conformalized 80%, global": 2.2664842320578327,
+      "Conformalized 80%, Mondrian": 2.2665973630440255
+    },
+    "rule": "lo = min(clip(q10 - margin, 0, 9), q50); hi = max(clip(q90 + margin, 0, 9), q50)"
+  },
+  "notebook_07_scores": {
+    "test_2021_2025": {
+      "HSS, primary warning": 0.5434364417380214,
+      "POD": 0.6270096463022508,
+      "FAR": 0.48616600790513836,
+      "onset POD": 0.3447098976109215,
+      "interval coverage": 0.8041215938655347,
+      "interval width": 1.840315181389094,
+      "mean interval score": 2.6104753725722096,
+      "RMSE of Kp": 0.7706587828853388
+    },
+    "holdout_2026": {
+      "HSS, primary warning": 0.5553587973750144,
+      "POD": 0.5897435897435898,
+      "FAR": 0.4344262295081967,
+      "onset POD": 0.2909090909090909,
+      "interval coverage": 0.8082191780821918,
+      "interval width": 1.8490225233419053,
+      "mean interval score": 2.5449207426808234,
+      "RMSE of Kp": 0.7533893354526536
+    }
+  }
+}

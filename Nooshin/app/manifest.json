@@ -1,0 +1,176 @@
+{
+  "files": {
+    "model/gru_seed_ensemble.npz": {
+      "sha256": "812b95fda32c726f3c69c4dee128f627f67f5db660b7511a01a83d2a1b0597cc",
+      "bytes": 559156,
+      "description": "weights and input scalers of the three GRU members"
+    },
+    "model/model_card.json": {
+      "sha256": "9e9cb69851d14b666cecafd07e6fa4cd7bed2184eba865dc84ed6c5c14c9a14b",
+      "bytes": 3721,
+      "description": "model card: inputs, transforms, outputs, source checkpoints"
+    },
+    "model/ensemble_rules.json": {
+      "sha256": "6303bc9cadbfe66f49c26993d34d7590eed743652489ea02e39416f0cfc297c7",
+      "bytes": 2209,
+      "description": "warning rule and 80% interval of the ensemble (Notebook 07 rules)"
+    },
+    "data/replay_forecasts.parquet": {
+      "sha256": "7a2aa9c72665f733ab763061d4a14b3cdcfd8c3a910f7b85dfbbf1df19aa5d10",
+      "bytes": 1149422,
+      "description": "test forecasts 2021-2026: observed Kp, GRU seed ensemble, LightGBM, persistence"
+    },
+    "data/replay_solar_wind_5min.parquet": {
+      "sha256": "beaf7299549c822b2362d7c5ed5bb1f5c595a65f35138edb8495f97d71224dee",
+      "bytes": 10963203,
+      "description": "observed solar wind (OMNI, bow-shock time), 5-minute means of the test windows"
+    },
+    "data/storm_events.csv": {
+      "sha256": "f017331b91493afce3835e64e370ed33eb546b11c3ef3925a9e56a1231c890e8",
+      "bytes": 15404,
+      "description": "293 storm events (Kp >= 5-) of the test years 2021-2025, Notebook 07"
+    },
+    "data/featured_storms.json": {
+      "sha256": "13e47062e710d17e20540f63fd69b2fbf941333c439e57d2e1a15ece5215d13e",
+      "bytes": 987,
+      "description": "the four strongest storms of 2021-2026 (Notebook 07 case studies)"
+    },
+    "data/findings/paper_table_test_and_holdout.csv": {
+      "sha256": "394dc431699f80634279458da6ad15e64155361682a6fd2bdaf9ad10b90442d5",
+      "bytes": 2671,
+      "description": "headline scores of all forecasts with 95% intervals (test and holdout)"
+    },
+    "data/findings/scores_test_2021_2025_ci95.csv": {
+      "sha256": "10fb79956defbb13e2f25677ebd0686a9e42e137c8683f7d37a25af84a692a13",
+      "bytes": 10972,
+      "description": "every score of every forecast, test 2021-2025, with 95% intervals"
+    },
+    "data/findings/primary_hypotheses.csv": {
+      "sha256": "dd0868e92672c1cb6cf1902a55029df6254e6ce294da57105f80ed84ffcac7ee",
+      "bytes": 1010,
+      "description": "the four pre-registered hypotheses H1-H4"
+    },
+    "data/findings/rmse_by_year.csv": {
+      "sha256": "f448abfda7c86fa2a5b52d2062b21b95b07537b6e6ff0e279ede4193fbd823aa",
+      "bytes": 1804,
+      "description": "RMSE of Kp by year, 2021-2026"
+    },
+    "data/findings/rmse_by_kp_level.csv": {
+      "sha256": "94f40ce1f4f3789827c6509537edd1244847a0474d268f42492bc726e4f1ef3a",
+      "bytes": 1578,
+      "description": "RMSE of Kp by observed Kp level"
+    },
+    "data/findings/coverage_by_kp_level.csv": {
+      "sha256": "25ff73e95643ad4bb25293ddb55bce54f68e208329a1b39a85b769bccd8e8c95",
+      "bytes": 1249,
+      "description": "coverage of the 80% interval by observed Kp level"
+    },
+    "data/findings/storm_event_summary.csv": {
+      "sha256": "2f12770759c6c3a8adbc282230e8f250da373c382b10b9726b99f7be3816d4f5",
+      "bytes": 1942,
+      "description": "storm events detected, onsets, false-alarm episodes, by storm class"
+    },
+    "data/findings/swpc_comparison.csv": {
+      "sha256": "3622a6db3cc978621ab110826ed906ec1bb9f2d835734fbd53c59b0ce12be102",
+      "bytes": 1771,
+      "description": "comparison with the NOAA SWPC 3-day forecast on common blocks"
+    },
+    "data/findings/swpc_differences.csv": {
+      "sha256": "0854912876f925f8661da4a15c912dacb3652619517e0ca8ad424eb838ef0118",
+      "bytes": 762,
+      "description": "differences to NOAA SWPC with 95% intervals"
+    },
+    "data/findings/swpc_by_lead_time.csv": {
+      "sha256": "e74569804a932877fe7786c353f1906beaa0730aa6f543b9ee92ddeffb85d2c9",
+      "bytes": 2931,
+      "description": "comparison with NOAA SWPC by SWPC lead time"
+    },
+    "data/findings/hp30_early_warning.csv": {
+      "sha256": "d824f86165224e47e544b7e1ffda4a71b065510447165ec11efbf1bdcd845c9e",
+      "bytes": 814,
+      "description": "Hp30 early warning against the Kp warning at an equal warning budget"
+    },
+    "data/findings/nowcast_revision_summary.csv": {
+      "sha256": "3705ea5ca9aa7ceafbeb3a7c7eb008c5d8f683f9cf4a4d2f9a11864c6b77b6de",
+      "bytes": 383,
+      "description": "how often the GFZ nowcast equals the definitive Kp"
+    },
+    "data/findings/nowcast_operational_changes.csv": {
+      "sha256": "e0039d13addcbaa370c9c2f2a2f5aa7b54198ed04cb990bbedc1bb9362f9204d",
+      "bytes": 1504,
+      "description": "score changes with the GFZ nowcast as Kp input"
+    },
+    "data/scenario_reference.json": {
+      "sha256": "8e1e445550b5c6ff930839106c9c997171a48a9a29e81a3342d877b761e40f68",
+      "bytes": 4992,
+      "description": "training-year ranges of the solar wind, overall and before storm blocks"
+    },
+    "data/scenario_windows.npz": {
+      "sha256": "3405c90c95b5c8ce02cdd63159e53a2fca0ab2b626aaff98a227a4635b3bcfe9",
+      "bytes": 324334,
+      "description": "exact model inputs of every forecast in the four featured storm windows"
+    },
+    "model/gru_multitask_ensemble.npz": {
+      "sha256": "e02ed4f34502745d8031a7612e75e807943dc9236c7b4db69a5a966c2932e367",
+      "bytes": 564042,
+      "description": "weights and scalers of the three multi-task GRU members"
+    },
+    "model/model_card_multitask.json": {
+      "sha256": "12b4b0f66501723fc217aa8c23eb4c3a771520f91380b18f3d8a97a86d7d2d26",
+      "bytes": 4485,
+      "description": "model card of the multi-task GRU ensemble (Hp30, Hp60, SYM-H, AE)"
+    },
+    "data/findings/auxiliary_index_scores.csv": {
+      "sha256": "7ca56b1ac52b8cda05fa3d46afd39dcf1c6bf8780de665573b6cc7d771e835d0",
+      "bytes": 1350,
+      "description": "descriptive test scores of Hp30, Hp60, SYM-H and AE (Notebook 08)"
+    },
+    "data/history_forecasts.parquet": {
+      "sha256": "23d71f37ea74e8cb869513b43c0994ccfecacb9f88cf2587bed0de88e0125dbb",
+      "bytes": 25332,
+      "description": "forecasts for eight famous storms 2000-2017 (out-of-fold or final model)"
+    },
+    "data/history_solar_wind_5min.parquet": {
+      "sha256": "9c709d5271eee9491bf850892c870cfe1d41e190640c67e50349a3c7abdbc0d4",
+      "bytes": 249673,
+      "description": "observed solar wind of the eight famous storms, 5-minute means"
+    },
+    "data/historic_storms.json": {
+      "sha256": "d48d5d64fa4b62f217e80ec94050c98ed157f45f7431f8cfa52bfc617a5081cd",
+      "bytes": 3221,
+      "description": "the eight famous storms: windows, forecast kind, held-out fold"
+    },
+    "model/lightgbm/kp_regression.txt": {
+      "sha256": "589d5184ad11d76b90249918988e6377fc665b6687e339e848be0337fd2e76d3",
+      "bytes": 1465209,
+      "description": "LightGBM booster 'kp_regression' of Notebook 04"
+    },
+    "model/lightgbm/kp_quantile_10.txt": {
+      "sha256": "a4b1cf84aa2e837918ca4a9457709a946376ad492e53beb41441105f3ee290cf",
+      "bytes": 1270001,
+      "description": "LightGBM booster 'kp_quantile_10' of Notebook 04"
+    },
+    "model/lightgbm/kp_quantile_50.txt": {
+      "sha256": "40f2067b3ccf7592a7a594e740438c397f4196c653342de26bcc36acc6afab7f",
+      "bytes": 2121614,
+      "description": "LightGBM booster 'kp_quantile_50' of Notebook 04"
+    },
+    "model/lightgbm/kp_quantile_90.txt": {
+      "sha256": "dbd4eed072d284139ec708cbb49dacfa6457ccb8f544121bd84cd6ad9062f279",
+      "bytes": 1137113,
+      "description": "LightGBM booster 'kp_quantile_90' of Notebook 04"
+    },
+    "model/lightgbm/storm_classifier.txt": {
+      "sha256": "7a744fdfcf47ac48cf6505456d0bb2953e66a8e1382125bb86f64c5bb7db3ce0",
+      "bytes": 444237,
+      "description": "LightGBM booster 'storm_classifier' of Notebook 04"
+    },
+    "model/lightgbm/lightgbm_card.json": {
+      "sha256": "26627a1620d913b53e260c90c20d5d02de31bb1a214c474a35403d8dad475fd0",
+      "bytes": 3499,
+      "description": "LightGBM card: 68 features, interval margin, warning rule, booster checksums"
+    }
+  },
+  "created_utc": "2026-12-07T12:03:59+00:00",
+  "source_notebook": "08_app_preparation"
+}
