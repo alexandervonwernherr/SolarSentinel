@@ -24,13 +24,13 @@ except RuntimeError as error:
     st.stop()
 
 pages = [
-    st.Page(APP_DIR / "views" / "team.py", title="Team & goals", icon=":material/groups:", default=True),
-    st.Page(APP_DIR / "views" / "live.py", title="Live forecast", icon=":material/satellite_alt:"),
+    st.Page(APP_DIR / "views" / "live.py", title="Live forecast", icon=":material/satellite_alt:", default=True),
     st.Page(APP_DIR / "views" / "whatif.py", title="What-if lab", icon=":material/tune:"),
     st.Page(APP_DIR / "views" / "replay.py", title="Storm replay", icon=":material/history:"),
     st.Page(APP_DIR / "views" / "evaluation.py", title="Evaluation", icon=":material/analytics:"),
     st.Page(APP_DIR / "views" / "storms.py", title="Storms", icon=":material/thunderstorm:"),
     st.Page(APP_DIR / "views" / "findings.py", title="Key findings", icon=":material/insights:"),
+    st.Page(APP_DIR / "views" / "team.py", title="Team & goals", icon=":material/groups:"),
     st.Page(APP_DIR / "views" / "method.py", title="Method & data", icon=":material/menu_book:"),
 ]
 navigation = st.navigation(pages, position="top")
