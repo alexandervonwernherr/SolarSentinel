@@ -440,11 +440,15 @@ def make_animation(OUT=HERE / "animation" / "storm_impact.gif", KEYS=HERE / "ani
 def make_replay(OUT=HERE / "presentation" / "replay_strongest_storm.png"):
     """Presentation chart: actual Kp and every model around the strongest storm of the test years."""
     import pandas as pd
-    sys.path.insert(0, str(HERE))
-    import dashboard_logic as L
-    models = L.load_models()
-    ranked = L.ranked_models(L.load_results(), models)
-    test = L.replay_data(models)
+    sys.path.insert(0, str(HERE / "dashboard"))
+    import model as L       # the dashboard's models: GRU ensemble and LightGBM
+    raw, rows = L.load_split("test")
+    args = (raw["raw"], rows["last_kp"].to_numpy(), rows["target_block_utc"])
+    test = pd.DataFrame({"target": rows["target_kp"].to_numpy(),
+                         "GRU ensemble": L.predict(L.load_ensemble(), *args)["kp"],
+                         "LightGBM": L.predict_lgbm(L.load_lgbm(), *args)["kp"]},
+                        index=pd.DatetimeIndex(rows["target_block_utc"]))
+    ranked = ["GRU ensemble", "LightGBM"]
     peak = test["target"].idxmax()
     w = test.loc[peak - pd.Timedelta(days=2): peak + pd.Timedelta(days=2)]
     plt.rcParams.update({"font.size": 13, "axes.edgecolor": "#3a3f4a", "axes.labelcolor": "#d8c7bb",
@@ -454,8 +458,8 @@ def make_replay(OUT=HERE / "presentation" / "replay_strongest_storm.png"):
     ax.plot(w.index, w["target"], color="#e9e6e2", lw=3, marker="o", label="actual Kp")
     for name, c in zip(ranked, ["#c8382c", "#d8c7bb", "#6b7a99"]):
         ax.plot(w.index, w[name], color=c, lw=2, marker=".", label=name)
-    ax.axhline(L.STORM, color="#c8382c", ls="--", lw=1)
-    ax.text(w.index[0], L.STORM + .15, "storm (Kp ≥ 5)", color="#c8382c", fontsize=11)
+    ax.axhline(4.67, color="#c8382c", ls="--", lw=1)
+    ax.text(w.index[0], 4.67 + .15, "storm (Kp ≥ 5)", color="#c8382c", fontsize=11)
     ax.set_ylabel("Kp"); ax.set_ylim(0, 9.5); ax.grid(alpha=.15)
     ax.legend(frameon=False, loc="upper left", ncol=4)
     for s in ("top", "right"):

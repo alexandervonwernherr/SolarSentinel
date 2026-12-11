@@ -1,0 +1,120 @@
+{
+  "name": "GRU seed ensemble",
+  "created_utc": "2026-12-07T09:39:44+00:00",
+  "source_notebook": "08_app_preparation",
+  "what_it_forecasts": "definitive Kp (OMNI2 word 39, exact thirds) of the block starting 59 min after availability",
+  "issue_schedule": "one forecast per official 3-hour Kp block, issue minute 60 min before block start (02, 05, ..., 23 UTC)",
+  "lead_to_target_block_minutes": 59,
+  "storm_level": "Kp >= 5- (OMNI2 code >= 47, NOAA G1)",
+  "members": [
+    43,
+    143,
+    243
+  ],
+  "combination": "mean of the three members for Kp, the 10/50/90% quantiles and the storm probability",
+  "architecture": {
+    "type": "GRU",
+    "hidden": 64,
+    "layers": 2,
+    "dropout": 0.1,
+    "head": "Linear(hidden + static, hidden), ReLU, Linear(hidden, 5)",
+    "outputs": [
+      "kp_z",
+      "q50_z",
+      "softplus distance to q10",
+      "softplus distance to q90",
+      "storm log-odds"
+    ],
+    "decode": "kp = kp_mean + kp_std * out0; q50 = kp_mean + kp_std * out1; q10 = q50 - kp_std * softplus(out2); q90 = q50 + kp_std * softplus(out3); p = sigmoid(out4); Kp and quantiles clipped to [0, 9]"
+  },
+  "inputs": {
+    "window_minutes": 180,
+    "channels": [
+      "bz_gsm",
+      "speed",
+      "log_density",
+      "by_gsm",
+      "log_b_mag",
+      "log_newell",
+      "observed_bz_gsm",
+      "observed_speed",
+      "observed_density",
+      "observed_by_gsm",
+      "observed_b_mag",
+      "filled_bz_gsm",
+      "filled_speed",
+      "filled_density",
+      "available_newell"
+    ],
+    "value_channels": [
+      "bz_gsm",
+      "speed",
+      "log_density",
+      "by_gsm",
+      "log_b_mag",
+      "log_newell"
+    ],
+    "mask_channels": [
+      "observed_bz_gsm",
+      "observed_speed",
+      "observed_density",
+      "observed_by_gsm",
+      "observed_b_mag",
+      "filled_bz_gsm",
+      "filled_speed",
+      "filled_density",
+      "available_newell"
+    ],
+    "static_inputs": [
+      "kp_last_completed_block",
+      "season_sin",
+      "season_cos",
+      "ut_sin",
+      "ut_cos"
+    ],
+    "transforms": {
+      "bz_gsm": "none",
+      "speed": "none",
+      "log_density": "ln(1 + x)",
+      "by_gsm": "none",
+      "log_b_mag": "ln(1 + x)",
+      "log_newell": "ln(1 + x)"
+    },
+    "gap_policy": {
+      "max_terminal_fill_minutes": 4,
+      "max_internal_fill_minutes": 20,
+      "saits_channels": [
+        "bz_gsm",
+        "density"
+      ],
+      "saits_rejection": "negative density replaced by carry-forward value",
+      "longer_gaps": "missing",
+      "magnetic_by_and_magnitude": "observed only, never filled",
+      "eligibility_rule": ">= 144 jointly observed minutes and a joint observation in the final 5 minutes (original observations only)"
+    },
+    "policy_used": "hybrid",
+    "scaling": "training windows of each fit only; missing values = 0 after scaling, with masks"
+  },
+  "weights_file": {
+    "path": "model/gru_seed_ensemble.npz",
+    "sha256": "812b95fda32c726f3c69c4dee128f627f67f5db660b7511a01a83d2a1b0597cc"
+  },
+  "source_checkpoints": {
+    "43": {
+      "path": "results/notebook_05b/models/single_target_seed43_final.pt",
+      "sha256": "4e91dbb9771b429c5292a3a0ccba988707bf15ed753d736a5ea16a7d396b2010",
+      "epochs": 22
+    },
+    "143": {
+      "path": "results/notebook_05b/models/single_target_seed143_final.pt",
+      "sha256": "474d76a123f617fe53992c2553fc14401b166d2e71487b1751878c96d5a7f4c8",
+      "epochs": 23
+    },
+    "243": {
+      "path": "results/notebook_05b/models/single_target_seed243_final.pt",
+      "sha256": "a48358e2b791b852c35477851573bd1ebc3a9d3280902040dbb769390b5c3520",
+      "epochs": 24
+    }
+  },
+  "test_2021_2025_rmse_notebook_07": 0.7706587828853388
+}

@@ -1,0 +1,149 @@
+{
+  "name": "Multi-task GRU ensemble (auxiliary indices)",
+  "created_utc": "2026-12-07T10:46:01+00:00",
+  "source_notebook": "08_app_preparation",
+  "what_it_forecasts": "definitive Kp (OMNI2 word 39, exact thirds) of the block starting 59 min after availability",
+  "issue_schedule": "one forecast per official 3-hour Kp block, issue minute 60 min before block start (02, 05, ..., 23 UTC)",
+  "lead_to_target_block_minutes": 59,
+  "storm_level": "Kp >= 5- (OMNI2 code >= 47, NOAA G1)",
+  "members": [
+    43,
+    143,
+    243
+  ],
+  "combination": "mean of the three members for Kp, the 10/50/90% quantiles and the storm probability",
+  "architecture": {
+    "type": "GRU",
+    "hidden": 64,
+    "layers": 2,
+    "dropout": 0.1,
+    "head": "Linear(hidden + static, hidden), ReLU, Linear(hidden, 5)",
+    "outputs": [
+      "kp_z",
+      "q50_z",
+      "softplus distance to q10",
+      "softplus distance to q90",
+      "storm log-odds"
+    ],
+    "decode": "kp = kp_mean + kp_std * out0; q50 = kp_mean + kp_std * out1; q10 = q50 - kp_std * softplus(out2); q90 = q50 + kp_std * softplus(out3); p = sigmoid(out4); Kp and quantiles clipped to [0, 9]"
+  },
+  "inputs": {
+    "window_minutes": 180,
+    "channels": [
+      "bz_gsm",
+      "speed",
+      "log_density",
+      "by_gsm",
+      "log_b_mag",
+      "log_newell",
+      "observed_bz_gsm",
+      "observed_speed",
+      "observed_density",
+      "observed_by_gsm",
+      "observed_b_mag",
+      "filled_bz_gsm",
+      "filled_speed",
+      "filled_density",
+      "available_newell"
+    ],
+    "value_channels": [
+      "bz_gsm",
+      "speed",
+      "log_density",
+      "by_gsm",
+      "log_b_mag",
+      "log_newell"
+    ],
+    "mask_channels": [
+      "observed_bz_gsm",
+      "observed_speed",
+      "observed_density",
+      "observed_by_gsm",
+      "observed_b_mag",
+      "filled_bz_gsm",
+      "filled_speed",
+      "filled_density",
+      "available_newell"
+    ],
+    "static_inputs": [
+      "kp_last_completed_block",
+      "season_sin",
+      "season_cos",
+      "ut_sin",
+      "ut_cos"
+    ],
+    "transforms": {
+      "bz_gsm": "none",
+      "speed": "none",
+      "log_density": "ln(1 + x)",
+      "by_gsm": "none",
+      "log_b_mag": "ln(1 + x)",
+      "log_newell": "ln(1 + x)"
+    },
+    "gap_policy": {
+      "max_terminal_fill_minutes": 4,
+      "max_internal_fill_minutes": 20,
+      "saits_channels": [
+        "bz_gsm",
+        "density"
+      ],
+      "saits_rejection": "negative density replaced by carry-forward value",
+      "longer_gaps": "missing",
+      "magnetic_by_and_magnitude": "observed only, never filled",
+      "eligibility_rule": ">= 144 jointly observed minutes and a joint observation in the final 5 minutes (original observations only)"
+    },
+    "policy_used": "hybrid",
+    "scaling": "training windows of each fit only; missing values = 0 after scaling, with masks"
+  },
+  "weights_file": {
+    "path": "model/gru_multitask_ensemble.npz",
+    "sha256": "e02ed4f34502745d8031a7612e75e807943dc9236c7b4db69a5a966c2932e367"
+  },
+  "source_checkpoints": {
+    "43": {
+      "path": "results/notebook_05b/models/multi_task_seed43_final.pt",
+      "sha256": "4b1676fb2c52e85fac71f4fd3ffd1c88a1b27094b6887d30b80b812cc92d35a1",
+      "epochs": 18
+    },
+    "143": {
+      "path": "results/notebook_05b/models/multi_task_seed143_final.pt",
+      "sha256": "69e9a155908d283ee97a8ccadb8e5ed2fe1a5372d7a1b7b9eae2c3551985bf5d",
+      "epochs": 22
+    },
+    "243": {
+      "path": "results/notebook_05b/models/multi_task_seed243_final.pt",
+      "sha256": "1f3d4f840a2c6386fe69fbcf39b0ad54b19f5769acbc54e29ec64525483d88f3",
+      "epochs": 22
+    }
+  },
+  "auxiliary_targets": [
+    "hp30_max",
+    "hp60_max",
+    "sym_h_min",
+    "ae_max"
+  ],
+  "auxiliary_definitions": {
+    "hp30_max": {
+      "label": "Hp30 block maximum",
+      "unit": "Hp units",
+      "transform": "none"
+    },
+    "hp60_max": {
+      "label": "Hp60 block maximum",
+      "unit": "Hp units",
+      "transform": "none"
+    },
+    "sym_h_min": {
+      "label": "SYM-H block minimum",
+      "unit": "nT",
+      "transform": "asinh(x / 20 nT)"
+    },
+    "ae_max": {
+      "label": "AE block maximum",
+      "unit": "nT",
+      "transform": "ln(1 + x)"
+    }
+  },
+  "auxiliary_decode": "index value = inverse transform of (aux_mean + aux_std * output); Hp30, Hp60 and AE floored at 0",
+  "use_in_app": "auxiliary indices only; Kp comes from the single-target GRU seed ensemble"
+}

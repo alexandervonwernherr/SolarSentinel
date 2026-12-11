@@ -1,0 +1,1559 @@
+[
+ {
+  "q": "What does Solar Sentinel do, in one sentence?",
+  "a": "It forecasts how disturbed Earth's magnetic field will be in the next 3-hour block, about one hour ahead, from the solar wind measured by spacecraft at the L1 point. If the forecast reaches Kp 5− or more, it warns of a geomagnetic storm. It is a research prototype, not an official space weather forecast.",
+  "topic": "Basics",
+  "keywords": [
+   "what",
+   "purpose",
+   "overview",
+   "forecast",
+   "storm",
+   "was macht",
+   "zweck",
+   "vorhersage",
+   "sturm"
+  ]
+ },
+ {
+  "q": "What is Kp?",
+  "a": "Kp is an index from 0 to 9 that says how much Earth's magnetic field is disturbed. It is measured on the ground by magnetic observatories and published by GFZ Potsdam, one value for every 3-hour block of the day. It comes in thirds, written like 4+, 5− or 5o: 5− is a bit below 5, 5o is exactly 5, 5+ a bit above. Below 4 is quiet to unsettled, from 5− on it counts as a storm.",
+  "topic": "Basics",
+  "keywords": [
+   "kp",
+   "index",
+   "kp-index",
+   "scale",
+   "magnetic",
+   "disturbance",
+   "skala",
+   "erdmagnetfeld",
+   "störung"
+  ]
+ },
+ {
+  "q": "Why do I only get about one hour of warning?",
+  "a": "We forecast from the solar wind measured at L1, 1.5 million km from Earth towards the Sun, and the wind needs about 30 to 80 minutes from there to Earth, about an hour at typical speed. We cannot see a storm in the solar wind before it passes the spacecraft. A longer warning has to come from observations of the Sun, which is what NOAA's 3-day forecast mainly uses, with much larger errors.",
+  "topic": "The forecast",
+  "keywords": [
+   "warning time",
+   "lead time",
+   "one hour",
+   "how far ahead",
+   "vorwarnzeit",
+   "vorlaufzeit",
+   "eine stunde",
+   "wie lange vorher"
+  ]
+ },
+ {
+  "q": "How accurate is it? Where is the accuracy number?",
+  "a": "We do not show accuracy on purpose: about 24 of 25 blocks are quiet, so a forecast that always says 'no storm' would look accurate and miss every storm. Instead: the typical error was 0.77 Kp on 2021–2025, and the warning caught about 63% of storm blocks. Search 'RMSE' below for details.",
+  "topic": "Accuracy",
+  "keywords": [
+   "accuracy",
+   "rmse",
+   "error",
+   "how good",
+   "precision",
+   "genauigkeit",
+   "fehler",
+   "wie gut",
+   "treffsicherheit"
+  ]
+ },
+ {
+  "q": "What does a geomagnetic storm do to us?",
+  "a": "In a weak storm (G1) little happens: small fluctuations in power grids and aurora in the far north. Stronger storms can cause voltage problems in grids, disturb GPS and radio and drag on low satellites. In an extreme storm (G5) grids can collapse and transformers can be damaged, as in Québec in March 1989, when millions of people lost power for about nine hours.",
+  "topic": "Physics",
+  "keywords": [
+   "impact",
+   "effects",
+   "danger",
+   "power grid",
+   "gps",
+   "satellites",
+   "auswirkungen",
+   "gefahr",
+   "stromnetz",
+   "satelliten"
+  ]
+ },
+ {
+  "q": "Why does the aurora map show 0% for my city?",
+  "a": "The chance is the probability that the real Kp reaches the Kp your city needs. The further you are from the magnetic pole, the stronger the storm must be: Hamburg needs about Kp 6+, Munich about Kp 7+, while on quiet nights the aurora stays in the far north. If even the upper end of our forecast is well below what your city needs, the chance rounds to 0%. Places below 40° geomagnetic latitude always get 0%, because they lie beyond the aurora limit even at Kp 9.",
+  "topic": "Aurora",
+  "keywords": [
+   "aurora",
+   "0%",
+   "zero",
+   "chance",
+   "my city",
+   "northern lights",
+   "polarlicht",
+   "nordlicht",
+   "null prozent",
+   "meine stadt"
+  ]
+ },
+ {
+  "q": "Is it better than NOAA's official forecast?",
+  "a": "On common blocks of 2022–2025 it had about half the error of NOAA's 3-day forecast. But that is not a like-for-like race: we look one hour ahead from solar wind that is already on its way, while NOAA forecasters issue the 3-day forecast mainly from Sun images and models, 2.5 to 11.5 hours ahead in this comparison. For official warnings use NOAA SWPC or GFZ.",
+  "topic": "Accuracy",
+  "keywords": [
+   "noaa",
+   "swpc",
+   "official",
+   "comparison",
+   "better",
+   "benchmark",
+   "vergleich",
+   "offiziell",
+   "besser"
+  ]
+ },
+ {
+  "q": "What is the L1 point?",
+  "a": "L1 is a point 1.5 million km from Earth towards the Sun, where the pulls of Sun and Earth balance so a spacecraft can stay there. Satellites at L1 measure the solar wind before it reaches us. That gives us roughly an hour of warning.",
+  "topic": "Physics",
+  "keywords": [
+   "l1",
+   "lagrange",
+   "satellite",
+   "spacecraft",
+   "point",
+   "lagrange-punkt",
+   "satellit",
+   "messpunkt"
+  ]
+ },
+ {
+  "q": "What are Hp30 and Hp60 on the Now page?",
+  "a": "Kp-like indices from GFZ Potsdam for every 30 or 60 minutes, without the upper limit of 9. The Now page shows the forecast highest value in the block, so it is usually above Kp. They come from a second GRU and were not part of the pre-registered test.",
+  "topic": "The forecast",
+  "keywords": [
+   "hp30",
+   "hp60",
+   "hpo",
+   "half hour",
+   "halbstunde",
+   "multi-task",
+   "index",
+   "stündlich"
+  ]
+ },
+ {
+  "q": "What does \"Bz south\" mean?",
+  "a": "Bz is the north-south part of the magnetic field the solar wind carries, measured in nanotesla (nT). When it points south (negative Bz), it meets Earth's field, which points north on the sunward side, and the two fields join. This opens a door for solar wind energy to flow into Earth's field. A strong southward Bz that lasts for hours is the main ingredient of a storm.",
+  "topic": "Physics",
+  "keywords": [
+   "bz",
+   "south",
+   "southward",
+   "magnetic field",
+   "nanotesla",
+   "reconnection",
+   "süd",
+   "magnetfeld",
+   "rekonnexion"
+  ]
+ },
+ {
+  "q": "What does G1 to G5 mean?",
+  "a": "It is the NOAA space weather scale for geomagnetic storms. G1 is a minor storm (about Kp 5), G2 moderate (Kp 6), G3 strong (Kp 7), G4 severe (Kp 8) and G5 extreme (Kp 9). Below G1 we say quiet, unsettled or active. The Now page lists what each level means for grids, satellites and the aurora.",
+  "topic": "Basics",
+  "keywords": [
+   "g-scale",
+   "g1",
+   "g5",
+   "noaa scale",
+   "storm level",
+   "storm class",
+   "sturmstufe",
+   "skala",
+   "klasse"
+  ]
+ },
+ {
+  "q": "Why is \"Kp 5−\" the storm line?",
+  "a": "NOAA counts a geomagnetic storm from G1, which starts at Kp 5−. Kp comes in thirds, so 5− (about 4.67) is the lowest value that rounds to 5. We use the same line for the warning, the storm statistics and the colours of the site, so everything means the same thing.",
+  "topic": "The forecast",
+  "keywords": [
+   "storm line",
+   "threshold",
+   "kp 5",
+   "5-",
+   "g1",
+   "definition",
+   "schwelle",
+   "sturmgrenze",
+   "grenzwert"
+  ]
+ },
+ {
+  "q": "Why does the forecast only cover 3-hour blocks?",
+  "a": "Kp itself is defined per 3-hour block: 00–03, 03–06 and so on up to 21–24 UTC. Our target is the official Kp of the next block, so we forecast one value per block. Inside the block the field can still go up and down.",
+  "topic": "The forecast",
+  "keywords": [
+   "3 hours",
+   "block",
+   "three-hour",
+   "time window",
+   "resolution",
+   "drei stunden",
+   "zeitblock",
+   "auflösung"
+  ]
+ },
+ {
+  "q": "When exactly is a forecast made?",
+  "a": "One forecast is issued per 3-hour block, 60 minutes before the block starts: at 02, 05, 08 and so on until 23 UTC. The live page also recomputes every 5 minutes with the newest solar wind. All times on the site are in UTC; in German winter time add one hour, in summer two.",
+  "topic": "The forecast",
+  "keywords": [
+   "issue time",
+   "schedule",
+   "utc",
+   "when",
+   "update",
+   "zeitpunkt",
+   "uhrzeit",
+   "wann",
+   "aktualisierung"
+  ]
+ },
+ {
+  "q": "What does the 80% interval (\"likely range\") mean?",
+  "a": "Next to the single Kp value we give a range in which the real Kp should land in 8 of 10 cases. We checked this: on the test years 2021–2025 the real Kp fell inside the range 80.4% of the time, with an average width of about 1.8 Kp. In storms the range is too narrow, so there the real Kp falls outside more often.",
+  "topic": "The forecast",
+  "keywords": [
+   "interval",
+   "range",
+   "uncertainty",
+   "80%",
+   "confidence",
+   "likely range",
+   "unsicherheit",
+   "bereich",
+   "intervall",
+   "spanne"
+  ]
+ },
+ {
+  "q": "What does \"Chance of a storm\" mean?",
+  "a": "It is the model's probability that the next block reaches Kp 5− or more. It is the mean of the three networks of the ensemble. The reliability diagram on the Track record page checks whether, say, 30% also happens about 30% of the time.",
+  "topic": "The forecast",
+  "keywords": [
+   "probability",
+   "chance",
+   "storm probability",
+   "percent",
+   "wahrscheinlichkeit",
+   "sturmwahrscheinlichkeit",
+   "prozent"
+  ]
+ },
+ {
+  "q": "When does the app issue a storm warning?",
+  "a": "It warns when the upper end of the forecast (the 90% level) reaches Kp 5.15 or more. The warning threshold was fixed on out-of-fold forecasts of the training years 1995–2015, the interval type on the validation years 2016–2020, both before the test. So the app also warns when a storm is plausible, not only when it is the most likely outcome.",
+  "topic": "The forecast",
+  "keywords": [
+   "warning",
+   "alert",
+   "rule",
+   "threshold",
+   "q90",
+   "warnung",
+   "alarm",
+   "regel",
+   "schwelle"
+  ]
+ },
+ {
+  "q": "Why can the forecast say \"no storm\" but still issue a warning?",
+  "a": "The forecast Kp is the middle of the forecast, the warning looks at its upper end. If the middle is below Kp 5− but the 90% level reaches 5.15, a storm is not the most likely outcome but plausible enough to warn. On the Now page such a block is labelled \"Storm warning\"; in the What-if lab you can see both values side by side.",
+  "topic": "The forecast",
+  "keywords": [
+   "contradiction",
+   "warning",
+   "no storm",
+   "upper end",
+   "widerspruch",
+   "warnung",
+   "kein sturm"
+  ]
+ },
+ {
+  "q": "What does \"Active, but no storm expected\" mean?",
+  "a": "The forecast Kp is 3.5 or more, so the field is restless, but it stays below the storm line of Kp 5−. Aurora may show in the far north, but grids and satellites are not expected to notice anything.",
+  "topic": "The forecast",
+  "keywords": [
+   "active",
+   "unsettled",
+   "restless",
+   "verdict",
+   "aktiv",
+   "unruhig",
+   "bewertung"
+  ]
+ },
+ {
+  "q": "What is the \"Kp right now\" tile?",
+  "a": "It is the Kp of the last finished 3-hour block, from the GFZ Potsdam nowcast. The model reads it as one of its inputs. The nowcast is a quick estimate; the final Kp follows later and can differ a little.",
+  "topic": "The app",
+  "keywords": [
+   "kp now",
+   "nowcast",
+   "current kp",
+   "gfz",
+   "aktuell",
+   "jetzt",
+   "letzter block"
+  ]
+ },
+ {
+  "q": "What is the solar wind?",
+  "a": "The Sun constantly blows out a thin stream of charged gas, the solar wind, at typically 300 to 500 km/s. It carries part of the Sun's magnetic field with it. When it is fast, dense or its field points south, it shakes Earth's magnetic field.",
+  "topic": "Physics",
+  "keywords": [
+   "solar wind",
+   "plasma",
+   "sun",
+   "charged particles",
+   "sonnenwind",
+   "sonne",
+   "teilchen"
+  ]
+ },
+ {
+  "q": "What is a CME?",
+  "a": "A coronal mass ejection (CME) is a huge cloud of gas and magnetic field thrown off the Sun when a twisted field snaps. It usually needs 1 to 3 days to reach Earth. If its field points south when it arrives, it can cause a strong storm.",
+  "topic": "Physics",
+  "keywords": [
+   "cme",
+   "coronal mass ejection",
+   "eruption",
+   "cloud",
+   "koronaler massenauswurf",
+   "sonnensturm",
+   "wolke"
+  ]
+ },
+ {
+  "q": "What is the difference between a solar flare and a geomagnetic storm?",
+  "a": "A flare is a flash of light and radiation on the Sun that reaches Earth in about 8 minutes. A geomagnetic storm is the disturbance of Earth's magnetic field that can follow a day or more later, when a CME or fast solar wind arrives. A flare alone does not tell whether a storm will come.",
+  "topic": "Physics",
+  "keywords": [
+   "flare",
+   "solar flare",
+   "difference",
+   "storm",
+   "sonneneruption",
+   "unterschied",
+   "strahlung"
+  ]
+ },
+ {
+  "q": "Why can't the light of a flare be used as a warning?",
+  "a": "The light arrives in about 8 minutes, but it carries no information on the magnetic field direction of the cloud that may follow. Whether there is a storm depends mostly on that direction, which we only learn when the cloud passes L1.",
+  "topic": "Physics",
+  "keywords": [
+   "flare",
+   "light",
+   "warning",
+   "8 minutes",
+   "licht",
+   "warnung",
+   "acht minuten"
+  ]
+ },
+ {
+  "q": "What are speed and density, and how much do they matter?",
+  "a": "Speed is how fast the solar wind blows: 300 to 500 km/s is typical, above 600 km/s it hits Earth hard. Density is how crowded it is, in particles per cm³. Dense wind adds push, but both matter less than a southward Bz.",
+  "topic": "Physics",
+  "keywords": [
+   "speed",
+   "density",
+   "velocity",
+   "km/s",
+   "particles",
+   "geschwindigkeit",
+   "dichte",
+   "teilchendichte"
+  ]
+ },
+ {
+  "q": "How can a storm in space damage the power grid?",
+  "a": "A quickly changing magnetic field drives electric currents in the ground. These currents prefer long conductors such as power lines and pipelines, and they can enter the grid through transformers. The extra current can overheat transformers or trip parts of the grid.",
+  "topic": "Physics",
+  "keywords": [
+   "power grid",
+   "transformer",
+   "ground current",
+   "gic",
+   "blackout",
+   "stromnetz",
+   "transformator",
+   "erdstrom",
+   "stromausfall"
+  ]
+ },
+ {
+  "q": "What can grid operators do with one hour of warning?",
+  "a": "A warning does not stop a storm, but it lets operators prepare. They can, for example, reduce load, postpone maintenance or switch a sensitive transformer off before the ground currents arrive. Our forecast is a research prototype, so it should not be used for such decisions on its own.",
+  "topic": "Physics",
+  "keywords": [
+   "grid operator",
+   "preparation",
+   "action",
+   "transformer",
+   "netzbetreiber",
+   "vorbereitung",
+   "maßnahmen"
+  ]
+ },
+ {
+  "q": "Does a storm affect GPS, flights or radio?",
+  "a": "From G2 on, high-frequency (HF) radio can fade near the poles; from G3 on, GPS and HF radio can have intermittent problems, and in a G4 storm GPS can be degraded for hours. Our forecast gives the Kp level, not a specific aviation or radio warning.",
+  "topic": "Physics",
+  "keywords": [
+   "gps",
+   "gnss",
+   "radio",
+   "hf",
+   "aviation",
+   "flight",
+   "pilot",
+   "funk",
+   "flugverkehr",
+   "navigation"
+  ]
+ },
+ {
+  "q": "Is a geomagnetic storm dangerous to people on the ground?",
+  "a": "No. Earth's magnetic field and atmosphere shield us, so you cannot feel a storm. The risk is to technology: power grids, satellites, radio and navigation.",
+  "topic": "Physics",
+  "keywords": [
+   "health",
+   "danger",
+   "people",
+   "safe",
+   "body",
+   "gesundheit",
+   "gefährlich",
+   "menschen",
+   "sicher"
+  ]
+ },
+ {
+  "q": "What do storms do to satellites?",
+  "a": "Storms increase the drag on low satellites, so their orbits change faster than planned. Strong storms can also charge satellite surfaces and make tracking harder. Fast particles from flares are a further hazard for satellites and astronauts.",
+  "topic": "Physics",
+  "keywords": [
+   "satellite",
+   "drag",
+   "orbit",
+   "charging",
+   "satellit",
+   "bahn",
+   "aufladung",
+   "weltraum"
+  ]
+ },
+ {
+  "q": "How often do storms happen?",
+  "a": "Minor storms (G1) are common and come about once a week on average in 2021–2025. Strong storms are rare: the strongest in our test years was in May 2024. The Storm history page has a calendar of every day since 2021.",
+  "topic": "Physics",
+  "keywords": [
+   "frequency",
+   "how often",
+   "rare",
+   "per year",
+   "häufigkeit",
+   "wie oft",
+   "selten"
+  ]
+ },
+ {
+  "q": "What happened in May 2024?",
+  "a": "In May 2024 Earth saw the strongest geomagnetic storm in two decades. The aurora was seen across Germany and far further south than usual. The Storm replay page shows how our forecast followed it block by block.",
+  "topic": "Physics",
+  "keywords": [
+   "may 2024",
+   "gannon",
+   "2024",
+   "storm",
+   "aurora germany",
+   "mai 2024",
+   "polarlicht deutschland"
+  ]
+ },
+ {
+  "q": "What was the Carrington storm?",
+  "a": "In September 1859 the strongest storm on record hit Earth. The aurora was seen as far south as the Caribbean and telegraph machines sparked. There was no Kp index then, so its level G5 is an estimate from later studies.",
+  "topic": "Physics",
+  "keywords": [
+   "carrington",
+   "1859",
+   "history",
+   "telegraph",
+   "geschichte",
+   "historisch",
+   "telegraf"
+  ]
+ },
+ {
+  "q": "Can I see the aurora tonight?",
+  "a": "Open the Aurora map: it shows for the forecast block how far south the aurora may reach and the chance for each city. You also need a dark, clear sky; the map greys out daylight and the city table marks whether the sun is at least 12° below the horizon. Clouds and city lights are not in the forecast.",
+  "topic": "Aurora",
+  "keywords": [
+   "aurora",
+   "tonight",
+   "northern lights",
+   "see",
+   "polarlicht",
+   "nordlicht",
+   "heute nacht",
+   "sehen"
+  ]
+ },
+ {
+  "q": "What Kp do I need to see the aurora in Germany?",
+  "a": "It depends on how far north you are. In our model Hamburg needs about Kp 6+, Berlin about Kp 7− and Munich about Kp 7+, so in practice a strong storm (G2 to G3 or more). Even then the aurora sits low on the northern horizon. The Aurora map shows the Kp each city needs.",
+  "topic": "Aurora",
+  "keywords": [
+   "germany",
+   "kp needed",
+   "hamburg",
+   "berlin",
+   "munich",
+   "deutschland",
+   "welcher kp",
+   "polarlicht deutschland"
+  ]
+ },
+ {
+  "q": "What is geomagnetic latitude, and why not normal latitude?",
+  "a": "The aurora forms around Earth's magnetic poles, not the geographic ones. Geomagnetic latitude measures how far a place is from the magnetic pole. We use the World Magnetic Model 2025, with the geomagnetic north pole at 80.79° N, 72.76° W, which is why North America sees the aurora further south than Europe at the same latitude.",
+  "topic": "Aurora",
+  "keywords": [
+   "geomagnetic latitude",
+   "magnetic pole",
+   "wmm",
+   "latitude",
+   "magnetische breite",
+   "magnetpol",
+   "breitengrad"
+  ]
+ },
+ {
+  "q": "How is the aurora chance for a city calculated?",
+  "a": "First we look up which Kp the city needs from its geomagnetic latitude, after the NOAA scale: 60° at Kp 5, 55° at Kp 6, 50° at Kp 7, 45° at Kp 8, 40° at Kp 9 and about 67° when it is quiet. Then we compute from the 10%, 50% and 90% levels of our forecast how likely the real Kp reaches that value.",
+  "topic": "Aurora",
+  "keywords": [
+   "calculation",
+   "chance",
+   "method",
+   "kp needed",
+   "aurora",
+   "berechnung",
+   "methode",
+   "wahrscheinlichkeit"
+  ]
+ },
+ {
+  "q": "What do the lines on the aurora map mean?",
+  "a": "The thick line shows how far south the aurora may reach for the forecast Kp. The dashed lines show the same for the lower and upper end of the likely range. Green is the chance of seeing it, grey is daylight and twilight, and you can turn the globe by dragging it.",
+  "topic": "Aurora",
+  "keywords": [
+   "map",
+   "lines",
+   "legend",
+   "dashed",
+   "globe",
+   "karte",
+   "linien",
+   "legende",
+   "globus"
+  ]
+ },
+ {
+  "q": "The map says the aurora is possible, but I see nothing. Why?",
+  "a": "The limit on the map is approximate and describes an aurora low on the northern horizon, in a dark and clear sky, near local midnight. Clouds, city lights, the moon or a view blocked to the north can hide it. Also, the forecast covers one 3-hour block and the aurora can come and go within it.",
+  "topic": "Aurora",
+  "keywords": [
+   "see nothing",
+   "clouds",
+   "light pollution",
+   "disappointed",
+   "nichts gesehen",
+   "wolken",
+   "lichtverschmutzung"
+  ]
+ },
+ {
+  "q": "Does the aurora chance include clouds and darkness?",
+  "a": "No. The chance only says how likely the storm is strong enough for your place. Darkness is shown separately (the sun at least 12° below the horizon at the middle of the block), and clouds are not in the forecast at all, so check a weather forecast too.",
+  "topic": "Aurora",
+  "keywords": [
+   "clouds",
+   "darkness",
+   "weather",
+   "night",
+   "wolken",
+   "dunkelheit",
+   "wetter",
+   "nacht"
+  ]
+ },
+ {
+  "q": "How far ahead can I plan an aurora trip with this?",
+  "a": "Only about one hour, because we forecast from solar wind that has already passed L1. For planning a night or a trip, look at NOAA's 3-day forecast first and use Solar Sentinel to decide whether to go outside in the next hours.",
+  "topic": "Aurora",
+  "keywords": [
+   "planning",
+   "trip",
+   "photography",
+   "advance",
+   "planen",
+   "reise",
+   "fotografie",
+   "vorher"
+  ]
+ },
+ {
+  "q": "Why are Hamburg and Berlin named on the Aurora page?",
+  "a": "They are examples for a German audience: the page opens with the chance in Hamburg and Berlin. The map and the city table also include places from Tromsø to Madrid and from Anchorage to New York, and you can switch the globe between Europe and North America.",
+  "topic": "Aurora",
+  "keywords": [
+   "hamburg",
+   "berlin",
+   "cities",
+   "city list",
+   "städte",
+   "beispiel",
+   "liste"
+  ]
+ },
+ {
+  "q": "What is RMSE, in plain words?",
+  "a": "For every 3-hour block we take the gap between the forecast Kp and the Kp that was measured, square it, average over all blocks and take the root. The result is a typical error in Kp units; lower is better. Squaring makes big misses count more than small ones.",
+  "topic": "Accuracy",
+  "keywords": [
+   "rmse",
+   "root mean square error",
+   "error",
+   "metric",
+   "fehler",
+   "fehlermaß",
+   "mittlerer fehler"
+  ]
+ },
+ {
+  "q": "Why RMSE and not accuracy?",
+  "a": "Accuracy only counts right or wrong, but Kp is an ordered scale in thirds: missing by 0.3 is not the same as missing by 3. RMSE measures how far off we are and punishes big misses most: 0.77 Kp on 2021–2025, clearly below simply repeating the last Kp. For 'storm or not', about 24 of 25 blocks are quiet, so 'never a storm' would be about 96% accurate and useless. There we report hit rate, false alarms and a skill score (0 = guessing, 1 = perfect).",
+  "topic": "Accuracy",
+  "keywords": [
+   "accuracy",
+   "rmse",
+   "why",
+   "metric",
+   "imbalance",
+   "genauigkeit",
+   "warum",
+   "metrik",
+   "unausgewogen"
+  ]
+ },
+ {
+  "q": "What is the Heidke skill score (HSS)?",
+  "a": "HSS measures how much better the storm warnings are than chance. 1 is perfect, 0 is no better than guessing. Our warnings reach 0.54 on the test years 2021–2025 and 0.56 on the unseen year 2026.",
+  "topic": "Accuracy",
+  "keywords": [
+   "hss",
+   "heidke",
+   "skill score",
+   "warning skill",
+   "chance",
+   "güte",
+   "trefferquote",
+   "zufall"
+  ]
+ },
+ {
+  "q": "How many storms does it catch?",
+  "a": "Counted block by block, the warning was on in about 63% of the storm blocks of 2021–2025. Counted as storm events (runs of storm blocks), the Track record page shows the share detected and the number of false-alarm episodes. The start of a storm is the hardest part: only about a third of storm onsets were warned in time.",
+  "topic": "Accuracy",
+  "keywords": [
+   "hit rate",
+   "pod",
+   "detection",
+   "storms caught",
+   "trefferquote",
+   "erkannt",
+   "stürme"
+  ]
+ },
+ {
+  "q": "How often does it give false alarms?",
+  "a": "On the test years, about half of the warned blocks did not reach storm level (false alarm ratio 0.49). The warning threshold was fixed on out-of-fold forecasts of the training years 1995–2015, the interval type on the validation years 2016–2020, both before the test. The rule warns when a storm is plausible, not only when it is certain.",
+  "topic": "Accuracy",
+  "keywords": [
+   "false alarm",
+   "far",
+   "false positive",
+   "fehlalarm",
+   "falscher alarm"
+  ]
+ },
+ {
+  "q": "Why are the strongest storms underestimated?",
+  "a": "Storms are rare: only a small share of all blocks reach Kp 5−, and very strong ones are rarer still, so the model has few examples to learn from. A model trained on typical errors also tends to pull extreme values towards the middle. As a result, peaks of the strongest storms come out too low, and the error grows with storm strength.",
+  "topic": "Accuracy",
+  "keywords": [
+   "underestimate",
+   "extreme",
+   "strong storms",
+   "peak",
+   "bias",
+   "unterschätzt",
+   "starke stürme",
+   "spitze"
+  ]
+ },
+ {
+  "q": "Why is persistence the baseline?",
+  "a": "Persistence means \"Kp stays the same\": it simply repeats the last finished Kp. It is surprisingly hard to beat, because Kp changes slowly most of the time. Any forecast worth using must beat it, and ours does with a clearly smaller error.",
+  "topic": "Accuracy",
+  "keywords": [
+   "persistence",
+   "baseline",
+   "naive",
+   "kp stays the same",
+   "referenz",
+   "vergleich",
+   "persistenz"
+  ]
+ },
+ {
+  "q": "Why is the NOAA comparison not like-for-like?",
+  "a": "NOAA forecasters issue the 3-day forecast mainly from Sun images and models, 2.5 to 11.5 hours ahead in this comparison. Solar Sentinel looks about one hour ahead from solar wind already on its way. A shorter view ahead is easier, so lower error does not mean we are the better service; it shows what the last hour of data adds.",
+  "topic": "Accuracy",
+  "keywords": [
+   "noaa",
+   "fair",
+   "comparison",
+   "lead time",
+   "like-for-like",
+   "fairer vergleich",
+   "vorlaufzeit"
+  ]
+ },
+ {
+  "q": "Which years was it tested on?",
+  "a": "On 2021–2025: 14,606 forecasts, never used in training or tuning, scored once. The year 2026 is kept apart as an extra holdout. Its results look similar: RMSE 0.75, HSS 0.56 and 80.8% interval coverage.",
+  "topic": "Accuracy",
+  "keywords": [
+   "test",
+   "test years",
+   "2021",
+   "2025",
+   "holdout",
+   "2026",
+   "testjahre",
+   "testdaten"
+  ]
+ },
+ {
+  "q": "Could the good results be luck or cherry-picking?",
+  "a": "The hypotheses and metrics were written down and fingerprinted before any test score existed, and the test years were scored once. The warning threshold was fixed on out-of-fold forecasts of the training years 1995–2015, the interval type on the validation years 2016–2020, both before the test. The rankings carry 95% intervals from a bootstrap, so you can see which differences are real.",
+  "topic": "Accuracy",
+  "keywords": [
+   "skeptic",
+   "cherry-picking",
+   "luck",
+   "overfitting",
+   "pre-registered",
+   "zufall",
+   "schummeln",
+   "vorregistriert"
+  ]
+ },
+ {
+  "q": "What is a pre-registered test?",
+  "a": "Before looking at any test result, we wrote down what we expected (hypotheses H1 to H4) and how we would measure it. That prevents us from picking the metric that happens to look best afterwards. The Method page shows the four hypotheses and which held.",
+  "topic": "Method",
+  "keywords": [
+   "pre-registration",
+   "hypotheses",
+   "h1",
+   "protocol",
+   "vorregistrierung",
+   "hypothesen",
+   "protokoll"
+  ]
+ },
+ {
+  "q": "What were the hypotheses, and did they hold?",
+  "a": "H1: the GRU beats LightGBM in error, a clear win. H2: it beats LightGBM in warning skill, a tie. H3: it beats persistence in error, a clear win. H4 tested whether the foundation model TabPFN-2 reaches LightGBM; it does not.",
+  "topic": "Method",
+  "keywords": [
+   "hypotheses",
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "results",
+   "hypothesen",
+   "ergebnisse"
+  ]
+ },
+ {
+  "q": "Is the forecast equally good at every Kp level?",
+  "a": "No. The error is small in quiet hours and grows in storm blocks, where peaks are underestimated. The Track record page shows the error by observed Kp level, so you can see this limit directly.",
+  "topic": "Accuracy",
+  "keywords": [
+   "error by level",
+   "quiet",
+   "storm",
+   "limit",
+   "fehler nach stufe",
+   "grenzen",
+   "schwäche"
+  ]
+ },
+ {
+  "q": "What are the Murphy, Taylor and reliability diagrams?",
+  "a": "They are expert checks on the Track record page. The Murphy diagram tests whether the forecast is better for every user, whatever Kp threshold they care about. The Taylor diagram compares spread and correlation, and the reliability diagram checks whether a forecast of 30% storm chance comes true about 30% of the time.",
+  "topic": "Accuracy",
+  "keywords": [
+   "murphy",
+   "taylor",
+   "reliability",
+   "calibration",
+   "verification",
+   "diagramm",
+   "kalibrierung",
+   "verifikation"
+  ]
+ },
+ {
+  "q": "What is a GRU?",
+  "a": "A GRU (gated recurrent unit) is a neural network that reads a sequence step by step and remembers what matters. Ours reads the last 180 minutes of solar wind in order, so it can notice, for example, a magnetic field turning south. It had the lowest error of all 13 forecasts we compared.",
+  "topic": "Method",
+  "keywords": [
+   "gru",
+   "neural network",
+   "recurrent",
+   "deep learning",
+   "model",
+   "neuronales netz",
+   "rekurrent",
+   "modell"
+  ]
+ },
+ {
+  "q": "What is a seed ensemble?",
+  "a": "We trained the same GRU three times, each starting from different random numbers (seeds). The three networks learn slightly different things; their mean is steadier than any single one. When they disagree, that shows the model is unsure.",
+  "topic": "Method",
+  "keywords": [
+   "ensemble",
+   "seed",
+   "random",
+   "three networks",
+   "average",
+   "zufall",
+   "drei netze",
+   "mittelwert"
+  ]
+ },
+ {
+  "q": "Why a neural network and not a physics formula?",
+  "a": "We tried a physical formula too, as one of the baselines. The link between solar wind and Kp depends on timing, history and many small effects that a simple formula misses. The network learned these patterns from 21 years of data and made smaller errors.",
+  "topic": "Method",
+  "keywords": [
+   "physics",
+   "formula",
+   "why ml",
+   "physical model",
+   "physik",
+   "formel",
+   "warum ki"
+  ]
+ },
+ {
+  "q": "Which models were compared?",
+  "a": "Ten models and three simple baselines, 13 forecasts in all, on the same blocks. The models include tree models such as LightGBM, neural networks for sequences such as the GRU, and two foundation models. The baselines are persistence, climatology and a physical formula.",
+  "topic": "Method",
+  "keywords": [
+   "models",
+   "comparison",
+   "lightgbm",
+   "baselines",
+   "13",
+   "modelle",
+   "vergleich"
+  ]
+ },
+ {
+  "q": "What is LightGBM, and why is it shown as a second opinion?",
+  "a": "LightGBM is a tree model that works on 68 hand-made physical features of the solar wind. The GRU beats it in error, but not significantly in warning skill. So the app shows its forecast as a second line, which helps to see when the two kinds of models disagree.",
+  "topic": "Method",
+  "keywords": [
+   "lightgbm",
+   "second opinion",
+   "tree model",
+   "gradient boosting",
+   "zweitmeinung",
+   "baummodell"
+  ]
+ },
+ {
+  "q": "What are foundation models, and why did they not win?",
+  "a": "Foundation models are large pre-trained models meant to work on many tasks without much tuning. We tested two of them on the same blocks. TabPFN-2, for example, did not reach the error of LightGBM, a model trained for this task.",
+  "topic": "Method",
+  "keywords": [
+   "foundation model",
+   "tabpfn",
+   "pretrained",
+   "llm",
+   "basismodell",
+   "vortrainiert"
+  ]
+ },
+ {
+  "q": "What does the model read as input?",
+  "a": "The last 180 minutes of solar wind: the magnetic field (Bz, By and its strength), speed, density and a coupling value that combines them, plus marks for every missing or filled minute. It also reads the last finished Kp, the season and the time of day.",
+  "topic": "Method",
+  "keywords": [
+   "input",
+   "features",
+   "window",
+   "180 minutes",
+   "variables",
+   "eingabe",
+   "merkmale",
+   "variablen"
+  ]
+ },
+ {
+  "q": "Why does the model read exactly 180 minutes?",
+  "a": "Three hours of solar wind covers the build-up of a storm and matches the length of one Kp block. The window was fixed as part of the design before the test.",
+  "topic": "Method",
+  "keywords": [
+   "180 minutes",
+   "window",
+   "three hours",
+   "input length",
+   "fenster",
+   "drei stunden",
+   "länge"
+  ]
+ },
+ {
+  "q": "What is Newell coupling?",
+  "a": "It is one number that combines solar wind speed, field strength and field direction into how much energy the solar wind can pass into Earth's field. You can pick it in the Storm replay. The model reads it as one of its inputs.",
+  "topic": "Physics",
+  "keywords": [
+   "newell",
+   "coupling",
+   "energy",
+   "coupling function",
+   "kopplung",
+   "energie"
+  ]
+ },
+ {
+  "q": "How is the uncertainty made?",
+  "a": "The networks learn the 10%, 50% and 90% levels of Kp, not just one value. A conformal calibration on the training years showed that the raw 10–90% range already held 80% of the true Kp, so the correction is 0.0 Kp. The three networks of the ensemble are averaged for these levels too.",
+  "topic": "Method",
+  "keywords": [
+   "uncertainty",
+   "quantile",
+   "conformal",
+   "calibration",
+   "interval",
+   "unsicherheit",
+   "quantil",
+   "kalibrierung"
+  ]
+ },
+ {
+  "q": "How was the data split for training and testing?",
+  "a": "Training on 1995–2015, validation on 2016–2020, test on 2021–2025 used once, and 2026 as an unseen holdout. The warning threshold was fixed on out-of-fold forecasts of the training years 1995–2015, the interval type on the validation years 2016–2020, both before the test. The split is in time, so the model never sees the future it is tested on.",
+  "topic": "Method",
+  "keywords": [
+   "split",
+   "training",
+   "validation",
+   "test",
+   "time split",
+   "aufteilung",
+   "trainingsdaten",
+   "validierung"
+  ]
+ },
+ {
+  "q": "Can the model cheat by seeing the future?",
+  "a": "No. Gaps are filled only from minutes before the forecast is issued, the data were split in time, and each fit was scaled on its own training windows. The forecast uses only what would have been available one hour before the block.",
+  "topic": "Method",
+  "keywords": [
+   "leakage",
+   "future",
+   "cheating",
+   "lookahead",
+   "datenleck",
+   "zukunft",
+   "schummeln"
+  ]
+ },
+ {
+  "q": "What does the \"Why this forecast\" page compute?",
+  "a": "It splits the inputs into seven groups and measures, with Shapley values, how much each group pushed the forecast up or down. That needs all 128 combinations of the groups, where a switched-off group is set to its training average. A second chart hides each stretch of the 180 minutes in turn to show which minutes mattered.",
+  "topic": "Method",
+  "keywords": [
+   "explanation",
+   "shapley",
+   "shap",
+   "xai",
+   "attribution",
+   "erklärung",
+   "interpretierbarkeit"
+  ]
+ },
+ {
+  "q": "Does the explanation show what causes the storm?",
+  "a": "No. It shows what the model used for this forecast, not what the Sun physically does. A group that moves the forecast is a clue, not proof of cause.",
+  "topic": "Method",
+  "keywords": [
+   "causation",
+   "cause",
+   "explanation",
+   "limits",
+   "ursache",
+   "kausalität",
+   "erklärung"
+  ]
+ },
+ {
+  "q": "Does the model learn while it runs?",
+  "a": "No. The live app uses fixed, trained weights, which are listed with checksums in the repository. It recomputes the forecast every 5 minutes from new data but does not retrain.",
+  "topic": "Method",
+  "keywords": [
+   "online learning",
+   "retrain",
+   "update model",
+   "weights",
+   "lernen",
+   "nachtrainieren",
+   "gewichte"
+  ]
+ },
+ {
+  "q": "Can I see the code and the model?",
+  "a": "Yes, the app and its trained models are in the project repository. Every model and result file is listed with its SHA-256 checksum in a manifest, so you can check that nothing was changed. The Method page explains the pipeline in six steps.",
+  "topic": "Method",
+  "keywords": [
+   "code",
+   "github",
+   "open source",
+   "repository",
+   "reproducible",
+   "quellcode",
+   "reproduzierbar"
+  ]
+ },
+ {
+  "q": "Where does the data come from?",
+  "a": "Solar wind from NASA OMNI, one value per minute from 1995 to 2026. Kp from GFZ Potsdam. For the live forecast, the real-time solar wind from NOAA SWPC, and for comparison NOAA's official 3-day forecast.",
+  "topic": "Data",
+  "keywords": [
+   "data source",
+   "nasa",
+   "omni",
+   "gfz",
+   "noaa",
+   "datenquelle",
+   "daten",
+   "herkunft"
+  ]
+ },
+ {
+  "q": "How much data was used?",
+  "a": "31 years of minute-by-minute solar wind (1995–2026) and the matching Kp, one value per 3 hours. The models learned from 1995–2015; the test years 2021–2025 alone hold 14,606 forecasts.",
+  "topic": "Data",
+  "keywords": [
+   "amount",
+   "how much data",
+   "years",
+   "size",
+   "datenmenge",
+   "wie viele daten",
+   "jahre"
+  ]
+ },
+ {
+  "q": "What are SYM-H and AE?",
+  "a": "They are two further measures of how disturbed Earth's field is, from the World Data Center in Kyoto. One model variant used them as extra training targets, not as inputs. The live app runs this variant only for the Hp30 and Hp60 tiles; the Kp forecast comes from the single-target GRU.",
+  "topic": "Data",
+  "keywords": [
+   "sym-h",
+   "ae",
+   "kyoto",
+   "index",
+   "targets",
+   "zusätzliche ziele"
+  ]
+ },
+ {
+  "q": "Why are storms hard to forecast from the data?",
+  "a": "Most 3-hour blocks are quiet, and only a small share reach the storm line of Kp 5−. So the model sees few storm examples, and even fewer strong ones. The Data page shows the Kp distribution of the test years on a log scale.",
+  "topic": "Data",
+  "keywords": [
+   "imbalance",
+   "rare events",
+   "few storms",
+   "distribution",
+   "ungleichgewicht",
+   "seltene ereignisse",
+   "verteilung"
+  ]
+ },
+ {
+  "q": "How are gaps in the solar wind data handled?",
+  "a": "Short gaps are filled from minutes before the forecast is issued, and every filled minute is marked so the model knows. Longer gaps stay missing. A forecast needs at least 144 of the last 180 minutes, including fresh data in the last 5 minutes; otherwise none is issued.",
+  "topic": "Data",
+  "keywords": [
+   "gaps",
+   "missing data",
+   "imputation",
+   "filling",
+   "lücken",
+   "fehlende daten",
+   "auffüllen"
+  ]
+ },
+ {
+  "q": "Is the live data as good as the training data?",
+  "a": "Not quite. The live data are real-time quality from NOAA and are shifted to Earth with a simple flat-front model, while the training data are the cleaned NASA OMNI archive. This is one of the stated limits of the live forecast.",
+  "topic": "Data",
+  "keywords": [
+   "real-time",
+   "data quality",
+   "live",
+   "archive",
+   "echtzeit",
+   "datenqualität",
+   "archiv"
+  ]
+ },
+ {
+  "q": "What is the difference between the Kp nowcast and the final Kp?",
+  "a": "The nowcast is GFZ's quick estimate, available shortly after a block ends; the final Kp is published later. We trained and scored on final values and use the nowcast as live input. Both can differ slightly.",
+  "topic": "Data",
+  "keywords": [
+   "nowcast",
+   "final kp",
+   "definitive",
+   "gfz",
+   "vorläufig",
+   "endgültig"
+  ]
+ },
+ {
+  "q": "What happens when live data is missing?",
+  "a": "The Now, Aurora map and Why pages then say plainly that there is no forecast at this moment and why. If only the newest block lacks enough complete minutes, the app shows the latest block it could forecast and says so. The other pages, such as Storm replay and Track record, work without live data.",
+  "topic": "The app",
+  "keywords": [
+   "missing data",
+   "outage",
+   "no data",
+   "error",
+   "offline",
+   "keine daten",
+   "ausfall",
+   "fehler"
+  ]
+ },
+ {
+  "q": "How often does the page update?",
+  "a": "Every 5 minutes the live pages fetch new solar wind and recompute the forecast. The answer card shows when it was last updated, and the Now page shows how long ago the solar wind was measured.",
+  "topic": "The app",
+  "keywords": [
+   "refresh",
+   "update",
+   "5 minutes",
+   "live",
+   "aktualisierung",
+   "alle fünf minuten"
+  ]
+ },
+ {
+  "q": "Why is the Now page shown first?",
+  "a": "It answers the first question most visitors have: is a storm coming in the next three hours? It shows the verdict, the Kp, the likely range, the storm chance, the warning time and the last two days of Kp next to our forecasts. Everything else on the site explains or checks this answer.",
+  "topic": "The app",
+  "keywords": [
+   "now page",
+   "home",
+   "start page",
+   "overview",
+   "startseite",
+   "jetzt",
+   "übersicht"
+  ]
+ },
+ {
+  "q": "Why is there an Aurora map page?",
+  "a": "For most people the aurora is the most visible sign of a storm. The page turns the forecast Kp into how far south the aurora may reach and a chance for each city, with daylight shown in grey.",
+  "topic": "The app",
+  "keywords": [
+   "aurora page",
+   "map",
+   "why",
+   "polarlicht seite",
+   "karte",
+   "warum"
+  ]
+ },
+ {
+  "q": "Why is there a \"Why this forecast\" page?",
+  "a": "A number alone is hard to trust. This page shows which inputs pushed the current forecast up or down, which minutes of the solar wind mattered, and the solar wind the model read, with a plain reading of each panel.",
+  "topic": "The app",
+  "keywords": [
+   "why page",
+   "explanation",
+   "trust",
+   "transparency",
+   "erklärung",
+   "transparenz",
+   "warum seite"
+  ]
+ },
+ {
+  "q": "Why is there a \"Sun to Earth\" page?",
+  "a": "It tells the story behind the forecast in four short clips: a magnetic knot snaps on the Sun, Bz south opens the door, ground currents find long wires, and storms that came faster than expected. It ends with the last hour of the journey, which is what Solar Sentinel forecasts.",
+  "topic": "The app",
+  "keywords": [
+   "story",
+   "sun to earth",
+   "clips",
+   "video",
+   "geschichte",
+   "sonne zur erde",
+   "videos"
+  ]
+ },
+ {
+  "q": "Why is there a Storm history page?",
+  "a": "It shows how often storms happen and what they did, from the Carrington storm of 1859 to May 2024. Below the timeline are a calendar of every day since 2021 and the twelve strongest storms of 2021–2025 with our forecast.",
+  "topic": "The app",
+  "keywords": [
+   "history",
+   "storm history",
+   "timeline",
+   "past storms",
+   "geschichte",
+   "zeitleiste",
+   "vergangene stürme"
+  ]
+ },
+ {
+  "q": "Why is there a Track record page?",
+  "a": "It answers \"can I trust it?\" with numbers from five years the model never saw: error against \"Kp stays the same\", storms detected and warning skill against NOAA. It also shows the honest limits and offers the scores for download.",
+  "topic": "The app",
+  "keywords": [
+   "track record",
+   "evaluation",
+   "trust",
+   "scores",
+   "bilanz",
+   "bewertung",
+   "vertrauen"
+  ]
+ },
+ {
+  "q": "Why is there a Storm replay page?",
+  "a": "Averages hide how a forecast behaves in one real storm. The replay plays the forecast block by block, as it was issued about one hour ahead, next to the Kp that happened, for featured storms, every storm of 2021–2026 and historic storms of 1995–2017. (1995–2020 were used for training and tuning, so the historic replays are not a fair test.)",
+  "topic": "The app",
+  "keywords": [
+   "replay",
+   "animation",
+   "may 2024",
+   "past storm",
+   "wiederholung",
+   "nachspielen"
+  ]
+ },
+ {
+  "q": "Why is there a What-if lab?",
+  "a": "It lets you design your own solar wind with three sliders (Bz, speed, density) and see at once what the same model forecasts. The storm map shows where the storm line lies for every combination of Bz and speed, so you can see that a storm needs southward Bz and fast wind together.",
+  "topic": "The app",
+  "keywords": [
+   "what-if",
+   "lab",
+   "simulation",
+   "sliders",
+   "scenario",
+   "was-wäre-wenn",
+   "szenario",
+   "regler"
+  ]
+ },
+ {
+  "q": "Why is there a Method page?",
+  "a": "It explains how the forecast was built in six steps: data, cleaning, targets and baselines, model comparison, the pre-registered test and the live app. It also says why we chose a seed ensemble of GRUs and how the uncertainty is made.",
+  "topic": "The app",
+  "keywords": [
+   "method page",
+   "pipeline",
+   "how built",
+   "methode",
+   "aufbau",
+   "vorgehen"
+  ]
+ },
+ {
+  "q": "Why is there a Data page?",
+  "a": "It lists every source, what it measures and how often, how the years were split, and how strong the field disturbance was in the test years. It also explains how the live data are prepared.",
+  "topic": "The app",
+  "keywords": [
+   "data page",
+   "sources",
+   "coverage",
+   "datenseite",
+   "quellen",
+   "abdeckung"
+  ]
+ },
+ {
+  "q": "Can the What-if lab produce unrealistic results?",
+  "a": "Yes, if you choose combinations far outside what the model saw in its training years. The lab then shows a note that the forecast extrapolates and is less reliable. It models real solar wind, not every possible one.",
+  "topic": "The app",
+  "keywords": [
+   "extrapolation",
+   "unrealistic",
+   "limits",
+   "what-if",
+   "unrealistisch",
+   "grenzen"
+  ]
+ },
+ {
+  "q": "What does the storm replay's \"warned in X of Y storm blocks\" mean?",
+  "a": "Y is the number of 3-hour blocks in that storm that reached Kp 5− or more. X is how many of them had a warning issued about an hour before they began. The observed bar appears once its block is over, just as it would have in real time.",
+  "topic": "The app",
+  "keywords": [
+   "replay",
+   "warned",
+   "storm blocks",
+   "hit",
+   "gewarnt",
+   "sturmblöcke"
+  ]
+ },
+ {
+  "q": "Does the app work on my phone?",
+  "a": "Yes. Phones get one compact page automatically. Add ?view=desktop to the address to open the full site, or ?view=mobile to see the phone page on a computer.",
+  "topic": "The app",
+  "keywords": [
+   "mobile",
+   "phone",
+   "smartphone",
+   "view",
+   "handy",
+   "mobil",
+   "telefon"
+  ]
+ },
+ {
+  "q": "Why are all times in UTC?",
+  "a": "Kp blocks and all space weather data are defined in UTC (universal time), so this avoids confusion across time zones and daylight saving. Germany is UTC+1 in winter and UTC+2 in summer.",
+  "topic": "The app",
+  "keywords": [
+   "utc",
+   "time zone",
+   "local time",
+   "zeitzone",
+   "ortszeit",
+   "uhrzeit"
+  ]
+ },
+ {
+  "q": "Can I download the numbers?",
+  "a": "Yes. The Track record page offers the scores, the warning scores and every storm event as CSV files. The Storm replay offers the forecasts and solar wind of the shown window, and the Method page the pre-registered hypotheses.",
+  "topic": "The app",
+  "keywords": [
+   "download",
+   "csv",
+   "export",
+   "data",
+   "herunterladen",
+   "daten exportieren"
+  ]
+ },
+ {
+  "q": "Is this an official forecast? Can I rely on it?",
+  "a": "No, it is a research prototype. For official forecasts and warnings use NOAA SWPC (swpc.noaa.gov) or GFZ Potsdam (kp.gfz.de). We show our test results and limits openly so you can judge it yourself.",
+  "topic": "The app",
+  "keywords": [
+   "official",
+   "disclaimer",
+   "rely",
+   "prototype",
+   "offiziell",
+   "verlässlich",
+   "prototyp",
+   "haftung"
+  ]
+ },
+ {
+  "q": "Who built Solar Sentinel?",
+  "a": "It was built by a team of three in a data science bootcamp: one built the models and the evaluation, one the real-time data pipeline, and Karl Batke this app. The data come from NASA, GFZ Potsdam, the World Data Center in Kyoto and NOAA.",
+  "topic": "The app",
+  "keywords": [
+   "team",
+   "who",
+   "authors",
+   "credits",
+   "bootcamp",
+   "wer",
+   "autoren"
+  ]
+ },
+ {
+  "q": "Does the app send me alerts?",
+  "a": "No. It shows the current forecast when you open it and refreshes every 5 minutes, but it does not send notifications. For official alerts, use NOAA SWPC.",
+  "topic": "The app",
+  "keywords": [
+   "alerts",
+   "notifications",
+   "push",
+   "email",
+   "benachrichtigung",
+   "warnmeldung"
+  ]
+ },
+ {
+  "q": "What does the chart on the Now page show?",
+  "a": "The bars are the Kp that happened in each 3-hour block over the last two days; the blue line is what Solar Sentinel forecast one hour ahead. The highlighted block is the current forecast with its likely range.",
+  "topic": "The app",
+  "keywords": [
+   "chart",
+   "timeline",
+   "kp chart",
+   "last 24 hours",
+   "diagramm",
+   "verlauf",
+   "zeitreihe"
+  ]
+ },
+ {
+  "q": "Why doesn't the forecast look further than the next block?",
+  "a": "Even for the next block, most of the solar wind that drives it has not reached L1 yet; the model extrapolates from the last 3 hours and the last Kp. One block further, it would be guessing. Forecasts further ahead need observations of the Sun.",
+  "topic": "The forecast",
+  "keywords": [
+   "longer forecast",
+   "next day",
+   "horizon",
+   "further ahead",
+   "längere vorhersage",
+   "morgen",
+   "horizont"
+  ]
+ },
+ {
+  "q": "Can a storm start without warning?",
+  "a": "Yes. A storm that begins with a sudden turn of the magnetic field to the south can only be seen once that solar wind reaches L1, about an hour before Earth. Storm onsets are the hardest part: only about a third of them were warned in time on the test years.",
+  "topic": "The forecast",
+  "keywords": [
+   "sudden",
+   "surprise",
+   "onset",
+   "no warning",
+   "plötzlich",
+   "überraschung",
+   "beginn"
+  ]
+ },
+ {
+  "q": "How is the warning time on the Now page calculated?",
+  "a": "It is the travel time of the solar wind from the spacecraft at L1 to Earth, computed from the measured speed. Faster wind means less warning time: about 30 to 80 minutes, about an hour at typical speed.",
+  "topic": "The forecast",
+  "keywords": [
+   "warning time",
+   "travel time",
+   "delay",
+   "speed",
+   "laufzeit",
+   "vorwarnzeit",
+   "verzögerung"
+  ]
+ },
+ {
+  "q": "Why does the forecast change during the hour?",
+  "a": "The live page recomputes every 5 minutes with the newest solar wind. If the magnetic field turns or the speed jumps, the forecast for the same block can move. The official schedule issues one forecast per block, one hour before it starts.",
+  "topic": "The forecast",
+  "keywords": [
+   "change",
+   "jump",
+   "unstable",
+   "update",
+   "ändert sich",
+   "schwankt",
+   "aktualisierung"
+  ]
+ },
+ {
+  "q": "Can Kp be forecast for one place, like my town?",
+  "a": "Kp is a planetary index: one number for the whole Earth, averaged from observatories around the world. So the forecast is the same for everyone. What differs by place is what a given Kp means, for example whether the aurora can be seen there.",
+  "topic": "Basics",
+  "keywords": [
+   "local",
+   "my town",
+   "planetary",
+   "global",
+   "lokal",
+   "mein ort"
+  ]
+ },
+ {
+  "q": "Who measures Kp, and since when?",
+  "a": "Kp is published by GFZ Potsdam from magnetic observatories on the ground. It exists since 1932, so for older storms like 1859 and 1921 the strength is an estimate from later studies.",
+  "topic": "Basics",
+  "keywords": [
+   "gfz",
+   "observatories",
+   "history of kp",
+   "1932",
+   "observatorien",
+   "geschichte"
+  ]
+ },
+ {
+  "q": "What does \"nT\" mean?",
+  "a": "nT stands for nanotesla, a unit of magnetic field strength. The What-if lab lets you set Bz from −60 to +30 nT; negative values point south and drive storms.",
+  "topic": "Basics",
+  "keywords": [
+   "nt",
+   "nanotesla",
+   "unit",
+   "tesla",
+   "einheit",
+   "magnetfeldstärke"
+  ]
+ },
+ {
+  "q": "Is Solar Sentinel useful for teaching?",
+  "a": "Yes. The Sun to Earth page explains the physics in four short clips, and the What-if lab lets students find the storm line themselves by moving sliders. The Storm replay turns a real event like May 2024 into a block-by-block sequence.",
+  "topic": "The app",
+  "keywords": [
+   "teaching",
+   "school",
+   "students",
+   "education",
+   "unterricht",
+   "schule",
+   "lehrer",
+   "bildung"
+  ]
+ }
+]

@@ -1,0 +1,111 @@
+{
+  "name": "LightGBM (Notebook 04)",
+  "created_utc": "2026-12-07T12:03:48+00:00",
+  "source_notebook": "08_app_preparation",
+  "features": [
+    "bz_gsm_mean_30min",
+    "bz_gsm_min_30min",
+    "bz_gsm_std_30min",
+    "bz_gsm_minutes_south_30min",
+    "bz_gsm_longest_south_run_30min",
+    "speed_mean_30min",
+    "speed_max_30min",
+    "speed_std_30min",
+    "density_mean_30min",
+    "density_max_30min",
+    "density_std_30min",
+    "pressure_mean_30min",
+    "pressure_max_30min",
+    "b_mag_mean_30min",
+    "b_mag_max_30min",
+    "newell_mean_30min",
+    "newell_max_30min",
+    "newell_sum_30min",
+    "coverage_share_30min",
+    "bz_gsm_mean_3h",
+    "bz_gsm_min_3h",
+    "bz_gsm_std_3h",
+    "bz_gsm_minutes_south_3h",
+    "bz_gsm_longest_south_run_3h",
+    "speed_mean_3h",
+    "speed_max_3h",
+    "speed_std_3h",
+    "density_mean_3h",
+    "density_max_3h",
+    "density_std_3h",
+    "pressure_mean_3h",
+    "pressure_max_3h",
+    "b_mag_mean_3h",
+    "b_mag_max_3h",
+    "newell_mean_3h",
+    "newell_max_3h",
+    "newell_sum_3h",
+    "coverage_share_3h",
+    "kp_last_completed_block",
+    "by_gsm_mean_30min",
+    "by_gsm_std_30min",
+    "bt_mean_30min",
+    "kan_lee_mean_30min",
+    "kan_lee_max_30min",
+    "akasofu_mean_30min",
+    "akasofu_max_30min",
+    "vbs_mean_30min",
+    "vbs_max_30min",
+    "plasma_coverage_share_30min",
+    "by_gsm_mean_3h",
+    "by_gsm_std_3h",
+    "bt_mean_3h",
+    "kan_lee_mean_3h",
+    "kan_lee_max_3h",
+    "akasofu_mean_3h",
+    "akasofu_max_3h",
+    "vbs_mean_3h",
+    "vbs_max_3h",
+    "plasma_coverage_share_3h",
+    "season_sin",
+    "season_cos",
+    "ut_sin",
+    "ut_cos",
+    "joint_observed_minutes",
+    "joint_age_minutes",
+    "age_minutes_bz_gsm",
+    "age_minutes_speed",
+    "age_minutes_density"
+  ],
+  "post_processing": "Kp clipped to [0, 9]; quantiles sorted per forecast, then clipped to [0, 9]",
+  "interval": {
+    "kept": "Conformalized 80%, global",
+    "global_margin_kp": 0.05998217080972461
+  },
+  "warning": {
+    "source": "Upper 90% quantile of Kp",
+    "threshold": 4.95
+  },
+  "boosters": {
+    "kp_regression": {
+      "path": "results/notebook_04/models/kp_regression.txt",
+      "sha256": "589d5184ad11d76b90249918988e6377fc665b6687e339e848be0337fd2e76d3",
+      "checksum": "differs from Notebook 04; accepted after exact reproduction of all forecasts"
+    },
+    "kp_quantile_10": {
+      "path": "results/notebook_04/models/kp_quantile_10.txt",
+      "sha256": "a4b1cf84aa2e837918ca4a9457709a946376ad492e53beb41441105f3ee290cf",
+      "checksum": "differs from Notebook 04; accepted after exact reproduction of all forecasts"
+    },
+    "kp_quantile_50": {
+      "path": "results/notebook_04/models/kp_quantile_50.txt",
+      "sha256": "40f2067b3ccf7592a7a594e740438c397f4196c653342de26bcc36acc6afab7f",
+      "checksum": "differs from Notebook 04; accepted after exact reproduction of all forecasts"
+    },
+    "kp_quantile_90": {
+      "path": "results/notebook_04/models/kp_quantile_90.txt",
+      "sha256": "dbd4eed072d284139ec708cbb49dacfa6457ccb8f544121bd84cd6ad9062f279",
+      "checksum": "differs from Notebook 04; accepted after exact reproduction of all forecasts"
+    },
+    "storm_classifier": {
+      "path": "results/notebook_04/models/storm_classifier.txt",
+      "sha256": "7a744fdfcf47ac48cf6505456d0bb2953e66a8e1382125bb86f64c5bb7db3ce0",
+      "checksum": "differs from Notebook 04; accepted after exact reproduction of all forecasts"
+    }
+  }
+}

@@ -1,0 +1,2 @@
+# keep every file byte for byte: manifest.json checks SHA-256 checksums
+* -text

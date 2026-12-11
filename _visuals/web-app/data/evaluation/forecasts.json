@@ -1,0 +1,27 @@
+{
+  "forecasts": {
+    "Persistence": "persistence",
+    "Climatology (month x UT)": "climatology",
+    "Newell regression": "newell_fallback",
+    "LightGBM": "lgbm",
+    "TCN": "tcn",
+    "PatchTST": "patchtst",
+    "GRU, seed ensemble": "gru_ensemble",
+    "TabPFN-2, tabular features": "tabpfn2",
+    "Chronos-2, Kp only, zero-shot": "chronos_zero_shot_kp_only",
+    "Chronos-2, with covariates, zero-shot": "chronos_zero_shot_covariates",
+    "Chronos-2, with covariates, fine-tuned": "chronos_finetuned_covariates"
+  },
+  "fields": [
+    "kp",
+    "q10",
+    "q50",
+    "q90",
+    "storm_probability",
+    "interval_lo",
+    "interval_hi",
+    "warning"
+  ],
+  "storm_level": "Kp >= 5- (NOAA G1)",
+  "interval": "central 80%"
+}

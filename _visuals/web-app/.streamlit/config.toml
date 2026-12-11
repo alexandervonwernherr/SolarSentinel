@@ -1,0 +1,23 @@
+[theme]
+base = "dark"
+primaryColor = "#ffb547"
+backgroundColor = "#3a4560"
+secondaryBackgroundColor = "#2b3349"
+textColor = "#fbfaf8"
+font = "Fira Sans:https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&display=swap"
+borderColor = "#5a5f70"
+linkColor = "#ffb547"
+baseRadius = "12px"
+showWidgetBorder = true
+
+[theme.sidebar]
+backgroundColor = "#2c3550"
+secondaryBackgroundColor = "#3a4560"
+textColor = "#e9e6e2"
+borderColor = "#4a5470"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"

@@ -1,0 +1,5 @@
+hypothesis,forecast,reference,metric,better is,forecast value,reference value,difference,ci95_low,ci95_high,share of resamples with forecast better,ci_excludes_zero,result
+H1,"GRU, mean of 3 seeds",LightGBM,"RMSE of Kp, all forecasts",lower,0.7768973542493468,0.7870020015272177,-0.01010464727787086,-0.014305432131035672,-0.005693468794732595,1.0,True,forecast significantly better
+H2,"GRU, mean of 3 seeds",LightGBM,"HSS, primary warning",higher,0.5374712809136137,0.5260354190933423,0.011435861820271453,-0.005533771290781944,0.031030467023997487,0.9125,False,no significant difference
+H3,"GRU, mean of 3 seeds",Persistence,"RMSE of Kp, all forecasts",lower,0.7768973542493468,1.1325599517753382,-0.3556625975259914,-0.372657742380052,-0.3412630855206878,1.0,True,forecast significantly better
+H4,"TabPFN-2, tabular features",LightGBM,"RMSE of Kp, all forecasts",lower,0.8008511648602391,0.7870020015272177,0.013849163333021441,0.010002802108327468,0.01805912548168718,0.0,True,forecast significantly worse

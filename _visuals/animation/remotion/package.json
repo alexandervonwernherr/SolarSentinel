@@ -1,0 +1,17 @@
+{
+  "name": "storm-animation",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Part1 ../storm_part1.mp4 && remotion render Part2 ../storm_part2.mp4",
+    "render:clips": "remotion render Knot ../clip1_knot_snaps.mp4 && remotion render Knot ../clip1_knot_snaps.gif --codec=gif --scale=0.5 && remotion still Knot ../keyframes/clip1_knot_snaps.png --frame=60 && remotion render BzDoor ../clip2_bz_door.mp4 && remotion render BzDoor ../clip2_bz_door.gif --codec=gif --scale=0.5 && remotion still BzDoor ../keyframes/clip2_bz_door.png --frame=76 && remotion render GroundCurrent ../clip3_ground_current.mp4 && remotion render GroundCurrent ../clip3_ground_current.gif --codec=gif --scale=0.5 && remotion still GroundCurrent ../keyframes/clip3_ground_current.png --frame=112 && remotion render History ../clip4_history.mp4 && remotion render History ../clip4_history.gif --codec=gif --scale=0.5 && remotion still History ../keyframes/clip4_history.png --frame=170"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "@types/react": "^19.3.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549",
+    "typescript": "^7.0.2"
+  }
+}

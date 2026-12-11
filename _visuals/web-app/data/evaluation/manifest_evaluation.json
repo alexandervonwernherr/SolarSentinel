@@ -1,0 +1,58 @@
+{
+  "created_utc": "2026-12-07T13:34:32+00:00",
+  "content": "forecasts of the 11 models of the final comparison, test 2021-2025 and holdout 2026",
+  "sources": {
+    "forecast_table": {
+      "path": "results/notebook_03/forecast_table.parquet",
+      "sha256": "375c4ff4c5978d30706b1067eb0346503b483deb08a9877b46ba3decb95107ea"
+    },
+    "baseline": {
+      "path": "results/notebook_03/baseline_forecasts.parquet",
+      "sha256": "715b7414a645680bd79ea38eb923fa639587ea593fb192287c483433e641d443"
+    },
+    "lgbm": {
+      "path": "results/notebook_04/lgbm_forecasts.parquet",
+      "sha256": "b63d64c5565a0488dbd8d821499d12c3fea9aa91e59761d9b3d5b579f7e0c52d"
+    },
+    "sequence": {
+      "path": "results/notebook_05/sequence_forecasts.parquet",
+      "sha256": "53903e1f1a1d46ee98b39cde5fc438fa6bb9b63e927cb464507d67a808557586"
+    },
+    "multitask": {
+      "path": "results/notebook_05b/multitask_forecasts.parquet",
+      "sha256": "3be46747806cffe6d6eecfe2f0e1d87d3f9cc14f42701f4e08d8105aaae9b633"
+    },
+    "foundation": {
+      "path": "results/notebook_06/foundation_forecasts.parquet",
+      "sha256": "8495aac153e792b4dd7edf54ab5a02c0d1fb680a4ede0e5f5d78100869b2dc87"
+    }
+  },
+  "files": {
+    "data/evaluation/forecasts_test_holdout.parquet": {
+      "sha256": "1f6b5e9df6c2c0d764e7b6a183987b75be97452ffe627be74703a0c0377b3b4e",
+      "bytes": 5288751
+    },
+    "data/evaluation/forecasts.json": {
+      "sha256": "0fb90124a56a638884cdd36cb6d1c3b11df10f815121977261712c6d32df7180",
+      "bytes": 759
+    },
+    "data/evaluation/hp30_events.csv": {
+      "sha256": "3693d84d7777a57f4df8df8225db7495ea81cea4b6db5d4fe1e0e7a4b74bf56d",
+      "bytes": 13214
+    },
+    "data/evaluation/nowcast_bootstrap.parquet": {
+      "sha256": "f8b548f220868a25e8b0cfaf50d95a2427b14d7389e337e3f5129d138408caa8",
+      "bytes": 177335
+    }
+  },
+  "hp30_warning": {
+    "threshold_hp30": 4.7161000569661455,
+    "kp_warning_rate_training": 0.046481306431109225
+  },
+  "nowcast_bootstrap": {
+    "block_forecasts": 216,
+    "samples": 2000,
+    "seed": 43,
+    "forecasts_with_nowcast": 14606
+  }
+}

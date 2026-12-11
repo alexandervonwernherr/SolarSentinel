@@ -249,3 +249,5 @@ Nooshin/results/notebook_07/gfz/*.txt
 *.zip
 # Nooshin: the web app needs its own data files
 !Nooshin/app/**/*.parquet
+# Karl: the web app in _visuals/web-app needs its own data files too (checked by manifest.json)
+!_visuals/web-app/**/*.parquet
