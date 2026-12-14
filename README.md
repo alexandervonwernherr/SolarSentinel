@@ -27,7 +27,7 @@ grids, satellites, GPS and radio. The official Kp only comes every 3 hours and a
 
 ## Web app
 
-Live: [sunamp.streamlit.app](https://sunamp.streamlit.app) · phone page: `?view=mobile`
+Live: [Solar Sentinel App](https://solar-sentinel-forecast.streamlit.app/)) · 
 
 ```powershell
 cd _visuals/web-app
