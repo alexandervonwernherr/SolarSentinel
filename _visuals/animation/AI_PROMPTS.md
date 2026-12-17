@@ -158,6 +158,16 @@ Negative prompt (only if Higgsfield shows the field): `fire, flames, flamethrowe
 
 Settings: duration 22 (never auto), 1080p, 480p draft first if offered, extra L1 keyframe at ~10 s if Frames mode offers mid keyframes. Sound is always generated: mute in editing. If the 2 s hold at L1 does not happen, the blink frame is frozen for 2 s in editing.
 
+**Clip 3 · the grid without warning · Omni Flash 1.2** (17 Dec) · start F5b (calm, lights on), end F5a (sparks, town dark), 8 s, highest resolution, no text (captions in editing)
+```
+One continuous shot, 8 seconds, static camera, locked off, in exactly the illustrated style, colors and lighting of the start frame. No text.
+0–3 s: The green aurora in the sky grows brighter and ripples faster. Faint green-white pulses of electric current run along the power lines from the hills towards the substation in the foreground.
+3–6 s: The large transformer in the substation starts to glow orange from inside and vibrates; then bright sparks and small electric arcs jump from its insulators on top, as in the end frame.
+6–8 s: The lights of the town in the distance go out, from the nearest houses to the church, within one second. The aurora keeps waving. End exactly on the end frame.
+Towers, power lines, houses and hills stay unchanged. No fire, no smoke, no explosion, no people, no text.
+```
+Captions for editing: "Aurora: currents in long power lines" · "Transformer overheats" · "Blackout without warning". Optional ending: hold F5b for 3 s with "With a 1-hour warning: the grid is prepared, lights stay on".
+
 If Omni turns it into an explosion that fills the screen, use this calmer version (start F1, end F1, 5 s, no camera move; the pull-back to F2 is done in PowerPoint as a zoom/crossfade):
 ```
 Static camera, close-up of the Sun. Very slowly, one magnetic loop above a sunspot stretches and twists, then gently detaches. A small, faint, translucent bubble of glowing plasma drifts slowly to the right and stays small, about one tenth of the frame. Everything else stays calm and unchanged. Keep exactly the illustrated style and colors of the start frame. No explosion, no flash, no fire, no smoke, no text.
